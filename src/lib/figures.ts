@@ -4,8 +4,8 @@ import figures from '../../data/figures.json';
 
 export interface Figure {
   kind: 'portrait' | 'scene' | 'logo';
-  subject: string;
-  subject_ja: string;
+  subject?: string;
+  subject_ja?: string;
   file: string | null;
   page?: string;
   author?: string;
