@@ -1,0 +1,134 @@
+name: Claude review
+
+# CI answers "does it build and do the tests pass". This asks the question no
+# script here can. It reviews, it does not gate: nothing here is a required
+# check.
+#
+# The action validates this file against the copy on the default branch and
+# skips itself if they differ, so a pull request cannot rewrite its own reviewer.
+# The cost is that any pull request touching this file goes unreviewed until the
+# change is on main — land the workflow edit first, then reopen or re-push the
+# work that needed it.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions: {}
+
+# One review per pull request. A rapid re-push cancels the run it superseded
+# rather than paying for a review of a diff that no longer exists.
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Every pull request gets reviewed, drafts included, with two exceptions:
+    #
+    # Dependabot runs are handed dependabot secrets rather than the repository's,
+    # so the token is not there to be read and every dependency bump would go red
+    # on the check step instead of being reviewed.
+    #
+    # A pull request from a fork gets no secrets at all, for the same reason.
+    # Skipping is the graceful outcome; the alternative is a guaranteed failure
+    # that says nothing about the diff.
+    #
+    if: >-
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+      # Required by the action's default GitHub App authentication.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          # Nothing here pushes, and the action authenticates through the GitHub
+          # App rather than this token. Leaving the token in the workspace git
+          # config only widens what the third-party action can reach.
+          persist-credentials: false
+
+      # Without the secret the action exits successfully having reviewed
+      # nothing, which is worse than failing: the check goes green and the
+      # pull request looks reviewed. Fail here instead, where the reason is
+      # legible.
+      - name: Require the token
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::error::CLAUDE_CODE_OAUTH_TOKEN is not set. Generate one with 'claude setup-token', then: gh secret set CLAUDE_CODE_OAUTH_TOKEN"
+            exit 1
+          fi
+
+      - uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1
+        with:
+          # A subscription token, not an API key: runs against the Claude plan
+          # instead of API credits. Generate it with `claude setup-token`.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The action keeps its own list of who may trigger it and errors out on
+          # a bot rather than skipping, which turns "not reviewed" into a red
+          # check. Who gets reviewed is decided once, in the `if` above; this
+          # stops the action being a second, hidden policy that fails instead.
+          allowed_bots: '*'
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR: ${{ github.event.pull_request.number }}
+
+            business-laws is a bilingual (English default, Japanese under /ja/) catalogue of
+            business, organization, decision, marketing, innovation and risk laws. Each law
+            is two Markdown files, content/laws/en/<slug>.md (all structured fields, sources
+            and the English text) and content/laws/ja/<slug>.md (Japanese text only). It
+            grades two separate things: `evidence` (how much support exists) and `verdict`
+            (whether the version people repeat survives that evidence). The rules are in
+            docs/adding-a-law.md and docs/criteria.md. The site under src/ only renders
+            content/.
+
+            Do not repeat what CI already does. scripts/validate.ts checks the schema,
+            en/ja section parity, that every {{id}} citation exists and every source is
+            cited, duplicate sources, Hammurabi slug overlap, pictures and share cards; CI
+            also runs astro check, the build and the README map drift check.
+
+            Look for what only a reader can catch:
+
+            1. A claim the cited source does not make. Open the source for any new or
+               changed citation and check it says what the sentence says, with the same
+               number, year and sample. A secondary write-up cited for a primary finding
+               is a defect.
+
+            2. Grading. An `evidence` or `verdict` that the body does not justify, or
+               `holds` / `fails` lines that go beyond the body. Strong evidence for a
+               narrower claim still means the popular version can be overstated.
+
+            3. Attribution. A saying credited to someone without the earliest record
+               being read (`status: primary`), or a famous misattribution repeated as fact.
+
+            4. Translation parity. The Japanese file softening, strengthening or dropping
+               a claim, a number or a caveat that the English has, or the reverse. Japanese
+               is plain form (だ・である) and uses display labels, never enum words such as
+               weak or holds.
+
+            5. Overlap with Hammurabi (https://github.com/kanywst/hammurabi). An
+               engineering law, or one already in Hammurabi under another name, does not
+               belong here.
+
+            6. Pictures. A new entry in data/figures.json whose licence on Commons is not
+               free, whose credit is missing, or that shows someone other than the subject.
+
+            7. Slug stability. A renamed file or slug breaks every permalink to it.
+
+            Post findings as inline comments on the lines they concern. Use one
+            top-level comment for the summary, posted with
+            `gh pr comment --edit-last --create-if-none` so that a re-review
+            replaces the previous summary rather than stacking another one
+            underneath it. Be specific and cite
+            `file:line`. If the diff is clean against all of the above, say so
+            in one line rather than manufacturing nits.
+
+          claude_args: |
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"
