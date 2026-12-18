@@ -12,17 +12,24 @@
     "why": "Abilene is the destination of the pointless family drive in Harvey's founding story."
   },
   "anchoring": {
-    "kind": "portrait",
-    "file": null,
-    "why": "Tversky (first author of the 1974 paper) has no free photo on Commons; Kahneman is already used for prospect-theory and planning-fallacy. The UN/wheel-of-fortune scene has no fitting free image."
+    "kind": "scene",
+    "subject": "Roulette wheel with the 10 painted blue",
+    "subject_ja": "10 だけ青く塗られたルーレット盤（カジノ用）",
+    "file": "File:Ruleta 10 blau.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ruleta_10_blau.jpg",
+    "author": "Cataleirxs",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "focus": "center",
+    "why": "Tversky and Kahneman's best-known demonstration started from a number spun on a wheel of fortune (it stopped at 10 or 65). This roulette wheel illustrates that random starting number; it is not from the study."
   },
   "antifragility": {
     "kind": "portrait",
     "subject": "Nassim Nicholas Taleb",
     "subject_ja": "ナシーム・ニコラス・タレブ",
-    "file": "File:Nassim Nicholas Taleb DLD 2009-012 (cropped).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Nassim_Nicholas_Taleb_DLD_2009-012_(cropped).jpg",
-    "author": "nrkbeta",
+    "file": "File:Nassim Nicholas Taleb 2013 (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nassim_Nicholas_Taleb_2013_(cropped).jpg",
+    "author": "Joe Loong",
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "focus": "top",
@@ -31,7 +38,7 @@
   "black-swan": {
     "kind": "scene",
     "subject": "Black swan (Cygnus atratus)",
-    "subject_ja": "コクチョウ (黒い白鳥)",
+    "subject_ja": "コクチョウ（黒い白鳥）",
     "file": "File:Black Swan at Martin Mere.JPG",
     "page": "https://commons.wikimedia.org/wiki/File:Black_Swan_at_Martin_Mere.JPG",
     "author": "Francis C. Franklin",
@@ -41,9 +48,16 @@
     "why": "The bird behind the metaphor from Juvenal and Popper to Taleb."
   },
   "blue-ocean-strategy": {
-    "kind": "portrait",
-    "file": null,
-    "why": "No free photo of W. Chan Kim or Renée Mauborgne on Commons."
+    "kind": "scene",
+    "subject": "Cirque du Soleil big top (Amaluna, São Paulo, 2017)",
+    "subject_ja": "シルク・ドゥ・ソレイユのビッグトップ（『アマルナ』、サンパウロ、2017 年）",
+    "file": "File:Amaluna's Grand Chapiteau.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Amaluna%27s_Grand_Chapiteau.jpg",
+    "author": "Lvsn1",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "focus": "center",
+    "why": "Cirque du Soleil is Kim and Mauborgne's main case; no free photo of either author exists on Commons. The tent illustrates the case; it is not from the article or book."
   },
   "choice-overload": {
     "kind": "portrait",
@@ -111,9 +125,22 @@
     "why": "Christensen introduced disruptive technologies and wrote The Innovator's Dilemma."
   },
   "framing-effect": {
-    "kind": "portrait",
-    "file": null,
-    "why": "Tversky (first author of the 1981 paper) has no free photo on Commons; Kahneman is already used twice."
+    "kind": "scene",
+    "subject": "Packs of minced beef labelled \"3-7%\" fat",
+    "subject_ja": "脂肪分「3-7%」と表示された牛ひき肉のパック（デンマークのスーパー）",
+    "file": "File:Hakket oksekød 3-7% i Bilka Ishøj.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Hakket_oksek%C3%B8d_3-7%25_i_Bilka_Ish%C3%B8j.JPG",
+    "author": "Nillerdk",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "center",
+    "crop": [
+      0.375,
+      0.344,
+      0.422,
+      0.5625
+    ],
+    "why": "Levin's ground beef rated better when labelled \"75% lean\" than \"25% fat\"; these labels state the fat share of minced beef. They illustrate the study; they are not from it. No free photo of Tversky exists on Commons."
   },
   "groupthink": {
     "kind": "scene",
@@ -130,7 +157,7 @@
   "hawthorne-effect": {
     "kind": "scene",
     "subject": "Western Electric Hawthorne Works, 1925",
-    "subject_ja": "ウェスタン・エレクトリックのホーソン工場 (1925年)",
+    "subject_ja": "ウェスタン・エレクトリックのホーソン工場（1925年）",
     "file": "File:Hawthorne, Illinois Works of the Western Electric Company, 1925.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Hawthorne,_Illinois_Works_of_the_Western_Electric_Company,_1925.jpg",
     "author": "Western Electric Company",
@@ -175,9 +202,22 @@
     "why": "Merton named the effect in Science in 1968."
   },
   "mere-exposure-effect": {
-    "kind": "portrait",
-    "file": null,
-    "why": "No free photo of Robert Zajonc on Commons."
+    "kind": "scene",
+    "subject": "The same estate-agent ads pasted over and over on a Hong Kong wall (2012)",
+    "subject_ja": "同じ不動産広告が何枚も貼られた香港の壁（2012 年）",
+    "file": "File:Hong Kong real estate agents' street advertisements 2012.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_real_estate_agents%27_street_advertisements_2012.jpg",
+    "author": "tenobre",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "center",
+    "crop": [
+      0.172,
+      0.0,
+      0.828,
+      0.621
+    ],
+    "why": "Repeated advertising is the effect's main business use, and Zajonc's stimuli included Chinese characters. The wall illustrates repetition; it is not from the studies. No free photo of Zajonc exists on Commons."
   },
   "network-effects": {
     "kind": "portrait",
@@ -213,7 +253,13 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "focus": "top",
-    "why": "Kahneman named the planning fallacy with Tversky in 1977 (same photo as prospect-theory; no free Tversky photo exists)."
+    "why": "Kahneman named the planning fallacy with Tversky in 1977 (same photo as prospect-theory, cropped closer; no free Tversky photo exists).",
+    "crop": [
+      0.116,
+      0.137,
+      0.422,
+      0.355
+    ]
   },
   "prospect-theory": {
     "kind": "portrait",
@@ -225,7 +271,13 @@
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "focus": "top",
-    "why": "Kahneman proposed prospect theory with Tversky in 1979."
+    "why": "Kahneman proposed prospect theory with Tversky in 1979.",
+    "crop": [
+      0.08,
+      0.147,
+      0.61,
+      0.513
+    ]
   },
   "pygmalion-effect": {
     "kind": "scene",
@@ -281,8 +333,9 @@
     "subject_ja": "サミュエル・ブラナン",
     "file": "File:Samuel Brannan engraving.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Samuel_Brannan_engraving.jpg",
-    "author": "W. H. Thwaites (engraver), The Annals of San Francisco (1855)",
+    "author": "W. H. Thwaites and E. Hooper (engravers), The Annals of San Francisco (1855)",
     "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
     "focus": "top",
     "why": "Brannan, who got rich selling wares to gold-rush prospectors, is the saying's stock hero."
   },
@@ -326,7 +379,7 @@
   "worker-ant-rule": {
     "kind": "scene",
     "subject": "Worker ant (Formica fusca)",
-    "subject_ja": "働きアリ (クロヤマアリの仲間)",
+    "subject_ja": "働きアリ（クロヤマアリの仲間）",
     "file": "File:Formica fusca worker PICT8866.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Formica_fusca_worker_PICT8866.jpg",
     "author": "Jacy Lucier",
