@@ -20,4 +20,4 @@ Allowed only when the business version makes a different claim that has its own 
 
 ## Keeping the snapshot current
 
-`data/hammurabi.json` is a list of Hammurabi slugs taken from its `data/laws.yaml`. Refresh it before adding laws (see the refresh skill), and check whether any law here has since been added to Hammurabi. If so, remove it here or rewrite it as a re-reading.
+`data/hammurabi.json` is a list of Hammurabi slugs taken from its `data/laws.yaml`. Refresh it with `npm run hammurabi` before adding laws. The weekly workflow runs `npm run hammurabi:check`, which fails when the snapshot is stale or when a slug here now exists in Hammurabi. Slugs can differ for the same idea, so read the names of Hammurabi's new laws too. If one of ours is now covered there, remove it here (moving it to `data/exclusions.json` with reason `hammurabi`) or rewrite it as a re-reading.

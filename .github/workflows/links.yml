@@ -1,4 +1,4 @@
-name: Source links
+name: Weekly checks
 
 on:
   schedule:
@@ -25,3 +25,15 @@ jobs:
             --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'
             'content/**/*.md'
           fail: true
+
+  hammurabi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: No overlap with Hammurabi, snapshot current
+        run: npm run hammurabi:check

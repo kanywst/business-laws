@@ -11,7 +11,9 @@
     "validate": "node --import tsx scripts/validate.ts",
     "map": "node --import tsx scripts/build-map.ts",
     "map:check": "node --import tsx scripts/build-map.ts --check",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "hammurabi": "node scripts/sync-hammurabi.mjs",
+    "hammurabi:check": "node scripts/sync-hammurabi.mjs --check"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
