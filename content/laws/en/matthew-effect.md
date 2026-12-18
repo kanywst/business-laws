@@ -27,6 +27,7 @@ related:
   - { slug: social-proof, rel: mechanism }
   - { slug: network-effects, rel: similar }
   - { slug: long-tail, rel: contradicts }
+  - { slug: regression-to-the-mean, rel: contradicts }
 hammurabi:
   - { slug: pareto-principle, note: "The Pareto principle describes a lopsided distribution of outcomes; the Matthew effect is one process that can produce such a distribution, by feeding past success back into future success." }
 sources:

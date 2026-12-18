@@ -27,6 +27,7 @@ related:
   - { slug: social-proof, rel: similar }
   - { slug: reciprocity, rel: similar }
   - { slug: prospect-theory, rel: similar }
+  - { slug: commitment-and-consistency, rel: similar }
 sources:
   - id: lynn-1991
     title: "Scarcity effects on value: A quantitative review of the commodity theory literature"

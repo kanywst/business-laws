@@ -25,6 +25,7 @@ attribution:
 related:
   - { slug: crossing-the-chasm, rel: similar }
   - { slug: blue-ocean-strategy, rel: similar }
+  - { slug: first-mover-advantage, rel: contradicts }
 hammurabi:
   - { slug: worse-is-better, note: "Worse is better is about software design, where a simpler, less complete system spreads faster than a correct one; disruption is a theory of how such cheaper, simpler products take markets from incumbent firms." }
 sources:

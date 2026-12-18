@@ -35,6 +35,35 @@
     "focus": "top",
     "why": "Taleb coined the word in Antifragile (2012)."
   },
+  "availability-heuristic": {
+    "kind": "scene",
+    "subject": "Tornado over the Kansas plains, May 2008",
+    "subject_ja": "カンザスの平原の竜巻（2008 年 5 月）",
+    "file": "File:Tornado over the Kansas plains (Nssl0232 - Flickr - NOAA Photo Library).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tornado_over_the_Kansas_plains_(Nssl0232_-_Flickr_-_NOAA_Photo_Library).jpg",
+    "author": "Sean Waugh, NOAA/NSSL",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": "center",
+    "why": "In Lichtenstein et al. (1978) students judged tornadoes deadlier than asthma, which kills 20 times as many. This US government photo illustrates the vivid event; it is not from the study. No free photo of Tversky exists, and Kahneman's photo is already used for prospect-theory and planning-fallacy."
+  },
+  "base-rate-neglect": {
+    "kind": "portrait",
+    "subject": "Maya Bar-Hillel (left) with Daniel Kahneman, 2014",
+    "subject_ja": "マヤ・バー＝ヒレル（左、2014年、ダニエル・カーネマンと）",
+    "file": "File:Prof. Daniel Kahneman and Prof. Maya Bar Hillel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Prof._Daniel_Kahneman_and_Prof._Maya_Bar_Hillel.jpg",
+    "author": "Ohadinbar",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "focus": "top",
+    "crop": [
+      0.05,
+      0.126,
+      0.29,
+      0.39
+    ]
+  },
   "black-swan": {
     "kind": "scene",
     "subject": "Black swan (Cygnus atratus)",
@@ -71,6 +100,18 @@
     "focus": "top",
     "why": "Iyengar ran the 24-vs-6 jam experiment with Lepper."
   },
+  "commitment-and-consistency": {
+    "kind": "portrait",
+    "subject": "Robert Cialdini",
+    "subject_ja": "ロバート・チャルディーニ",
+    "file": "File:Robert Cialdini.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Robert_Cialdini.jpg",
+    "author": "Viktorbuehler",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "focus": "top",
+    "why": "Cialdini co-authored the low-ball study and named the principle in Influence (1984). Single-person portrait; the Commons description mentions ZURICH.MINDS 2012."
+  },
   "confirmation-bias": {
     "kind": "portrait",
     "subject": "Francis Bacon",
@@ -81,6 +122,19 @@
     "license": "Public domain",
     "focus": "top",
     "why": "The entry quotes Bacon's 1620 description of the bias; no free photo of Wason exists."
+  },
+  "conformity": {
+    "kind": "scene",
+    "subject": "The line cards from Asch's conformity experiments",
+    "subject_ja": "アッシュの同調実験で使われた線のカード",
+    "file": "File:Asch experiment.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Asch_experiment.svg",
+    "author": "Fred the Oyster",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": "center",
+    "fit": "contain",
+    "why": "The reference card and the three comparison lines that participants had to match while the group gave a wrong answer."
   },
   "crossing-the-chasm": {
     "kind": "portrait",
@@ -100,6 +154,17 @@
       0.335
     ]
   },
+  "default-effect": {
+    "kind": "scene",
+    "subject": "German organ donor card (opt-in system)",
+    "subject_ja": "ドイツの臓器提供意思表示カード（オプトイン制）",
+    "file": "File:Organspendeausweis kugelschreiber.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Organspendeausweis_kugelschreiber.JPG",
+    "author": "Mediatrotter",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": "top"
+  },
   "dilbert-principle": {
     "kind": "portrait",
     "subject": "Scott Adams",
@@ -112,6 +177,17 @@
     "focus": "top",
     "why": "Adams, creator of Dilbert, set out the principle in 1995."
   },
+  "diminishing-returns": {
+    "kind": "portrait",
+    "subject": "Anne Robert Jacques Turgot",
+    "subject_ja": "アンヌ・ロベール・ジャック・テュルゴー",
+    "file": "File:Portrait de Turgot.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Portrait_de_Turgot.jpg",
+    "author": "François-Hubert Drouais",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": "top"
+  },
   "disruptive-innovation": {
     "kind": "portrait",
     "subject": "Clayton Christensen",
@@ -123,6 +199,22 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "focus": "top",
     "why": "Christensen introduced disruptive technologies and wrote The Innovator's Dilemma."
+  },
+  "ego-depletion": {
+    "kind": "portrait",
+    "subject": "Roy F. Baumeister",
+    "subject_ja": "ロイ・F・バウマイスター",
+    "file": "File:Roy Baumeister.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Roy_Baumeister.jpg",
+    "author": "ZURICH.MINDS",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "top"
+  },
+  "first-mover-advantage": {
+    "kind": "portrait",
+    "file": null,
+    "why": "No free picture of Marvin Lieberman or David Montgomery: Wikidata has no image (P18) for Lieberman, and the Commons search API was refusing queries (cirrussearch-too-busy) during research. No scene from the original studies exists; a product photo (e.g. Hoover, Walkman) would illustrate cases we did not verify."
   },
   "framing-effect": {
     "kind": "scene",
@@ -142,6 +234,17 @@
     ],
     "why": "Levin's ground beef rated better when labelled \"75% lean\" than \"25% fat\"; these labels state the fat share of minced beef. They illustrate the study; they are not from it. No free photo of Tversky exists on Commons."
   },
+  "fundamental-attribution-error": {
+    "kind": "portrait",
+    "subject": "Lee Ross",
+    "subject_ja": "リー・ロス",
+    "file": "File:Lee Ross, 2014.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lee_Ross,_2014.jpg",
+    "author": "UQx Think101",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "focus": "top"
+  },
   "groupthink": {
     "kind": "scene",
     "subject": "Bay of Pigs, Cuba",
@@ -154,6 +257,28 @@
     "focus": "center",
     "why": "The Bay of Pigs fiasco is Janis's lead case of groupthink."
   },
+  "growth-mindset": {
+    "kind": "portrait",
+    "subject": "Carol Dweck",
+    "subject_ja": "キャロル・ドゥエック",
+    "file": "File:Carol Dweck for Innovation documentary.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Carol_Dweck_for_Innovation_documentary.jpg",
+    "author": "Satheesh Gopalan",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "focus": "top"
+  },
+  "halo-effect": {
+    "kind": "portrait",
+    "subject": "Edward L. Thorndike",
+    "subject_ja": "エドワード・L・ソーンダイク",
+    "file": "File:Edward Thorndike.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Edward_Thorndike.jpg",
+    "author": "Keystone View Company",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": "top"
+  },
   "hawthorne-effect": {
     "kind": "scene",
     "subject": "Western Electric Hawthorne Works, 1925",
@@ -164,6 +289,22 @@
     "license": "Public domain",
     "focus": "center",
     "why": "The plant where the 1924-1933 studies were run, photographed in 1925."
+  },
+  "hindsight-bias": {
+    "kind": "portrait",
+    "subject": "Baruch Fischhoff",
+    "subject_ja": "バルーク・フィッシュホフ",
+    "file": "File:Baruch Fischhoff.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Baruch_Fischhoff.png",
+    "author": "Petrasfan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": "top"
+  },
+  "impostor-phenomenon": {
+    "kind": "portrait",
+    "file": null,
+    "why": "No free picture of Pauline Rose Clance or Suzanne Imes on Wikimedia Commons (Commons file search for both names returned nothing; Clance's Wikidata item Q106646907 has no image), and no scene from the 1978 clinical work exists."
   },
   "lock-in": {
     "kind": "portrait",
@@ -189,6 +330,29 @@
     "focus": "top",
     "why": "Anderson introduced the term in Wired in 2004."
   },
+  "marshmallow-test": {
+    "kind": "scene",
+    "subject": "Marshmallows",
+    "subject_ja": "マシュマロ",
+    "file": "File:Marshmallows.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Marshmallows.jpg",
+    "author": "Andy Johnson",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": "center",
+    "why": "Illustrates the treat the test is named after; not from the study. The only Commons portrait of Walter Mischel (File:Walter Mischel Stanford Psychologist.png) is a 2023 'own work' upload by an account with no user page, five years after his death, so its licence looks unreliable."
+  },
+  "maslows-hierarchy": {
+    "kind": "portrait",
+    "subject": "Abraham H. Maslow",
+    "subject_ja": "エイブラハム・H・マズロー",
+    "file": "File:Photo of Abraham Harold Maslow by William Carter (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Photo_of_Abraham_Harold_Maslow_by_William_Carter_(cropped).jpg",
+    "author": "William Carter",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": "top"
+  },
   "matthew-effect": {
     "kind": "portrait",
     "subject": "Robert K. Merton",
@@ -200,6 +364,11 @@
     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "focus": "top",
     "why": "Merton named the effect in Science in 1968."
+  },
+  "mehrabian-rule": {
+    "kind": "portrait",
+    "file": null,
+    "why": "No freely licensed portrait of Albert Mehrabian on Wikimedia Commons; the only related files are user-made pie charts and diagrams of the 7-38-55 claim, which would illustrate the myth rather than its source."
   },
   "mere-exposure-effect": {
     "kind": "scene",
@@ -219,6 +388,17 @@
     ],
     "why": "Repeated advertising is the effect's main business use, and Zajonc's stimuli included Chinese characters. The wall illustrates repetition; it is not from the studies. No free photo of Zajonc exists on Commons."
   },
+  "money-and-happiness": {
+    "kind": "portrait",
+    "subject": "Angus Deaton",
+    "subject_ja": "アンガス・ディートン",
+    "file": "File:Angus Deaton 0244.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Angus_Deaton_0244.jpg",
+    "author": "Holger Motzkau",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "focus": "top"
+  },
   "network-effects": {
     "kind": "portrait",
     "subject": "Hal Varian",
@@ -230,6 +410,37 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "focus": "top",
     "why": "Shapiro and Varian taught network effects to managers as positive feedback; no free photo of Rohlfs exists."
+  },
+  "obedience-to-authority": {
+    "kind": "scene",
+    "subject": "Set-up of Milgram's obedience experiment",
+    "subject_ja": "ミルグラムの服従実験の配置図",
+    "file": "File:Milgram experiment v2.svg",
+    "page": "https://commons.wikimedia.org/wiki/File:Milgram_experiment_v2.svg",
+    "author": "Fred the Oyster",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": "center",
+    "fit": "contain",
+    "why": "Diagram of the experimenter, the teacher (the real participant) and the learner (an actor) in Milgram's procedure. Alternative: File:Milgram Experiment advertising.gif (public domain, recruitment advert derived from the New Haven Register of 18 June 1961)."
+  },
+  "optimism-bias": {
+    "kind": "portrait",
+    "subject": "Tali Sharot",
+    "subject_ja": "ターリ・シャーロット",
+    "file": "File:Tali Sharot.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tali_Sharot.jpg",
+    "author": "Tali Sharot",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "focus": "top",
+    "crop": [
+      0.15,
+      0.0,
+      0.5,
+      0.75
+    ],
+    "why": "Sharot's 2011 review is titled \"The optimism bias\" and she studied how the bias survives bad news. No free photo of Neil Weinstein, who named unrealistic optimism in 1980, was found. The file is the neuroscientist's self-uploaded photo (used in Wikipedia TED speaker lists)."
   },
   "peak-end-rule": {
     "kind": "portrait",
@@ -260,6 +471,17 @@
       0.422,
       0.355
     ]
+  },
+  "power-posing": {
+    "kind": "portrait",
+    "subject": "Amy Cuddy demonstrating a power pose at PopTech 2011",
+    "subject_ja": "PopTech 2011 でパワーポーズを実演するエイミー・カディ",
+    "file": "File:Power pose by Amy Cuddy at PopTech 2011 (6279920726).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Power_pose_by_Amy_Cuddy_at_PopTech_2011_(6279920726).jpg",
+    "author": "Erik (HASH) Hersman from Orlando",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "focus": "top"
   },
   "prospect-theory": {
     "kind": "portrait",
@@ -315,6 +537,17 @@
     "focus": "top",
     "why": "Reed set out the law in 1999."
   },
+  "regression-to-the-mean": {
+    "kind": "portrait",
+    "subject": "Francis Galton, c. 1890",
+    "subject_ja": "フランシス・ゴルトン（1890年ごろ）",
+    "file": "File:Sir Francis Galton, circa 1890.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sir_Francis_Galton,_circa_1890.jpg",
+    "author": "Graham's Art Studios",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": "top"
+  },
   "scarcity-principle": {
     "kind": "scene",
     "subject": "A jar of cookies",
@@ -326,6 +559,11 @@
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "focus": "center",
     "why": "Worchel, Lee and Adewole's 1975 test had people rate cookies from scarce or abundant jars."
+  },
+  "self-serving-bias": {
+    "kind": "portrait",
+    "file": null,
+    "why": "No free portrait of Miller or Ross on Wikimedia Commons; the only candidate, a 1921 letter to shareholders, is marked only 'No known copyright restrictions', not a named free licence."
   },
   "sell-shovels": {
     "kind": "portrait",
@@ -364,6 +602,18 @@
     "focus": "center",
     "why": "The photo Streisand sued over, downloaded 420,000+ times after the suit."
   },
+  "ten-thousand-hour-rule": {
+    "kind": "portrait",
+    "subject": "Malcolm Gladwell",
+    "subject_ja": "マルコム・グラッドウェル",
+    "file": "File:Malcolm Gladwell, 2008 (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Malcolm_Gladwell,_2008_(cropped).jpg",
+    "author": "Kris Krüg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "focus": "top",
+    "why": "Gladwell named and popularised the rule in Outliers (2008), the year of this photo; no free portrait of K. Anders Ericsson was found on Commons."
+  },
   "winner-take-all": {
     "kind": "portrait",
     "subject": "Robert H. Frank",
@@ -387,5 +637,16 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "focus": "center",
     "why": "The saying is about worker ants; its human origin is unverified."
+  },
+  "zeigarnik-effect": {
+    "kind": "portrait",
+    "subject": "Bluma Zeigarnik, 1921",
+    "subject_ja": "ブルーマ・ツァイガルニク（1921年）",
+    "file": "File:Bluma Zeigarnik, April 3, 1921.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bluma_Zeigarnik,_April_3,_1921.jpg",
+    "author": "Unknown photographer (uploaded by Andrey Zeigarnik)",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": "top"
   }
 }

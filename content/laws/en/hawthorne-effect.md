@@ -23,6 +23,7 @@ attribution:
   note: "We did not open French's 1953 chapter; its role as first use comes from a 2014 systematic review."
 related:
   - { slug: pygmalion-effect, rel: similar }
+  - { slug: regression-to-the-mean, rel: similar }
 hammurabi:
   - { slug: goodharts-law, note: "Goodhart's law is about a measure losing meaning once it becomes a target; the Hawthorne effect is about behaviour changing simply because people know they are measured." }
   - { slug: twymans-law, note: "Twyman's law warns that surprising data is usually wrong; the original Hawthorne lighting story is a case in point." }

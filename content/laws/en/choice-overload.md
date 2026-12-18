@@ -24,6 +24,7 @@ attribution:
   note: "The phrase \"paradox of choice\" was popularised later by Barry Schwartz's 2004 book of that name."
 related:
   - { slug: long-tail, rel: contradicts }
+  - { slug: default-effect, rel: similar }
 hammurabi:
   - { slug: hicks-law, note: "Hick's law is about how long a choice takes as options grow; choice overload is about whether people choose or buy at all, and is far less reliable." }
 sources:

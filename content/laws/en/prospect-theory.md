@@ -25,6 +25,7 @@ related:
   - { slug: framing-effect, rel: mechanism }
   - { slug: anchoring, rel: similar }
   - { slug: scarcity-principle, rel: mechanism }
+  - { slug: default-effect, rel: similar }
 hammurabi:
   - { slug: sunk-cost-fallacy, note: "Sunk cost is one behaviour that loss aversion is often used to explain; prospect theory is the general model of how gains, losses and probabilities are weighed." }
 sources:

@@ -25,6 +25,7 @@ attribution:
 related:
   - { slug: social-proof, rel: similar }
   - { slug: scarcity-principle, rel: similar }
+  - { slug: commitment-and-consistency, rel: similar }
 hammurabi:
   - { slug: incentive-compatibility, note: "Incentive compatibility designs rules so that self-interest produces the wanted behaviour; reciprocity relies on a felt obligation instead, which is why its effect can fade once the gift is old news." }
 sources:

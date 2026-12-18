@@ -26,6 +26,8 @@ related:
   - { slug: prospect-theory, rel: pair }
   - { slug: anchoring, rel: similar }
   - { slug: scarcity-principle, rel: similar }
+  - { slug: base-rate-neglect, rel: similar }
+  - { slug: default-effect, rel: similar }
 hammurabi: []
 sources:
   - id: tk-1981

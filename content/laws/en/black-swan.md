@@ -24,6 +24,7 @@ attribution:
   note: "The image is much older: Juvenal used a black swan for something vanishingly rare, and Popper used white swans to show the limits of induction. Taleb's contribution is the three-part definition and the link to fat-tailed risk."
 related:
   - { slug: antifragility, rel: pair }
+  - { slug: hindsight-bias, rel: similar }
 hammurabi:
   - { slug: normal-accident-theory, note: "Normal accident theory says failures in tightly coupled systems are expected; a black swan is defined by being outside what anyone expected." }
 sources:

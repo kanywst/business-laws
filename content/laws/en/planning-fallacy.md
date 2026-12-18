@@ -24,6 +24,8 @@ attribution:
 related:
   - { slug: black-swan, rel: similar }
   - { slug: confirmation-bias, rel: similar }
+  - { slug: base-rate-neglect, rel: similar }
+  - { slug: optimism-bias, rel: similar }
 hammurabi:
   - { slug: hofstadters-law, note: "Hofstadter's law is a self-referential joke about software schedules; the planning fallacy is the tested finding about why forecasters ignore the record of similar projects." }
   - { slug: pre-mortem, note: "The pre-mortem is a team practice for surfacing failure stories before a decision; reference class forecasting attacks the same optimism with base rates instead." }

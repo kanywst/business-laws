@@ -24,6 +24,7 @@ attribution:
 related:
   - { slug: framing-effect, rel: similar }
   - { slug: prospect-theory, rel: similar }
+  - { slug: availability-heuristic, rel: similar }
 hammurabi: []
 sources:
   - id: tk-1974

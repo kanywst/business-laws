@@ -27,6 +27,8 @@ related:
   - { slug: lock-in, rel: mechanism }
   - { slug: reeds-law, rel: refines }
   - { slug: matthew-effect, rel: similar }
+  - { slug: diminishing-returns, rel: contradicts }
+  - { slug: first-mover-advantage, rel: similar }
 hammurabi:
   - { slug: metcalfes-law, note: "Metcalfe's law puts a number on it (value grows with the square of users); this entry is about the economic effect itself and whether it decides who wins a market, not the size formula." }
 sources:

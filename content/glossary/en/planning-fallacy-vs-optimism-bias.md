@@ -5,6 +5,7 @@ terms:
   - Optimism bias
 laws:
   - planning-fallacy
+  - optimism-bias
 sources:
   - id: buehler-1994
     title: "Exploring the \"planning fallacy\": Why people underestimate their task completion times"

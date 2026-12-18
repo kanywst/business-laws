@@ -3,7 +3,9 @@ title: Diminishing returns vs diminishing marginal utility
 terms:
   - Diminishing returns
   - Diminishing marginal utility
-laws: []
+laws:
+  - diminishing-returns
+  - money-and-happiness
 sources:
   - id: marshall-returns
     title: "Principles of Economics, Book IV, Chapter III: The Fertility of Land, continued. The Tendency to Diminishing Return"

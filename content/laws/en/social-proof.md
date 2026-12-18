@@ -25,6 +25,8 @@ related:
   - { slug: groupthink, rel: similar }
   - { slug: reciprocity, rel: similar }
   - { slug: scarcity-principle, rel: similar }
+  - { slug: commitment-and-consistency, rel: similar }
+  - { slug: conformity, rel: similar }
 hammurabi:
   - { slug: bystander-effect, note: "The bystander effect is one case of social influence, where others' inaction keeps people from helping; social proof is the general use of others' behaviour as evidence, including what to buy." }
 sources:

@@ -25,6 +25,8 @@ attribution:
 related:
   - { slug: groupthink, rel: mechanism }
   - { slug: planning-fallacy, rel: similar }
+  - { slug: halo-effect, rel: similar }
+  - { slug: hindsight-bias, rel: similar }
 hammurabi: []
 sources:
   - id: wason-1960

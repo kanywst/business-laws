@@ -25,6 +25,8 @@ related:
   - { slug: abilene-paradox, rel: pair }
   - { slug: confirmation-bias, rel: mechanism }
   - { slug: social-proof, rel: similar }
+  - { slug: conformity, rel: similar }
+  - { slug: obedience-to-authority, rel: similar }
 hammurabi:
   - { slug: psychological-safety, note: "Psychological safety is about whether people feel safe to speak up; groupthink is a claim about cohesive groups suppressing dissent, with a much weaker evidence base." }
   - { slug: pre-mortem, note: "A pre-mortem is a concrete technique for surfacing objections before a decision; it addresses the same failure groupthink describes without depending on Janis's theory being right." }

@@ -1,5 +1,5 @@
 {
- "reviewed": "2026-12-18",
+ "reviewed": "2026-12-19",
  "candidates": [
   {
    "en": "Parkinson's law",
@@ -294,14 +294,10 @@
    "into": "social-proof"
   },
   {
-   "en": "Diminishing returns",
-   "ja": "収穫逓減の法則",
-   "reason": "deferred"
-  },
-  {
    "en": "Diminishing marginal utility",
    "ja": "限界効用逓減",
-   "reason": "deferred"
+   "reason": "merged",
+   "into": "money-and-happiness"
   },
   {
    "en": "Commoditization",
@@ -309,49 +305,10 @@
    "reason": "deferred"
   },
   {
-   "en": "Halo effect",
-   "ja": "ハロー効果",
-   "reason": "deferred"
-  },
-  {
-   "en": "Hindsight bias",
-   "ja": "後知恵バイアス",
-   "reason": "deferred"
-  },
-  {
-   "en": "Optimism bias",
-   "ja": "楽観バイアス",
-   "reason": "deferred"
-  },
-  {
-   "en": "Self-serving bias",
-   "ja": "自己奉仕バイアス",
-   "reason": "deferred"
-  },
-  {
-   "en": "Fundamental attribution error",
-   "ja": "基本的帰属錯誤",
-   "reason": "deferred"
-  },
-  {
-   "en": "Base-rate neglect",
-   "ja": "基準率の無視",
-   "reason": "deferred"
-  },
-  {
    "en": "Representativeness heuristic",
    "ja": "代表性ヒューリスティック",
-   "reason": "deferred"
-  },
-  {
-   "en": "Availability heuristic",
-   "ja": "利用可能性ヒューリスティック",
-   "reason": "deferred"
-  },
-  {
-   "en": "Impostor phenomenon",
-   "ja": "インポスター症候群",
-   "reason": "deferred"
+   "reason": "merged",
+   "into": "base-rate-neglect"
   },
   {
    "en": "Labeling effect",
@@ -359,28 +316,8 @@
    "reason": "deferred"
   },
   {
-   "en": "Zeigarnik effect",
-   "ja": "ツァイガルニク効果",
-   "reason": "deferred"
-  },
-  {
-   "en": "Commitment and consistency",
-   "ja": "コミットメントと一貫性",
-   "reason": "deferred"
-  },
-  {
-   "en": "Obedience to authority",
-   "ja": "権威への服従",
-   "reason": "deferred"
-  },
-  {
    "en": "Liking",
    "ja": "好意の原理",
-   "reason": "deferred"
-  },
-  {
-   "en": "Conformity pressure",
-   "ja": "同調圧力",
    "reason": "deferred"
   },
   {
@@ -391,7 +328,8 @@
   {
    "en": "Campbell's law",
    "ja": "キャンベルの法則",
-   "reason": "deferred"
+   "reason": "hammurabi",
+   "hammurabi": "goodharts-law"
   },
   {
    "en": "Sashimi rule (3-4-3)",

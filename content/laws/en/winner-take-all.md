@@ -27,6 +27,8 @@ related:
   - { slug: network-effects, rel: mechanism }
   - { slug: matthew-effect, rel: similar }
   - { slug: long-tail, rel: contradicts }
+  - { slug: diminishing-returns, rel: contradicts }
+  - { slug: first-mover-advantage, rel: similar }
 hammurabi:
   - { slug: pareto-principle, note: "The Pareto principle describes a skewed distribution after the fact; winner-take-all explains why some markets produce that skew (cheap replication plus small quality differences)." }
 sources:
