@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Emblem from '../components/Emblem.astro';
+import EvidenceMeter from '../components/EvidenceMeter.astro';
+import LawCard from '../components/LawCard.astro';
+import Logo from '../components/Logo.astro';
+import { t, domainLabel, verdictLabel, verdictHint, type Lang } from '../i18n';
+import { getLaws, domainOrder, evidenceRank } from '../lib/laws';
+import { href } from '../lib/paths';
+import { VERDICTS } from '../schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const laws = await getLaws(lang);
+const byDomain = domainOrder.map((d) => ({
+  domain: d,
+  laws: laws.filter((l) => l.domain === d).sort((a, b) => evidenceRank[b.evidence] - evidenceRank[a.evidence] || a.text.title.localeCompare(b.text.title, lang)),
+}));
+// rows of the map: pairs of domains, each panel grows with its law count
+const rows = [byDomain.slice(0, 2), byDomain.slice(2, 4), byDomain.slice(4, 6)];
+const verdictOrder = [...VERDICTS];
+const scoreboard = [...laws].sort((a, b) => verdictOrder.indexOf(a.verdict) - verdictOrder.indexOf(b.verdict) || evidenceRank[b.evidence] - evidenceRank[a.evidence]);
+const counts = Object.fromEntries(verdictOrder.map((v) => [v, laws.filter((l) => l.verdict === v).length]));
+const survivors = laws.filter((l) => l.verdict === 'holds').sort((a, b) => evidenceRank[b.evidence] - evidenceRank[a.evidence]);
+const graveyard = laws.filter((l) => l.verdict === 'myth' || l.verdict === 'overstated').sort((a, b) => verdictOrder.indexOf(b.verdict) - verdictOrder.indexOf(a.verdict));
+const headline = lang === 'en'
+  ? { a: 'Business laws,', b: 'checked.' }
+  : { a: 'ビジネスの法則、', b: 'どこまで本当か。' };
+---
+<Base lang={lang} path="/">
+  <!-- hero -->
+  <section class="mx-auto max-w-[1240px] px-4 pt-14 sm:px-6 sm:pt-20">
+    <div class="grid grid-cols-1 [&>*]:min-w-0 gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-end">
+      <div>
+        <p class="mono flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-ink-3"><Logo size={18} class="text-ink" /> {laws.length} {t(lang, 'lawsCount')} · {t(lang, 'tagline')}</p>
+        <h1 class="display mt-5 text-[clamp(2.6rem,7vw,5.4rem)] leading-[0.96] font-[760]">
+          {headline.a}<br /><span class="text-ink-3">{headline.b}</span>
+        </h1>
+        <p class="pretty mt-6 max-w-[54ch] text-[1.12rem] leading-relaxed text-ink-2">{t(lang, 'intro')}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={href(lang, '/laws/')} class="rounded-full bg-ink px-5 py-2.5 font-semibold text-paper no-underline hover:opacity-90">{t(lang, 'navLaws')} →</a>
+          <a href="#map" class="rounded-full border border-rule bg-card px-5 py-2.5 font-semibold no-underline hover:border-ink-3">{t(lang, 'navMap')}</a>
+        </div>
+      </div>
+
+      <!-- scoreboard: every law as a tile, ordered from "holds up" to "untested" -->
+      <figure class="rounded-[18px] border border-rule bg-card p-5 sm:p-6">
+        <figcaption class="mono mb-4 flex items-center justify-between text-[0.7rem] uppercase tracking-[0.14em] text-ink-3">
+          <span>{t(lang, 'verdict')}</span><span>{laws.length}</span>
+        </figcaption>
+        <ol class="grid grid-cols-6 gap-1.5 sm:grid-cols-8">
+          {scoreboard.map((l) => (
+            <li class="relative">
+              <a href={href(lang, `/laws/${l.slug}/`)} class="block no-underline" title={`${l.text.title} — ${verdictLabel[l.verdict][lang]}`}>
+                <Emblem slug={l.slug} domain={l.domain} class:list={['aspect-square w-full rounded-[7px] transition-transform hover:scale-[1.06]', (l.verdict === 'myth' || l.verdict === 'untested') && 'opacity-55 grayscale-[0.4]']} />
+                <span class="sr-only">{l.text.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <dl class="mt-5 grid grid-cols-5 gap-2 border-t border-dashed border-rule pt-4">
+          {verdictOrder.map((v) => (
+            <div title={verdictHint[v][lang]}>
+              <dt class="text-[0.7rem] leading-tight text-ink-2">{verdictLabel[v][lang]}</dt>
+              <dd class="display mt-1 text-2xl font-[700]">{counts[v]}</dd>
+            </div>
+          ))}
+        </dl>
+      </figure>
+    </div>
+  </section>
+
+  <!-- map -->
+  <section id="map" class="mx-auto mt-24 max-w-[1240px] scroll-mt-20 px-4 sm:px-6" aria-labelledby="map-h">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 id="map-h" class="display text-[clamp(1.8rem,3.4vw,2.6rem)] font-[720] leading-tight">{t(lang, 'navMap')}</h2>
+        <p class="mt-2 max-w-[60ch] text-ink-2">{t(lang, 'mapIntro')}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <EvidenceMeter level="strong" lang={lang} size="sm" />
+        <EvidenceMeter level="moderate" lang={lang} size="sm" />
+        <EvidenceMeter level="weak" lang={lang} size="sm" />
+        <EvidenceMeter level="unverified" lang={lang} size="sm" />
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      {rows.map((row) => (
+        <div class="flex flex-col gap-3 md:flex-row">
+          {row.map((d) => (
+            <section data-domain={d.domain} class="flex min-w-0 flex-col rounded-[16px] p-4 sm:p-5" style={`background:var(--t);flex:${Math.max(d.laws.length, 2)} 1 0%`} aria-labelledby={`dom-${d.domain}`}>
+              <header class="mb-4 flex items-baseline justify-between gap-3">
+                <h3 id={`dom-${d.domain}`} class="display text-lg font-[720]" style="color:var(--d)">
+                  <a href={href(lang, `/laws/?domain=${d.domain}`)} class="no-underline hover:underline">{domainLabel[d.domain][lang]}</a>
+                </h3>
+                <span class="mono text-xs" style="color:var(--d)">{d.laws.length}</span>
+              </header>
+              <ul class="grid grid-cols-[repeat(auto-fill,minmax(112px,1fr))] gap-2">
+                {d.laws.map((l) => (
+                  <li class="relative flex flex-col rounded-[11px] bg-card p-2.5 transition-shadow hover:shadow-[0_6px_20px_-10px_color-mix(in_oklab,var(--ink)_45%,transparent)]">
+                    <Emblem slug={l.slug} domain={l.domain} class="aspect-square w-full rounded-[8px]" />
+                    <a href={href(lang, `/laws/${l.slug}/`)} class="card-link mt-2 line-clamp-2 text-[0.82rem] font-semibold leading-snug no-underline">{l.text.title}</a>
+                    <span class="mt-auto pt-2"><EvidenceMeter level={l.evidence} lang={lang} size="sm" label={false} /></span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- survivors and graveyard -->
+  <section class="mx-auto mt-24 grid max-w-[1240px] grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2 [&>*]:min-w-0" aria-label={t(lang, 'verdict')}>
+    <div>
+      <h2 class="display text-[1.7rem] font-[720]">{lang === 'en' ? 'Survivors' : '生き残った法則'}</h2>
+      <p class="mt-1 text-ink-2">{lang === 'en' ? 'The popular version holds up against the evidence.' : '広まっている形のままでも、証拠に耐えるもの。'}</p>
+      <ul class="mt-5 space-y-2">
+        {survivors.map((l) => <li><LawCard law={l} lang={lang} variant="row" /></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="display text-[1.7rem] font-[720]">{lang === 'en' ? 'Overstated or myth' : '言い過ぎ・俗説'}</h2>
+      <p class="mt-1 text-ink-2">{lang === 'en' ? 'Something gets lost between the study and the slide deck.' : '研究からスライドに移る間に、何かが抜け落ちたもの。'}</p>
+      <ul class="mt-5 space-y-2">
+        {graveyard.map((l) => <li><LawCard law={l} lang={lang} variant="row" /></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

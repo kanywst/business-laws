@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import LawCard from '../components/LawCard.astro';
+import {
+  t,
+  domainLabel,
+  kindLabel,
+  evidenceLabel,
+  verdictLabel,
+  eraLabel,
+  fieldLabel,
+  type Lang,
+} from '../i18n';
+import { getLaws, evidenceRank } from '../lib/laws';
+import { DOMAINS, KINDS, EVIDENCE, VERDICTS, ERAS, FIELDS } from '../schema';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const laws = await getLaws(lang);
+const groups = [
+  { key: 'domain', label: t(lang, 'domain'), values: DOMAINS.map((v) => [v, domainLabel[v][lang]]) },
+  { key: 'evidence', label: t(lang, 'evidence'), values: EVIDENCE.map((v) => [v, evidenceLabel[v][lang]]) },
+  { key: 'verdict', label: t(lang, 'verdict'), values: VERDICTS.map((v) => [v, verdictLabel[v][lang]]) },
+  { key: 'kind', label: t(lang, 'kind'), values: KINDS.map((v) => [v, kindLabel[v][lang]]) },
+  { key: 'era', label: t(lang, 'era'), values: ERAS.map((v) => [v, eraLabel[v][lang]]) },
+  { key: 'field', label: t(lang, 'field'), values: FIELDS.map((v) => [v, fieldLabel[v][lang]]) },
+] as const;
+const count = (key: string, v: string) => laws.filter((l) => (l as unknown as Record<string, string>)[key] === v).length;
+---
+<Base lang={lang} title={t(lang, 'navLaws')} path="/laws/">
+  <div class="mx-auto max-w-[1240px] px-4 pt-12 sm:px-6">
+    <header class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="display text-[clamp(2.2rem,5vw,3.6rem)] font-[740] leading-none">{t(lang, 'navLaws')}</h1>
+        <p class="mt-3 text-ink-2"><span id="shown" class="mono font-semibold text-ink">{laws.length}</span> / {laws.length} {t(lang, 'showing')}</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="sort" class="mono text-xs uppercase tracking-wider text-ink-3">{t(lang, 'sort')}</label>
+        <select id="sort" class="h-9 rounded-full border border-rule bg-card px-3 text-sm">
+          <option value="name">{t(lang, 'sortName')}</option>
+          <option value="evidence">{t(lang, 'sortEvidence')}</option>
+          <option value="year">{t(lang, 'sortYear')}</option>
+        </select>
+        <button type="button" id="reset" class="h-9 rounded-full border border-rule bg-card px-3 text-sm text-ink-2 hover:border-ink-3">{t(lang, 'reset')}</button>
+      </div>
+    </header>
+
+    <div class="mt-8 grid gap-x-8 gap-y-3 rounded-[16px] border border-rule bg-card/70 p-4 sm:p-5 lg:grid-cols-2" id="filters">
+      {groups.map((g) => (
+        <fieldset class="flex flex-wrap items-center gap-1.5">
+          <legend class="mono float-left mr-2 w-20 shrink-0 pt-1 text-[0.68rem] uppercase tracking-wider text-ink-3">{g.label}</legend>
+          {g.values.map(([v, label]) => (
+            <button
+              type="button"
+              class="chip inline-flex items-center gap-1.5 rounded-full border border-rule bg-paper px-2.5 py-1 text-[0.8rem] text-ink-2 transition-colors hover:border-ink-3 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-paper disabled:opacity-35"
+              data-key={g.key}
+              data-value={v}
+              data-domain={g.key === 'domain' ? v : undefined}
+              aria-pressed="false"
+            >
+              {g.key === 'domain' && <span class="size-2 rounded-[2px]" style="background:var(--d)" />}
+              {label}
+              <span class="mono text-[0.65rem] opacity-60" data-count>{count(g.key, v)}</span>
+            </button>
+          ))}
+        </fieldset>
+      ))}
+    </div>
+
+    <ul id="grid" class="mt-8 grid grid-cols-1 [&>*]:min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {laws.map((l) => (
+        <li
+          data-slug={l.slug}
+          data-domain-f={l.domain}
+          data-evidence={l.evidence}
+          data-verdict={l.verdict}
+          data-kind={l.kind}
+          data-era={l.era}
+          data-field={l.field}
+          data-name={l.text.title}
+          data-year={l.first.year ?? 9999}
+          data-rank={evidenceRank[l.evidence]}
+          class="flex"
+        >
+          <div class="w-full [&>article]:h-full"><LawCard law={l} lang={lang} headingLevel="h2" /></div>
+        </li>
+      ))}
+    </ul>
+    <p id="empty" class="hidden py-20 text-center text-ink-3">{t(lang, 'noResults')}</p>
+  </div>
+
+  <script>
+    const keys = ['domain', 'evidence', 'verdict', 'kind', 'era', 'field'] as const;
+    const grid = document.getElementById('grid')!;
+    const items = [...grid.querySelectorAll<HTMLLIElement>('li')];
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+    const sort = document.getElementById('sort') as HTMLSelectElement;
+    const attr = (k: string) => (k === 'domain' ? 'domainF' : k);
+    const state: Record<string, Set<string>> = Object.fromEntries(keys.map((k) => [k, new Set<string>()]));
+
+    const params = new URLSearchParams(location.search);
+    for (const k of keys) params.get(k)?.split(',').filter(Boolean).forEach((v) => state[k].add(v));
+    if (params.get('sort')) sort.value = params.get('sort')!;
+
+    const matches = (li: HTMLLIElement, skip?: string) =>
+      keys.every((k) => k === skip || state[k].size === 0 || state[k].has(li.dataset[attr(k)]!));
+
+    function apply() {
+      let shown = 0;
+      for (const li of items) {
+        const ok = matches(li);
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      // live counts: how many would show if this chip were toggled on, given the other groups
+      for (const c of chips) {
+        const k = c.dataset.key!;
+        const n = items.filter((li) => matches(li, k) && li.dataset[attr(k)] === c.dataset.value).length;
+        c.querySelector('[data-count]')!.textContent = String(n);
+        c.setAttribute('aria-pressed', String(state[k].has(c.dataset.value!)));
+        c.disabled = n === 0 && !state[k].has(c.dataset.value!);
+      }
+      const by = sort.value;
+      const sorted = [...items].sort((a, b) => {
+        if (by === 'year') return Number(a.dataset.year) - Number(b.dataset.year);
+        if (by === 'evidence') return Number(b.dataset.rank) - Number(a.dataset.rank) || a.dataset.name!.localeCompare(b.dataset.name!);
+        return a.dataset.name!.localeCompare(b.dataset.name!, document.documentElement.lang);
+      });
+      sorted.forEach((li) => grid.appendChild(li));
+      document.getElementById('shown')!.textContent = String(shown);
+      document.getElementById('empty')!.classList.toggle('hidden', shown > 0);
+      const q = new URLSearchParams();
+      for (const k of keys) if (state[k].size) q.set(k, [...state[k]].join(','));
+      if (sort.value !== 'name') q.set('sort', sort.value);
+      const s = q.toString();
+      history.replaceState(null, '', s ? `?${s}` : location.pathname);
+    }
+
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        const set = state[c.dataset.key!];
+        const v = c.dataset.value!;
+        if (set.has(v)) set.delete(v);
+        else set.add(v);
+        apply();
+      }),
+    );
+    sort.addEventListener('change', apply);
+    document.getElementById('reset')!.addEventListener('click', () => {
+      keys.forEach((k) => state[k].clear());
+      sort.value = 'name';
+      apply();
+    });
+    apply();
+  </script>
+</Base>

@@ -1,0 +1,10 @@
+---
+import LawView from '../../views/LawView.astro';
+import { getLaws } from '../../lib/laws';
+export async function getStaticPaths() {
+  const laws = await getLaws('en');
+  return laws.map((law) => ({ params: { slug: law.slug }, props: { law } }));
+}
+const { law } = Astro.props;
+---
+<LawView law={law} lang="en" />

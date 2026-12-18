@@ -1,0 +1,6 @@
+---
+import { emblemSvg } from '../lib/emblems';
+interface Props { slug: string; domain: string; class?: string; rounded?: boolean }
+const { slug, domain, class: cls = '', rounded = true } = Astro.props;
+---
+<div class:list={['tile', rounded && 'rounded-[10px]', cls]} data-domain={domain} set:html={emblemSvg(slug)} />

@@ -1,0 +1,21 @@
+---
+import { evidenceLabel, evidenceHint, type Lang } from '../i18n';
+import type { EVIDENCE } from '../schema';
+interface Props { level: (typeof EVIDENCE)[number]; lang: Lang; size?: 'sm' | 'md' | 'lg'; label?: boolean }
+const { level, lang, size = 'md', label = true } = Astro.props;
+const filled = { strong: 3, moderate: 2, weak: 1, unverified: 0 }[level];
+const dims = { sm: 'h-2 w-3.5', md: 'h-2.5 w-5', lg: 'h-3.5 w-8' }[size];
+---
+<span class="inline-flex items-center gap-2" title={evidenceHint[level][lang]} data-evidence={level}>
+  <span class="inline-flex gap-[3px]" role="img" aria-label={`${lang === 'en' ? 'Evidence' : '証拠の強さ'}: ${evidenceLabel[level][lang]}`}>
+    {[0, 1, 2].map((i) => (
+      <span
+        class:list={[dims, 'rounded-[2px]']}
+        style={level === 'unverified'
+          ? 'border:1.25px dashed var(--ink-3)'
+          : i < filled ? 'background:var(--ink)' : 'background:var(--meter-off)'}
+      />
+    ))}
+  </span>
+  {label && <span class:list={['mono uppercase tracking-wide', size === 'lg' ? 'text-xs' : 'text-[0.68rem]', level === 'unverified' ? 'text-ink-3' : 'text-ink-2']}>{evidenceLabel[level][lang]}</span>}
+</span>

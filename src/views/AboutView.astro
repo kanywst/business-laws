@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import EvidenceMeter from '../components/EvidenceMeter.astro';
+import Verdict from '../components/Verdict.astro';
+import {
+  t,
+  domainLabel,
+  kindLabel,
+  evidenceHint,
+  verdictHint,
+  eraLabel,
+  fieldLabel,
+  attributionLabel,
+  type Lang,
+} from '../i18n';
+import { DOMAINS, KINDS, EVIDENCE, VERDICTS, ERAS, FIELDS, ATTRIBUTION_STATUS } from '../schema';
+import { getLaws } from '../lib/laws';
+import { href, hammurabiHref, HAMMURABI, REPO } from '../lib/paths';
+import exclusions from '../../data/exclusions.json';
+import hammurabi from '../../data/hammurabi.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const laws = await getLaws(lang);
+const en = lang === 'en';
+const kindHint: Record<(typeof KINDS)[number], { en: string; ja: string }> = {
+  empirical: { en: 'A pattern found in experiments or data.', ja: '実験やデータで見つかったパターン。' },
+  'rule-of-thumb': { en: 'Practitioner experience, never tested systematically.', ja: '実務家の経験則。体系的には検証されていない。' },
+  aphorism: { en: 'A saying or metaphor. It may still point at something real.', ja: '格言・比喩。何か本当のことを指している場合もある。' },
+  theory: { en: 'A formal model or framework that makes predictions.', ja: '予測を立てる形式的なモデルや枠組み。' },
+};
+const reasons = {
+  hammurabi: { en: 'Already in Hammurabi', ja: 'Hammurabi に収録済み' },
+  engineering: { en: 'Engineering-specific', ja: 'エンジニアリング固有' },
+  'out-of-scope': { en: 'Outside business', ja: 'ビジネスの範囲外' },
+  merged: { en: 'Covered inside another entry', ja: '別の項目の中で扱う' },
+  deferred: { en: 'Candidate for a later round', ja: '次回以降の候補' },
+  'no-source': { en: 'No traceable source', ja: '出典をたどれない' },
+} as const;
+type Reason = keyof typeof reasons;
+const groups = (Object.keys(reasons) as Reason[])
+  .map((r) => ({ r, items: exclusions.candidates.filter((c) => c.reason === r) }))
+  .filter((g) => g.items.length);
+const lawTitle = new Map(laws.map((l) => [l.slug, l.text.title]));
+---
+<Base lang={lang} title={t(lang, 'navAbout')} path="/about/">
+  <div class="mx-auto max-w-[1000px] px-4 pt-12 sm:px-6">
+    <h1 class="display text-[clamp(2.2rem,5vw,3.6rem)] font-[740] leading-none">{t(lang, 'navAbout')}</h1>
+    <div class="prose-law mt-6 max-w-[66ch]">
+      {en ? (
+        <>
+          <p>Business writing is full of laws: sell shovels in a gold rush, the 2-6-2 rule, crossing the chasm. Some come from careful experiments, some from one memorable case, and some from nowhere anyone can find. They are usually quoted the same way regardless.</p>
+          <p>This site puts each one next to where it came from, why it would happen, where it breaks and how good the evidence is, so you can tell which kind you are holding. Every claim links to a source with the date it was checked. Where we could not find the origin, the page says so.</p>
+        </>
+      ) : (
+        <>
+          <p>ビジネスの世界には「法則」があふれている。ゴールドラッシュではツルハシを売れ、2-6-2 の法則、キャズム。丁寧な実験から来たものもあれば、印象的な一事例から来たもの、出どころが誰にも分からないものもある。それでも、たいてい同じ調子で引用される。</p>
+          <p>このサイトでは、法則ごとに由来・仕組み・成り立たない場面・証拠の強さを並べて、手にしているのがどの種類かを見分けられるようにした。主張にはすべて出典と確認日を付けている。由来をたどれなかったものは、そう書いてある。</p>
+        </>
+      )}
+    </div>
+
+    <!-- grading -->
+    <section class="mt-16" aria-labelledby="grading">
+      <h2 id="grading" class="display text-[1.8rem] font-[720]">{en ? 'Two separate questions' : '2 つの別々の問い'}</h2>
+      <p class="mt-2 max-w-[66ch] text-ink-2">{en ? 'How much evidence is there, and does the popular claim survive it? A law can have strong evidence and still be overstated, because the evidence supports a narrower version than people quote.' : '証拠はどれだけあるか。そして、広まっている形の主張はそれに耐えるか。証拠が強くても「言い過ぎ」になることはある。証拠が支えるのは、引用される形より狭い主張だからだ。'}</p>
+      <div class="mt-6 grid grid-cols-1 [&>*]:min-w-0 gap-4 md:grid-cols-2">
+        <div class="rounded-[16px] border border-rule bg-card p-5">
+          <h3 class="mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-3">{t(lang, 'evidence')}</h3>
+          <ul class="mt-4 space-y-4">
+            {EVIDENCE.map((e) => (
+              <li><EvidenceMeter level={e} lang={lang} /><p class="mt-1 text-sm text-ink-2">{evidenceHint[e][lang]}</p></li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-[16px] border border-rule bg-card p-5">
+          <h3 class="mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-3">{t(lang, 'verdict')}</h3>
+          <ul class="mt-4 space-y-4">
+            {VERDICTS.map((v) => (
+              <li><Verdict verdict={v} lang={lang} /><p class="mt-1 text-sm text-ink-2">{verdictHint[v][lang]}</p></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- classification -->
+    <section class="mt-16" aria-labelledby="classes">
+      <h2 id="classes" class="display text-[1.8rem] font-[720]">{en ? 'How entries are classified' : '分類の定義'}</h2>
+      <div class="mt-6 grid grid-cols-1 [&>*]:min-w-0 gap-4 md:grid-cols-2">
+        <div class="rounded-[16px] border border-rule bg-card p-5">
+          <h3 class="mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-3">{t(lang, 'domain')}</h3>
+          <ul class="mt-3 space-y-1.5 text-sm">
+            {DOMAINS.map((d) => <li data-domain={d} class="flex items-center gap-2"><span class="size-2.5 rounded-[2px]" style="background:var(--d)" /><a href={href(lang, `/laws/?domain=${d}`)}>{domainLabel[d][lang]}</a></li>)}
+          </ul>
+        </div>
+        <div class="rounded-[16px] border border-rule bg-card p-5">
+          <h3 class="mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-3">{t(lang, 'kind')}</h3>
+          <dl class="mt-3 space-y-2 text-sm">
+            {KINDS.map((k) => <div><dt class="font-semibold">{kindLabel[k][lang]}</dt><dd class="text-ink-2">{kindHint[k][lang]}</dd></div>)}
+          </dl>
+        </div>
+        <div class="rounded-[16px] border border-rule bg-card p-5">
+          <h3 class="mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-3">{t(lang, 'era')} · {t(lang, 'field')}</h3>
+          <p class="mt-3 text-sm text-ink-2">{ERAS.map((e) => eraLabel[e][lang]).join(' / ')}</p>
+          <p class="mt-2 text-sm text-ink-2">{FIELDS.map((f) => fieldLabel[f][lang]).join(' / ')}</p>
+          <p class="mt-2 text-xs text-ink-3">{en ? 'Era is set by the first documented appearance.' : '時代は、確認できた最初の記録で決める。'}</p>
+        </div>
+        <div class="rounded-[16px] border border-rule bg-card p-5">
+          <h3 class="mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-3">{t(lang, 'origin')}</h3>
+          <ul class="mt-3 space-y-1.5 text-sm text-ink-2">
+            {ATTRIBUTION_STATUS.map((s) => <li>{attributionLabel[s][lang]}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hammurabi -->
+    <section class="mt-16" aria-labelledby="ham">
+      <h2 id="ham" class="display text-[1.8rem] font-[720]">{en ? 'What is not here, and why' : '載せていないもの'}</h2>
+      <div class="prose-law mt-3 max-w-[66ch]">
+        {en ? (
+          <p>Engineering laws live in a sister site, <a href={`${HAMMURABI}/`}>Hammurabi</a>. Several laws that business people quote (Pareto, Goodhart, Parkinson, the Peter principle, sunk cost and others) are already there, so they are not repeated here. Where a law here is close to one in Hammurabi, its page links across and says how they differ. Below is every candidate we considered and turned down, with the reason.</p>
+        ) : (
+          <p>エンジニアリングの法則は姉妹サイトの <a href={`${HAMMURABI}/ja/`}>Hammurabi</a> にある。ビジネスでもよく引かれる法則（パレート、グッドハート、パーキンソン、ピーターの法則、サンクコストなど）は向こうに収録済みなので、ここでは重ねて載せない。ここの法則が Hammurabi のものと近い場合は、ページから相互にリンクし、違いを書いている。以下は検討したうえで載せなかった候補と、その理由。</p>
+        )}
+      </div>
+      <div class="mt-6 space-y-6">
+        {groups.map((g) => (
+          <div>
+            <h3 class="mono mb-2 text-[0.72rem] uppercase tracking-[0.14em] text-ink-3">{reasons[g.r][lang]} · {g.items.length}</h3>
+            <ul class="flex flex-wrap gap-1.5">
+              {g.items.map((c) => (
+                <li class="rounded-full border border-rule bg-card px-3 py-1 text-sm" title={c.note ? c.note[lang] : undefined}>
+                  {c.hammurabi ? (
+                    <a href={hammurabiHref(lang, c.hammurabi)} class="no-underline hover:underline">{en ? c.en : c.ja} ↗</a>
+                  ) : c.into ? (
+                    <a href={href(lang, `/laws/${c.into}/`)} class="no-underline hover:underline">{en ? c.en : c.ja} → {lawTitle.get(c.into)}</a>
+                  ) : (
+                    <span>{en ? c.en : c.ja}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {g.items.some((c) => c.note) && (
+              <ul class="mt-2 space-y-1 text-sm text-ink-2">
+                {g.items.filter((c) => c.note).map((c) => <li><span class="font-semibold text-ink">{en ? c.en : c.ja}</span>: {c.note![lang]}</li>)}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+      <p class="mt-4 text-xs text-ink-3">{en ? `Checked against Hammurabi on ${hammurabi.snapshot} (${hammurabi.laws.length} laws).` : `Hammurabi との照合日: ${hammurabi.snapshot}（${hammurabi.laws.length} 件）`}</p>
+    </section>
+
+    <section class="mt-16" aria-labelledby="contrib">
+      <h2 id="contrib" class="display text-[1.8rem] font-[720]">{en ? 'Corrections and additions' : '訂正と追加'}</h2>
+      <div class="prose-law mt-3 max-w-[66ch]">
+        {en ? (
+          <p>Every law is a pair of Markdown files in <a href={REPO}>the repository</a>. If a source is wrong, a date is off or a study has since failed to replicate, open an issue or a pull request. The rules for adding a law are in <a href={`${REPO}/blob/main/docs/adding-a-law.md`}>docs/adding-a-law.md</a>.</p>
+        ) : (
+          <p>法則はそれぞれ <a href={REPO}>リポジトリ</a> の Markdown ファイル 2 つでできている。出典の誤り、年のずれ、その後の再現失敗などがあれば issue か pull request で知らせてほしい。追加の手順は <a href={`${REPO}/blob/main/docs/adding-a-law.md`}>docs/adding-a-law.md</a> にある。</p>
+        )}
+      </div>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,148 @@
+---
+import Base from '../layouts/Base.astro';
+import Emblem from '../components/Emblem.astro';
+import EvidenceMeter from '../components/EvidenceMeter.astro';
+import Verdict from '../components/Verdict.astro';
+import { t, domainLabel, kindLabel, attributionLabel, type Lang } from '../i18n';
+import { getLaws, yearLabel } from '../lib/laws';
+import { href } from '../lib/paths';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const laws = await getLaws(lang);
+const bySlug = new Map(laws.map((l) => [l.slug, l]));
+
+// pairings: every "pair" or "contradicts" relation, deduplicated
+const seen = new Set<string>();
+const pairings: [string, string, string][] = [];
+for (const l of laws) {
+  for (const r of l.related) {
+    if (r.rel !== 'pair' && r.rel !== 'contradicts') continue;
+    const k = [l.slug, r.slug].sort().join('|');
+    if (seen.has(k) || !bySlug.has(r.slug)) continue;
+    seen.add(k);
+    pairings.push([l.slug, r.slug, r.rel]);
+  }
+}
+const rowLabels = [
+  t(lang, 'claim'),
+  t(lang, 'verdict'),
+  t(lang, 'firstSeen'),
+  ...laws[0].sections.map((s) => s.title),
+];
+const ROWS = 2 + rowLabels.length;
+---
+<Base lang={lang} title={t(lang, 'navCompare')} path="/compare/">
+  <div class="mx-auto max-w-[1240px] px-4 pt-12 sm:px-6">
+    <h1 class="display text-[clamp(2.2rem,5vw,3.6rem)] font-[740] leading-none">{t(lang, 'navCompare')}</h1>
+    <p class="mt-3 max-w-[60ch] text-ink-2">{t(lang, 'compareIntro')}</p>
+
+    <div class="mt-8 grid grid-cols-1 [&>*]:min-w-0 gap-3 sm:grid-cols-3" id="pickers">
+      {[0, 1, 2].map((i) => (
+        <label class="block">
+          <span class="mono mb-1 block text-[0.68rem] uppercase tracking-wider text-ink-3">{t(lang, 'compareSlot')} {i + 1}</span>
+          <select class="picker h-11 w-full rounded-xl border border-rule bg-card px-3" data-i={i}>
+            <option value="">—</option>
+            {laws.map((l) => <option value={l.slug}>{l.text.title}</option>)}
+          </select>
+        </label>
+      ))}
+    </div>
+
+    {pairings.length > 0 && (
+      <div class="mt-6">
+        <p class="mono mb-2 text-[0.68rem] uppercase tracking-wider text-ink-3">{t(lang, 'pairings')}</p>
+        <ul class="flex flex-wrap gap-2">
+          {pairings.map(([a, b, rel]) => (
+            <li>
+              <a href={`?l=${a},${b}`} data-pair={`${a},${b}`} class="inline-flex items-center gap-2 rounded-full border border-rule bg-card px-3 py-1.5 text-sm no-underline hover:border-ink-3">
+                <span data-domain={bySlug.get(a)!.domain} class="size-2 rounded-[2px]" style="background:var(--d)" />{bySlug.get(a)!.text.title}
+                <span class="text-ink-3">{rel === 'contradicts' ? '⇄' : '↔'}</span>
+                <span data-domain={bySlug.get(b)!.domain} class="size-2 rounded-[2px]" style="background:var(--d)" />{bySlug.get(b)!.text.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <div class="mt-10 overflow-x-auto pb-4">
+      <div id="board" class="compare-board grid gap-x-4" style={`grid-template-rows: repeat(${ROWS}, auto);`}>
+        <div class="sticky left-0 z-10 hidden bg-paper sm:grid" style={`grid-row: span ${ROWS}; grid-template-rows: subgrid;`}>
+          <div></div>
+          <div></div>
+          {rowLabels.map((r) => <div class="mono border-t border-rule py-4 pr-3 text-[0.68rem] uppercase tracking-wider text-ink-3">{r}</div>)}
+        </div>
+      </div>
+      <p id="compare-empty" class="py-16 text-center text-ink-3">{lang === 'en' ? 'Pick at least two laws.' : '法則を 2 つ以上選んでください。'}</p>
+    </div>
+
+    {laws.map((l) => (
+      <template data-col={l.slug}>
+        <div class="grid min-w-0" data-domain={l.domain} style={`grid-row: span ${ROWS}; grid-template-rows: subgrid;`}>
+          <div class="pb-4">
+            <Emblem slug={l.slug} domain={l.domain} class="aspect-[5/3] w-full rounded-[14px]" />
+          </div>
+          <div class="pb-5">
+            <p class="mono text-[0.68rem] uppercase tracking-wider" style="color:var(--d)">{domainLabel[l.domain][lang]}</p>
+            <h2 class="display mt-1 text-xl font-[720] leading-tight"><a href={href(lang, `/laws/${l.slug}/`)} class="no-underline hover:underline">{l.text.title}</a></h2>
+            <p class="mt-2 text-[1.05rem] font-semibold leading-snug" style="color:var(--d)">“{l.text.phrase}”</p>
+          </div>
+          <div class="border-t border-rule py-4 text-[0.95rem] leading-relaxed">{l.text.summary}</div>
+          <div class="flex flex-col gap-2 border-t border-rule py-4">
+            <Verdict verdict={l.verdict} lang={lang} />
+            <EvidenceMeter level={l.evidence} lang={lang} size="sm" />
+            <span class="mono text-[0.68rem] text-ink-3">{kindLabel[l.kind][lang]}</span>
+          </div>
+          <div class="border-t border-rule py-4 text-sm">
+            <p class="font-semibold">{yearLabel(l, lang)}</p>
+            <p class="text-ink-2">{l.text.who}</p>
+            <p class="mono mt-1 text-[0.66rem] uppercase text-ink-3">{attributionLabel[l.attribution.status][lang]}</p>
+          </div>
+          {l.sections.map((s) => (
+            <div class="prose-law border-t border-rule py-4 !text-[0.92rem] !leading-relaxed [&_sup]:hidden">
+              <p class="mono mb-2 text-[0.66rem] uppercase tracking-wider text-ink-3 sm:hidden">{s.title}</p>
+              <Fragment set:html={s.html} />
+            </div>
+          ))}
+        </div>
+      </template>
+    ))}
+  </div>
+
+  <script>
+    const board = document.getElementById('board')!;
+    const pickers = [...document.querySelectorAll<HTMLSelectElement>('.picker')];
+    const empty = document.getElementById('compare-empty')!;
+
+    function render(slugs: string[]) {
+      board.querySelectorAll('[data-rendered]').forEach((n) => n.remove());
+      const picked = slugs.filter(Boolean).slice(0, 3);
+      pickers.forEach((p, i) => (p.value = picked[i] ?? ''));
+      for (const s of picked) {
+        const tpl = document.querySelector<HTMLTemplateElement>(`template[data-col="${s}"]`);
+        if (!tpl) continue;
+        const node = tpl.content.firstElementChild!.cloneNode(true) as HTMLElement;
+        node.dataset.rendered = '';
+        board.appendChild(node);
+      }
+      board.style.setProperty('--cols', String(Math.max(picked.length, 1)));
+      const ok = picked.length >= 2;
+      board.classList.toggle('hidden', !ok);
+      empty.classList.toggle('hidden', ok);
+      const q = picked.length ? `?l=${picked.join(',')}` : location.pathname;
+      history.replaceState(null, '', q);
+    }
+
+    const fromUrl = () => (new URLSearchParams(location.search).get('l') ?? '').split(',');
+    pickers.forEach((p) => p.addEventListener('change', () => render(pickers.map((x) => x.value))));
+    document.querySelectorAll<HTMLAnchorElement>('[data-pair]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        render(a.dataset.pair!.split(','));
+        board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }),
+    );
+    render(fromUrl());
+  </script>
+</Base>
