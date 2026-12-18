@@ -1,0 +1,27 @@
+name: Source links
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check every source URL
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # Publishers, DOI resolvers and SEC answer bots with 403/429; those are checked by hand.
+          args: >-
+            --no-progress
+            --max-concurrency 8
+            --timeout 30
+            --accept '200..=299,403,429'
+            --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'
+            'content/**/*.md'
+          fail: true
