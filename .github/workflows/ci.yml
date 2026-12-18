@@ -18,7 +18,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Cache the Japanese display font
+      - name: Cache the font sources
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/fonts
@@ -31,3 +31,10 @@ jobs:
         run: npm run check
       - name: Build
         run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end checks
+        run: |
+          npx astro preview --port 4322 &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4322/business-laws/ && break; sleep 1; done
+          npm run e2e
