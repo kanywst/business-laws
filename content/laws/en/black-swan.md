@@ -36,11 +36,19 @@ sources:
     accessed: 2026-12-18
     kind: primary
   - id: fooled-2001
-    title: Fooled by Randomness (Open Library work record)
+    title: "Fooled by Randomness: The Hidden Role of Chance in the Markets and in Life"
     author: Nassim Nicholas Taleb
     year: 2001
-    publisher: Open Library
-    url: https://openlibrary.org/works/OL3295029W
+    publisher: Texere
+    url: https://archive.org/details/fooledbyrandomne00tale_0
+    accessed: 2026-12-18
+    kind: primary
+  - id: upi-2002
+    title: "Book Review: Fooled by Randomness"
+    author: Thomas J. Timmons
+    year: 2002
+    publisher: UPI
+    url: https://www.upi.com/Business_News/2002/03/26/Book-Review-Fooled-by-Randomness/66801017161280
     accessed: 2026-12-18
     kind: secondary
   - id: juvenal-6
@@ -104,7 +112,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-The metaphor is old. Juvenal's sixth satire calls something “rara avis in terris nigroque simillima cycno”, a rare bird, very like a black swan {{juvenal-6}}. Popper used the same bird to make his point about induction: however many white swans we have observed, that does not justify the conclusion that all swans are white {{popper-1959}}. Europeans did meet black swans in 1697, when Willem de Vlamingh named the Swan River in Western Australia after the large numbers he saw there {{slwa-vlamingh}}. Nassim Nicholas Taleb, who had written Fooled by Randomness in 2001 {{fooled-2001}}, turned the image into a risk concept in The Black Swan (2007) {{taleb-2007}}. We did not check whether the 2001 book already used the term in the same sense.
+The metaphor is old. Juvenal's sixth satire calls something “rara avis in terris nigroque simillima cycno”, a rare bird, very like a black swan {{juvenal-6}}. Popper used the same bird to make his point about induction: however many white swans we have observed, that does not justify the conclusion that all swans are white {{popper-1959}}. Europeans did meet black swans in 1697, when Willem de Vlamingh named the Swan River in Western Australia after the large numbers he saw there {{slwa-vlamingh}}. Nassim Nicholas Taleb already used it in Fooled by Randomness (2001), where the problem of induction is what he calls “the black swan or the rare event”, and a chapter on Popper turns on the black swans of Australia {{fooled-2001}}; a 2002 review lists “black swan events” among the book's ideas {{upi-2002}}. The Black Swan (2007) made it a risk concept of its own {{taleb-2007}}.
 
 ## Mechanism
 

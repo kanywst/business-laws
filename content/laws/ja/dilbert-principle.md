@@ -11,14 +11,14 @@ first_label: "ウォール・ストリート・ジャーナル 1995年5月22日"
 attribution:
   who: スコット・アダムス
   where: "ウォール・ストリート・ジャーナル「Manager's Journal: The Dilbert Principle」1995年5月22日。1996年の著書『The Dilbert Principle』に発展"
-  note: 1995年の記事そのものは開けなかった。文言は1996年の書評で確認し、日付はウィキペディアが引くWSJの書誌による。
+  note: 1995年の記事そのものは開けなかった。日付は1996年の著書の第1章の脚注で確かめ、見出しと面はウィキペディアが引くWSJの書誌による。
 hammurabi_notes:
   peter-principle: ピーターの法則は、有能な人が無能になる地位まで昇進し続けるという話。ディルバートの法則は、無能な人が有能な段階を経ずに意図的に昇進させられるという話。
 ---
 
 ## 由来
 
-漫画『ディルバート』の作者スコット・アダムスが、1995年のウォール・ストリート・ジャーナルの記事で初めて唱えた {{salon-1996}}。ウィキペディアは書誌を「Manager's journal: The Dilbert principle」1995年5月22日、A12面としている {{enwiki-dilbert}}。1995年2月5日の漫画にも、ドッグバートが「リーダーシップとは無能を生産の流れから取り除く自然の仕組みだ」と言う原型がある {{enwiki-dilbert}}。記事は1996年にハーパービジネスから出た著書『The Dilbert Principle』に膨らみ {{adams-1996}}、その第1章にWSJの記事本文が収められている {{barnhill-review}}。書評に引かれた原文は「the most ineffective workers are systematically moved to the place where they can do the least damage: management」である {{salon-1996,barnhill-review}}。
+漫画『ディルバート』の作者スコット・アダムスが、1995年のウォール・ストリート・ジャーナルの記事で初めて唱えた {{salon-1996}}。1996年の著書はこの記事を第1章として収め、脚注に1995年5月22日に掲載されたと書いている {{adams-1996}}。ウィキペディアは書誌を「Manager's journal: The Dilbert principle」1995年5月22日、A12面としている {{enwiki-dilbert}}。1995年2月5日の漫画にも、ドッグバートが「リーダーシップとは無能を生産の流れから取り除く自然の仕組みだ」と言う原型がある {{enwiki-dilbert}}。記事は1996年にハーパービジネスから出た著書『The Dilbert Principle』に膨らみ {{adams-1996}}、その第1章にWSJの記事本文が収められている {{barnhill-review}}。書評に引かれた原文は「the most ineffective workers are systematically moved to the place where they can do the least damage: management」である {{salon-1996,barnhill-review}}。
 
 ## 仕組み
 

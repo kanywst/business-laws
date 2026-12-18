@@ -20,7 +20,7 @@ attribution:
   who: Scott Adams
   where: "\"Manager's Journal: The Dilbert Principle\", The Wall Street Journal, 22 May 1995; expanded into the 1996 book The Dilbert Principle"
   status: secondhand
-  note: "We could not open the 1995 article; the wording is confirmed by 1996 reviews of the book, and the exact date comes from Wikipedia's citation of the WSJ archive."
+  note: "We could not open the 1995 article. Adams's 1996 book gives the date in a footnote to its first chapter; the headline and page come from Wikipedia's citation of the WSJ archive."
 related:
   - { slug: worker-ant-rule, rel: similar }
 hammurabi:
@@ -67,7 +67,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Scott Adams, creator of the Dilbert comic strip, first set out the principle in a Wall Street Journal article in 1995 {{salon-1996}}; Wikipedia cites it as “Manager's journal: The Dilbert principle”, 22 May 1995, page A12 {{enwiki-dilbert}}. An earlier form appeared in the strip of 5 February 1995, where Dogbert calls leadership “nature's way of removing morons from the productive flow” {{enwiki-dilbert}}. The article was expanded into the 1996 book The Dilbert Principle, published by HarperBusiness {{adams-1996}}, whose first chapter reprints the WSJ text {{barnhill-review}}. The wording quoted in reviews is “the most ineffective workers are systematically moved to the place where they can do the least damage: management” {{salon-1996,barnhill-review}}.
+Scott Adams, creator of the Dilbert comic strip, first set out the principle in a Wall Street Journal article in 1995 {{salon-1996}}. His 1996 book reprints it as the first chapter, with a footnote saying it appeared on 22 May 1995 {{adams-1996}}; Wikipedia cites it as “Manager's journal: The Dilbert principle”, 22 May 1995, page A12 {{enwiki-dilbert}}. An earlier form appeared in the strip of 5 February 1995, where Dogbert calls leadership “nature's way of removing morons from the productive flow” {{enwiki-dilbert}}. The article was expanded into the 1996 book The Dilbert Principle, published by HarperBusiness {{adams-1996}}, whose first chapter reprints the WSJ text {{barnhill-review}}. The wording quoted in reviews is “the most ineffective workers are systematically moved to the place where they can do the least damage: management” {{salon-1996,barnhill-review}}.
 
 ## Mechanism
 
