@@ -62,8 +62,16 @@ sources:
     title: "Bayesian Evidence Synthesis Can Reconcile Seemingly Inconsistent Results: The Case of Hotel Towel Reuse"
     author: Benjamin Scheibehenne, Tahira Jamil, Eric-Jan Wagenmakers
     year: 2016
-    publisher: Association for Psychological Science
-    url: https://www.psychologicalscience.org/news/releases/new-research-from-psychological-science-146.html
+    publisher: Psychological Science
+    url: https://doi.org/10.1177/0956797616644081
+    accessed: 2026-12-18
+    kind: review
+  - id: papakonstantinou-2025
+    title: "A systematic review and meta-analysis of the effectiveness of social norms messaging approaches for improving health behaviours in developed countries"
+    author: Trisevgeni Papakonstantinou, Sarah Lynn Flecke, C. E. R. Edmunds, Rosina Cross, Anh Tran, Natalie Gold
+    year: 2025
+    publisher: Nature Human Behaviour
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12727529/
     accessed: 2026-12-18
     kind: review
   - id: hallsworth-2017
@@ -95,7 +103,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-The label is usually credited to Robert Cialdini's 1984 book "Influence: How and Why People Agree to Things" {{cialdini-1984}}; we confirmed the edition but did not read the chapter itself. The underlying finding is older: in Solomon Asch's line-judgement experiments of the early 1950s, people went along with a unanimous but wrong group on about a third (32%) of critical trials, while 25% never conformed {{asch-summary}}.
+The label is usually credited to Robert Cialdini's 1984 book “Influence: How and Why People Agree to Things” {{cialdini-1984}}; we confirmed the edition but did not read the chapter itself. The underlying finding is older: in Solomon Asch's line-judgement experiments of the early 1950s, people went along with a unanimous but wrong group on about a third (32%) of critical trials, while 25% never conformed {{asch-summary}}.
 
 ## Mechanism
 
@@ -104,13 +112,13 @@ When people are unsure what is right, others' choices carry information, so foll
 ## In practice
 
 - Tax collection: two natural field experiments on more than 200,000 UK taxpayers found that adding social-norm messages to reminder letters raised payment of overdue tax, at little cost {{hallsworth-2017}}.
-- Menus and rankings: "most popular" lists raised demand for the listed items and diner satisfaction, with modest evidence that the effect is stronger for infrequent customers {{cai-2009}}.
-- Hotel signs: in the original towel study, "the majority of guests reuse their towels" beat a standard environmental appeal, and a norm about guests in the same room did best {{goldstein-2008}}.
+- Menus and rankings: “most popular” lists raised demand for the listed items and diner satisfaction, with modest evidence that the effect is stronger for infrequent customers {{cai-2009}}.
+- Hotel signs: in the original towel study, “the majority of guests reuse their towels” beat a standard environmental appeal, and a norm about guests in the same room did best {{goldstein-2008}}.
 
 ## Where it breaks
 
-The towel result is the textbook example, and it is shaky. Two German hotel experiments (N = 724 and 204) found that norm messages were no more effective than the standard environmental message, and the "same room" effect was inconsistent {{bohner-2014}}. A later analysis reported that each of five replications on its own failed to support the original, and that evidence for the effect appeared only when all studies were pooled {{scheibehenne-2016}}. Social-proof messages that work in one country, hotel or wording cannot be assumed to transfer to another {{bohner-2014}}.
+The towel result is the textbook example, and it is shaky. Two German hotel experiments (N = 724 and 204) found that norm messages were no more effective than the standard environmental message, and the effect of a norm about guests in the same room was inconsistent across the two studies; in the first it did significantly worse {{bohner-2014}}. A later analysis reported that each of five replications on its own failed to support the original, and that evidence for the effect appeared only when all studies were pooled {{scheibehenne-2016}}. Social-proof messages that work in one country, hotel or wording cannot be assumed to transfer to another {{bohner-2014}}. Across health behaviours, a 2025 preregistered meta-analysis of 89 randomized trials (n = 85,759) found a small effect that disappeared after correcting for publication bias {{papakonstantinou-2025}}.
 
 ## Evidence
 
-There are lab experiments {{asch-summary}}, randomized field experiments with real money at stake {{hallsworth-2017,cai-2009}} and a contested replication record for the best-known marketing study {{goldstein-2008,bohner-2014,scheibehenne-2016}}. The grade is moderate: the direction is consistent, but effect sizes are modest and depend on the setting, so "show that everyone does it and they will follow" is only partly right.
+There are lab experiments {{asch-summary}}, randomized field experiments with real money at stake {{hallsworth-2017,cai-2009}} and a contested replication record for the best-known marketing study {{goldstein-2008,bohner-2014,scheibehenne-2016}}. The grade is Moderate: the direction is consistent, but effect sizes are modest and depend on the setting, so “show that everyone does it and they will follow” is only partly right.

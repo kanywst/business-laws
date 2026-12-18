@@ -70,11 +70,11 @@ reviewed: 2026-12-18
 
 ## Origin
 
-W. Chan Kim and Renée Mauborgne, professors at INSEAD, set out the idea in Harvard Business Review in October 2004 {{kim-mauborgne-2004}} and expanded it into a 2005 book subtitled "How to Create Uncontested Market Space and Make the Competition Irrelevant" {{kim-mauborgne-2005}}. Red oceans are existing industries where firms fight for share; blue oceans are market space that does not yet exist. The authors say Cirque du Soleil is "just one of more than 150 blue ocean creations" they studied in over 30 industries {{kim-mauborgne-2004-full}}.
+W. Chan Kim and Renée Mauborgne, professors at INSEAD, set out the idea in Harvard Business Review in October 2004 {{kim-mauborgne-2004}} and expanded it into a 2005 book subtitled “How to Create Uncontested Market Space and Make the Competition Irrelevant” {{kim-mauborgne-2005}}. Red oceans are existing industries where firms fight for share; blue oceans are market space that does not yet exist. The authors say Cirque du Soleil is “just one of more than 150 blue ocean creations” they studied in over 30 industries {{kim-mauborgne-2004-full}}.
 
 ## Mechanism
 
-Instead of beating rivals on the industry's usual terms, a firm drops some of the factors the industry competes on and adds new ones, so that it pursues differentiation and low cost at once instead of choosing between them {{kim-mauborgne-2004-full}}. The authors argue that blue ocean creators usually face no credible challenge "for ten to 15 years", because imitators face scale disadvantages, organisational politics and brand conflicts {{kim-mauborgne-2004-full}}.
+Instead of beating rivals on the industry's usual terms, a firm drops some of the factors the industry competes on and adds new ones, so that it pursues differentiation and low cost at once instead of choosing between them {{kim-mauborgne-2004-full}}. The authors argue that blue ocean creators usually face no credible challenge “for ten to 15 years”, because imitators face scale disadvantages, organisational politics and brand conflicts {{kim-mauborgne-2004-full}}.
 
 ## In practice
 
@@ -84,8 +84,8 @@ Instead of beating rivals on the industry's usual terms, a firm drops some of th
 
 ## Where it breaks
 
-The case base was assembled by the authors after the fact. Reviews of the literature note that there have been few attempts to test the framework, that critics argue it "suffers from a selection bias" because the success stories are described in hindsight, and that some see it as new labels for old strategy concepts {{madsen-slatten-2019}}. The 108-company figures come from the authors' own study, not an independent one {{kim-mauborgne-2004-full}}. Even the supportive Dutch study found that competition eventually erodes the profits from innovation, over about 15 years, and recommended blending blue-ocean and competitive strategy rather than choosing one {{burke-2010}}.
+The case base was assembled by the authors after the fact. Reviews of the literature note that there have been few attempts to test the framework, that critics argue it “suffers from a selection bias” because the success stories are described in hindsight, and that some see it as new labels for old strategy concepts {{madsen-slatten-2019}}. The 108-company figures come from the authors' own study, not an independent one {{kim-mauborgne-2004-full}}. Even the supportive Dutch study found that competition eventually erodes the profits from innovation, over about 15 years, and recommended blending blue-ocean and competitive strategy rather than choosing one {{burke-2010}}.
 
 ## Evidence
 
-The evidence is mostly case studies chosen by the authors {{kim-mauborgne-2004-full,kim-mauborgne-2005}}, plus one industry-level statistical test that was broadly supportive but, in its authors' words, "one study doesn't constitute proof" {{burke-2010}}. Critics in the management literature point to selection bias and thin testing {{madsen-slatten-2019}}. The grade is weak: creating new demand can pay, but "make the competition irrelevant" overstates how long that lasts and how often it works.
+The evidence is mostly case studies chosen by the authors {{kim-mauborgne-2004-full,kim-mauborgne-2005}}, plus one industry-level statistical test that was broadly supportive but, in its authors' words, “one study doesn't constitute proof” {{burke-2010}}. Critics in the management literature point to selection bias and thin testing {{madsen-slatten-2019}}. The grade is Weak: creating new demand can pay, but “make the competition irrelevant” overstates how long that lasts and how often it works.

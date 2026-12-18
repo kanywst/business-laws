@@ -6,7 +6,7 @@ aliases:
 phrase: "The event that changes everything is the one nobody saw coming."
 summary: Rare, high-impact events that sit outside past experience dominate outcomes and are explained away after the fact. Fat tails are real, but the label is often stuck on shocks that were foreseeable, and the concept is hard to test as a forecasting claim.
 holds: "In fat-tailed domains a few extreme observations dominate the total, as Taleb's statistical work and the 2020 tail-hedge payoff show."
-fails: "No test could show that black swans dominate outcomes, and the label gets stuck on foreseeable risks like COVID-19, which Taleb called a white swan."
+fails: "No test could show that black swans dominate outcomes, and the label gets stuck on foreseeable risks like COVID-19, which Taleb said was predictable."
 domain: risk
 kind: theory
 evidence: weak
@@ -21,7 +21,7 @@ attribution:
   who: Nassim Nicholas Taleb
   where: "The Black Swan: The Impact of the Highly Improbable (Random House, 2007)"
   status: primary
-  note: "The image is much older: Juvenal used a black swan for a near-impossible thing, and Popper used white swans to show the limits of induction. Taleb's contribution is the three-part definition and the link to fat-tailed risk."
+  note: "The image is much older: Juvenal used a black swan for something vanishingly rare, and Popper used white swans to show the limits of induction. Taleb's contribution is the three-part definition and the link to fat-tailed risk."
 related:
   - { slug: antifragility, rel: pair }
 hammurabi:
@@ -78,6 +78,12 @@ sources:
     url: https://finance.yahoo.com/news/universa-investments-march-performance-164113528.html
     accessed: 2026-12-18
     kind: secondary
+  - id: enwiki-universa
+    title: Universa Investments
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Universa_Investments
+    accessed: 2026-12-18
+    kind: secondary
   - id: strongtowns-2020
     title: "Not a Black Swan: Nassim Taleb on What the Coronavirus Teaches Us About Our Institutions"
     year: 2020
@@ -98,7 +104,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-The metaphor is old. Juvenal's sixth satire calls something "rara avis in terris nigroque simillima cycno", a rare bird, very like a black swan {{juvenal-6}}. Popper used the same bird to make his point about induction: however many white swans we have observed, that does not justify the conclusion that all swans are white {{popper-1959}}. Europeans did meet black swans in 1697, when Willem de Vlamingh named the Swan River in Western Australia after the large numbers he saw there {{slwa-vlamingh}}. Nassim Nicholas Taleb, who had written Fooled by Randomness in 2001 {{fooled-2001}}, turned the image into a risk concept in The Black Swan (2007) {{taleb-2007}}. We did not check whether the 2001 book already used the term in the same sense.
+The metaphor is old. Juvenal's sixth satire calls something “rara avis in terris nigroque simillima cycno”, a rare bird, very like a black swan {{juvenal-6}}. Popper used the same bird to make his point about induction: however many white swans we have observed, that does not justify the conclusion that all swans are white {{popper-1959}}. Europeans did meet black swans in 1697, when Willem de Vlamingh named the Swan River in Western Australia after the large numbers he saw there {{slwa-vlamingh}}. Nassim Nicholas Taleb, who had written Fooled by Randomness in 2001 {{fooled-2001}}, turned the image into a risk concept in The Black Swan (2007) {{taleb-2007}}. We did not check whether the 2001 book already used the term in the same sense.
 
 ## Mechanism
 
@@ -106,8 +112,8 @@ Taleb's definition has three parts: the event is unpredictable, it carries a mas
 
 ## In practice
 
-- Tail-hedging funds sell protection against exactly these events. Universa Investments, advised by Taleb, reported a +3,612% net return in March 2020, measured on required invested capital at the start of the year rather than on total assets {{universa-2020}}.
-- The label is also used as an excuse. Taleb rejected calling COVID-19 a black swan and called it "a white swan if ever there was one", because pandemics had been widely predicted {{strongtowns-2020}}.
+- Tail-hedging funds sell protection against exactly these events. Universa Investments, which has Taleb as its scientific advisor {{enwiki-universa}}, reported a +3,612% net return on capital in March 2020, “based on required invested capital at the start of the year” {{universa-2020}}.
+- The label is also used as an excuse. Taleb rejected calling COVID-19 a black swan: he had predicted the pandemic, and The New Yorker summed up his view as “a white swan if ever there was one” {{strongtowns-2020}}.
 
 ## Where it breaks
 
@@ -115,4 +121,4 @@ A black swan is relative to someone's knowledge: Aven argues the term only makes
 
 ## Evidence
 
-The fat-tail part rests on statistical work, much of it Taleb's own {{taleb-fat-tails}}, and on cases such as the 2020 tail-hedge payoff {{universa-2020}}. The black swan claim itself is close to a definition, and risk researchers have spent their effort clarifying what it should mean rather than testing it {{aven-2013}}. Graded "weak": the idea is useful, but there is no test that could show "black swans dominate outcomes" to be false, and the popular use as "nobody could have known" is often wrong.
+The fat-tail part rests on statistical work, much of it Taleb's own {{taleb-fat-tails}}, and on cases such as the 2020 tail-hedge payoff {{universa-2020}}. The black swan claim itself is close to a definition, and risk researchers have spent their effort clarifying what it should mean rather than testing it {{aven-2013}}. Graded Weak: the idea is useful, but there is no test that could show “black swans dominate outcomes” to be false, and the popular use as “nobody could have known” is often wrong.

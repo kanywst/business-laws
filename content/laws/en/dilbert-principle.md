@@ -67,22 +67,22 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Scott Adams, creator of the Dilbert comic strip, first set out the principle in a Wall Street Journal article in 1995 {{salon-1996}}; Wikipedia cites it as "Manager's journal: The Dilbert principle", 22 May 1995, page A12 {{enwiki-dilbert}}. The article was expanded into the 1996 book The Dilbert Principle, published by HarperBusiness {{adams-1996}}, whose first chapter reprints the WSJ text {{barnhill-review}}. The wording quoted in reviews is "the most ineffective workers are systematically moved to the place where they can do the least damage: management" {{salon-1996,barnhill-review}}.
+Scott Adams, creator of the Dilbert comic strip, first set out the principle in a Wall Street Journal article in 1995 {{salon-1996}}; Wikipedia cites it as “Manager's journal: The Dilbert principle”, 22 May 1995, page A12 {{enwiki-dilbert}}. An earlier form appeared in the strip of 5 February 1995, where Dogbert calls leadership “nature's way of removing morons from the productive flow” {{enwiki-dilbert}}. The article was expanded into the 1996 book The Dilbert Principle, published by HarperBusiness {{adams-1996}}, whose first chapter reprints the WSJ text {{barnhill-review}}. The wording quoted in reviews is “the most ineffective workers are systematically moved to the place where they can do the least damage: management” {{salon-1996,barnhill-review}}.
 
 ## Mechanism
 
-As satire, the mechanism is damage control: if someone cannot do the real work, move them to a role that seems to produce nothing measurable {{salon-1996}}. Adams framed it as a successor to the Peter principle, where people were at least once good at something before being promoted; in his version, incompetent workers go "directly to management without ever passing through the temporary competence stage" {{salon-1996}}. He also said much of his material came from readers' stories, not from data {{barnhill-review}}.
+As satire, the mechanism is damage control: if someone cannot do the real work, move them to the place “where they can do the least damage” {{salon-1996}}. Adams framed it as a successor to the Peter principle, where people were at least once good at something before being promoted; in his version, incompetent workers go “directly to management without ever passing through the temporary competence stage” {{salon-1996}}. He also said 80 percent of his material came from readers {{barnhill-review}}.
 
 ## In practice
 
-- The idea survives as shorthand for management that looks disconnected from the work; a 1996 review read the book as "a surprisingly bitter vision of the business world" built from real office absurdities {{salon-1996}}.
+- The idea survives as shorthand for management that looks disconnected from the work; a 1996 review read the book as “a surprisingly bitter vision of the business world” built from real office absurdities {{salon-1996}}.
 - Where promotion data exist, they point the other way. In performance microdata on sales workers at 131 firms, companies promoted their best sellers, even when other workers had better predictors of managerial success {{benson-2019}}.
-- The same study found firms put less weight on sales numbers when the manager role carried more responsibility, which is the opposite of parking weak performers in management {{benson-2019}}.
+- The same study found firms put less weight on sales numbers when the manager role carried more responsibility, which suggests firms protect important manager roles rather than park weak performers there {{benson-2019}}.
 
 ## Where it breaks
 
-Taken literally, the claim predicts that low performers are promoted more often, and the best available evidence on promotion finds the reverse {{benson-2019}}. That evidence comes from sales jobs, where output is easy to measure; in roles where performance is hard to see, nobody has tested Adams's version. It is also self-described satire, built from anecdotes readers sent in {{barnhill-review}}.
+Taken literally, the claim predicts that low performers are promoted more often, and the best available evidence on promotion finds the reverse {{benson-2019}}. That evidence comes from sales jobs, where output is easy to measure; in roles where performance is hard to see, nobody has tested Adams's version. It is a humour book, and Adams said 80 percent of his material comes from readers {{barnhill-review}}.
 
 ## Evidence
 
-We found no study that tests the Dilbert principle as stated. The closest data concern the Peter principle and show firms promoting top performers, not the least effective {{benson-2019}}. Graded unverified: it is a joke with a real grievance behind it, not an empirical claim anyone has checked.
+We found no study that tests the Dilbert principle as stated. The closest data concern the Peter principle and show firms promoting top performers, not the least effective {{benson-2019}}. Evidence: None found; verdict: Untested. It is a joke with a real grievance behind it, not an empirical claim anyone has checked.

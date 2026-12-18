@@ -5,7 +5,7 @@ aliases:
   - Gain-loss framing
   - Attribute framing
 phrase: "It's not what you say, it's how you say it."
-summary: Equivalent descriptions of the same choice (lives saved vs lost, 75% lean vs 25% fat, cash discount vs card surcharge) shift preferences. Reliable in a meta-analysis and large replications, but small to moderate and dependent on the kind of frame.
+summary: Equivalent descriptions of the same choice (lives saved vs lost, 75% lean vs 25% fat, cash discount vs card surcharge) shift preferences. Reliable in meta-analyses and a large replication, but small to moderate and dependent on the kind of frame.
 holds: "A meta-analysis of 136 papers and nearly 30,000 people found framing reliable, and the disease problem replicated across 36 Many Labs samples."
 fails: "Size depends on how the frame is built: tasting the beef shrank the '75% lean' label's effect, and results for one frame type do not carry to another."
 domain: decision
@@ -68,27 +68,35 @@ sources:
     url: http://bear.warrington.ufl.edu/brenner/mar7588/Papers/thaler-jebo1980.pdf
     accessed: 2026-12-18
     kind: study
+  - id: steiger-kuhberger-2018
+    title: "A Meta-Analytic Re-Appraisal of the Framing Effect"
+    author: Alexander Steiger, Anton Kühberger
+    year: 2018
+    publisher: Zeitschrift für Psychologie 226(1), 45-55
+    url: https://doi.org/10.1027/2151-2604/a000321
+    accessed: 2026-12-18
+    kind: review
 reviewed: 2026-12-18
 ---
 
 ## Origin
 
-Amos Tversky and Daniel Kahneman named the effect in Science in 1981, showing "predictable shifts of preference when the same problem is framed in different ways" for both money and human lives {{tk-1981}}. The best-known item is the disease problem: 600 people are expected to die, and the same two programmes are described either as people saved or as people who will die; people pick the sure option under the gain wording and the gamble under the loss wording {{many-labs-2014}}.
+Amos Tversky and Daniel Kahneman named the effect in Science in 1981, showing “predictable shifts of preference when the same problem is framed in different ways” for both money and human lives {{tk-1981}}. The best-known item is the disease problem: 600 people are expected to die, and the same two programmes are described either as people saved or as people who will die; people pick the sure option under the gain wording and the gamble under the loss wording {{many-labs-2014}}.
 
 ## Mechanism
 
-Prospect theory supplies the main explanation: a description sets the reference point, gains invite caution and losses invite risk-taking {{tk-1981}}. Levin, Schneider and Gaeth argue that "framing" covers three different things that work differently: risky choice framing, attribute framing (one feature described positively or negatively) and goal framing (the gain from acting vs the loss from not acting) {{levin-1998}}.
+Prospect theory supplies the main explanation: a description sets the reference point, gains invite caution and losses invite risk-taking {{tk-1981,many-labs-2014}}. Levin, Schneider and Gaeth argue that “framing” covers three different things that work differently: risky choice framing, attribute framing (one feature described positively or negatively) and goal framing (the gain from acting vs the loss from not acting) {{levin-1998}}.
 
 ## In practice
 
-- When a U.S. bill was about to let stores charge card users more, the credit card lobby preferred that any price gap "take the form of a cash discount rather than a credit card surcharge", which Thaler reads as consumers treating a discount as a forgone gain and a surcharge as an out-of-pocket cost {{thaler-1980}}.
-- Ground beef labelled "75% lean" was rated better tasting and less greasy than the same beef labelled "25% fat" {{levin-1998}}.
+- When a U.S. bill was about to let stores charge card users more, the credit card lobby preferred that any price gap “take the form of a cash discount rather than a credit card surcharge”, which Thaler reads as consumers treating a discount as a forgone gain and a surcharge as an out-of-pocket cost {{thaler-1980}}.
+- Ground beef labelled “75% lean” was rated better tasting and less greasy than the same beef labelled “25% fat” {{levin-1998}}.
 - Car insurance in New Jersey and Pennsylvania offered the same limited right to sue under opposite defaults, and far fewer New Jersey drivers kept the full right to sue {{levin-1998}}.
 
 ## Where it breaks
 
-Kühberger's meta-analysis found the effect "of small to moderate size" with "profound differences" between research designs; whether the frame changes the reference point or only what is salient, and whether people choose or rate, both matter {{kuhberger-1998}}. In the beef study, tasting the product reduced but did not eliminate the framing effect, so a label matters most before people have direct experience {{levin-1998}}. Effects found for one frame type should not be assumed for another {{levin-1998}}.
+Kühberger's meta-analysis found the effect “of small to moderate size” with “profound differences” between research designs; whether the frame changes the reference point or only what is salient, and whether people choose or rate, both matter {{kuhberger-1998}}. In the beef study, tasting the product reduced but did not eliminate the framing effect {{levin-1998}}. Effects found for one frame type should not be assumed for another {{levin-1998}}.
 
 ## Evidence
 
-A meta-analysis of 136 papers with nearly 30,000 participants and 230 effect sizes concluded that "framing is a reliable phenomenon" {{kuhberger-1998}}. The gain versus loss problem was one of the effects that replicated in the Many Labs project across 36 samples {{many-labs-2014}}. The grade is strong and the verdict holds, with the caveat that the size of the effect depends on how the frame is built {{kuhberger-1998,levin-1998}}.
+A meta-analysis of 136 papers with nearly 30,000 participants and 230 effect sizes concluded that “framing is a reliable phenomenon” {{kuhberger-1998}}. The gain versus loss problem was one of the effects that replicated in the Many Labs project across 36 samples {{many-labs-2014}}. A 2018 reanalysis correcting for publication bias put the risky-choice effect at d = 0.52 and found no sign of heavy p-hacking {{steiger-kuhberger-2018}}. The grade is Strong and the verdict Holds up, with the caveat that the size of the effect depends on how the frame is built {{kuhberger-1998,levin-1998}}.

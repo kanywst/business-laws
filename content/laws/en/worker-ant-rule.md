@@ -7,7 +7,7 @@ aliases:
 phrase: "In any group, 20% work hard, 60% are average and 20% slack off. Remove the slackers and the ratio comes back."
 summary: "A Japanese management saying dressed up as ant biology. Ant colonies do keep many workers idle, and that reserve helps colonies last, but no study found a fixed 2:6:2 split, regrouping results differ by species, and the human version is untested."
 holds: "In Hokkaido University's ant studies idle workers took over when busy ones tired, and sorted Myrmica kotokui groups returned to the original spread."
-fails: "Idle shares are put at 20-30% or about 50%, removed idle Temnothorax workers were not replaced in two weeks, and an organization model missed 2:6:2."
+fails: "Idle shares range from 20-30% to about 50%, removed idle Temnothorax workers were not replaced, and a company model split 2:6:2 by apparent effort, not output."
 domain: organization
 kind: rule-of-thumb
 evidence: weak
@@ -94,7 +94,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-The first author and first printed source are unverified. The National Diet Library's reference service could not find who ran the ant experiment behind the saying; it points to a 1983 Honda Prize lecture by Ilya Prigogine and quotes an ecologist who knew of no academic paper that is its source {{ndl-crd}}. Japanese Wikipedia says "2-6-2" was a rule about people in Japan from at least the 1960s and was only later tied to ants, citing a 1977 police magazine we could not check {{jawiki-ant}}. Hokkaido University's ant studies (2012 and 2016) are now the usual citation, but they came long after the saying {{hokudai-2012,hokudai-2016}}.
+The first author and first printed source are unverified. An answer by Chiba Prefectural Library in the National Diet Library's Collaborative Reference Database credits the “20% of worker ants don't work” findings to Eisuke Hasegawa's group at Hokkaido University, first reported in the press in 2003. It also quotes the ant researcher Shigeto Dobata, who knew of no academic paper behind the older ant story and traced its Japanese origin to Ilya Prigogine's 1983 Honda Prize lecture, which describes “a recent experiment” without saying who ran it {{ndl-crd}}. Japanese Wikipedia says “2-6-2” was a rule about people in Japan from at least the 1960s and was only later tied to ants, citing a 1977 police magazine we could not check {{jawiki-ant}}. Hokkaido University's ant studies (reported from 2003; papers in 2012 and 2016) are now the usual citation, but they came long after the saying {{hokudai-2012,hokudai-2016}}.
 
 ## Mechanism
 
@@ -103,13 +103,13 @@ In ants the proposed mechanism is response thresholds: workers differ in how str
 ## In practice
 
 - Japanese business media present the rule as a lesson for managers; a 2016 PRESIDENT Online piece by Hasegawa uses the ant work to argue against management focused only on short-term efficiency {{president-2016}}.
-- In the same piece Hasegawa says the "20% idle" figure was widely repeated but that nobody had actually checked it before his group did {{president-2016}}.
-- Japanese HR writing uses "2:6:2" to talk about keeping the top 20% of core staff; Kakinuma notes this use and that the rule has not been tested in real organizations {{kakinuma-2020}}.
+- In the same piece Hasegawa says the “20% idle” figure was widely repeated but that nobody had actually checked it before his group did {{president-2016}}.
+- Japanese HR writing uses “2:6:2” to talk about keeping the top 20% of core staff; Kakinuma notes this use and that the rule has not been shown to hold in real organizations {{kakinuma-2020}}.
 
 ## Where it breaks
 
-The ratio is not fixed. The same group's press release puts nearly idle workers at 20–30% of a colony {{hokudai-2016}}, while their paper cites estimates of about 50% inactive workers, observed about 66% of Myrmica kotokui behaviour as resting, and reports no 2:6:2 split {{hasegawa-2016}}. The regrouping claim depends on the species: in Myrmica kotokui, groups of only active or only idle workers returned to the original spread {{hokudai-2012}}, but in Temnothorax rugatulus, idle workers that were removed were not replaced even after two weeks {{charbonneau-2017}}. An agent-based model of a human organization did not converge to 2:6:2 either {{kakinuma-2020}}.
+The ratio is not fixed. The same group's press release puts nearly idle workers at 20–30% of a colony {{hokudai-2016}}, while their paper cites estimates of about 50% inactive workers, observed about 66% of Myrmica kotokui behaviour as resting, and reports no 2:6:2 split {{hasegawa-2016}}. The regrouping claim depends on the species: in Myrmica kotokui, groups of only active or only idle workers returned to the original spread {{hokudai-2012}}, but in Temnothorax rugatulus, idle workers that were removed were not replaced even after two weeks {{charbonneau-2017}}. In an agent-based model of a company, members ranked by how hard they appeared to work split roughly 2:6:2, but ranked by what they actually contributed they did not {{kakinuma-2020}}.
 
 ## Evidence
 
-There is real field and lab data that ant colonies hold many inactive workers and that they act as a reserve {{hasegawa-2016,charbonneau-2017}}. There is no data for the fixed 2:6:2 split or for the human version; the only test we found on organizations is a simulation that did not reproduce it {{kakinuma-2020}}. Graded weak: the ant part is real but narrower than the saying, the ratio is folklore, and the claim that removed slackers always reappear failed in one species {{charbonneau-2017}}.
+There is real field and lab data that ant colonies hold many inactive workers and that they act as a reserve {{hasegawa-2016,charbonneau-2017}}. There is no data for the fixed 2:6:2 split or for the human version; the only test we found on organizations is a simulation that got roughly 2:6:2 only when people were ranked by how busy they looked, not by output {{kakinuma-2020}}. Graded Weak: the ant part is real but narrower than the saying, the ratio is folklore, and the claim that removed slackers always reappear failed in one species {{charbonneau-2017}}.

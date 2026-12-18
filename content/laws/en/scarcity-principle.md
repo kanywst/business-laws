@@ -19,8 +19,8 @@ first:
   precision: exact
   label: "Brock's commodity theory, 1968"
 attribution:
-  who: Brock (commodity theory)
-  where: "Commodity theory, 1968, as cited by Lynn (1991)"
+  who: Timothy C. Brock (commodity theory)
+  where: "“Implications of commodity theory for value change”, in Psychological Foundations of Attitudes (Academic Press, 1968), as cited by Lynn (1991)"
   status: secondhand
   note: "We did not read Brock's 1968 text; the attribution and date come from Lynn's 1991 review. Cialdini's 1984 book later made scarcity one of the standard persuasion principles."
 related:
@@ -94,7 +94,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Lynn's 1991 review traces the idea to Brock's commodity theory of 1968, which holds that scarcity enhances the value of anything that can be possessed, is useful to its owner and can be transferred {{lynn-1991}}. We did not read Brock's original. A widely cited test followed in 1975, when Worchel, Lee and Adewole had people rate cookies from scarce or abundant jars {{worchel-1975}}. Cialdini's 1984 book "Influence" carried scarcity into sales practice {{cialdini-1984}}.
+Lynn's 1991 review traces the idea to Brock's commodity theory of 1968, which holds that scarcity enhances the value of anything that can be possessed, is useful to its owner and can be transferred {{lynn-1991}}. We did not read Brock's original. A widely cited test followed in 1975, when Worchel, Lee and Adewole had people rate cookies from scarce or abundant jars {{worchel-1975}}. Cialdini's 1984 book “Influence” carried scarcity into sales practice {{cialdini-1984}}.
 
 ## Mechanism
 
@@ -102,14 +102,14 @@ Scarce things can signal that others want them, that they are better, or that th
 
 ## In practice
 
-- Retail tactics: a 2022 meta-analysis of 416 effect sizes from 131 studies found that demand-based scarcity ("selling fast") works best for utilitarian products, supply-based scarcity ("limited edition") for experiences, and time limits for high-involvement products {{barton-2022}}.
+- Retail tactics: a 2022 meta-analysis of 416 effect sizes from 131 studies found that demand-based scarcity (“selling fast”) works best for utilitarian products, supply-based scarcity (“limited edition”) for experiences, and time limits for high-involvement products {{barton-2022}}.
 - Online shops: a crawl of about 11,000 shopping sites found countdown timers on 361 sites and low-stock messages on 581; 157 timers on 140 sites were deceptive (the timer reset, or the offer stayed valid after it expired), and 17 sites showed low-stock counts that were generated on a schedule or at random {{mathur-2019}}.
-- Travel booking: after a UK investigation, six hotel booking sites agreed in 2019 to stop giving "a false impression of the availability or popularity of a hotel" and to stop placing sold-out hotels in results to rush people {{cma-2019}}.
+- Travel booking: after a UK investigation, six hotel booking sites agreed in 2019 to stop giving “a false impression of the availability or popularity of a hotel” and to stop placing sold-out hotels in results to rush people {{cma-2019}}.
 
 ## Where it breaks
 
-The average effect is small: Lynn's meta-analysis reported r = 0.12 for scarcity on perceived value, as summarised in the 2022 meta-analysis {{barton-2022}}. That meta-analysis also found the overall effect was not significant in Germany or the Netherlands, and its outcome is stated purchase intention, not actual sales {{barton-2022}}. Fake scarcity carries legal risk: the FTC has described countdown timers that make an offer look time-limited when it is not as a dark pattern {{ftc-2022}}, and EU guidance lists "fake timers and limited stock claims" under the ban on falsely stating that a product is available only for a very limited time {{eu-ucpd-2021}}.
+The average effect is small: Lynn's meta-analysis reported r = 0.12 for scarcity on perceived value, as summarised in the 2022 meta-analysis {{barton-2022}}. The 2022 meta-analysis put the pooled effect on purchase intention at δ = 0.31, but only 24 of its effect sizes measured actual behaviour and 6 came from field studies {{barton-2022}}. It also found the overall effect was not significant in Germany or the Netherlands, and its outcome is stated purchase intention, not actual sales {{barton-2022}}. Fake scarcity carries legal risk: the FTC has described countdown timers that make an offer look time-limited when it is not as a dark pattern {{ftc-2022}}, and EU guidance lists “fake timers and limited stock claims” under the ban on falsely stating that a product is available only for a very limited time {{eu-ucpd-2021}}.
 
 ## Evidence
 
-There are lab experiments {{worchel-1975}} and two meta-analyses, the second covering 131 studies {{lynn-1991,barton-2022}}. The direction is consistent, but the effect is modest, depends on the source of scarcity and the product, and was absent in some countries {{barton-2022}}, so the grade is moderate. The popular version, "add a countdown and sales go up", is partly right at best, and when the scarcity is invented it is a regulatory problem {{mathur-2019,ftc-2022,eu-ucpd-2021}}.
+There are lab experiments {{worchel-1975}} and two meta-analyses, the second covering 131 studies {{lynn-1991,barton-2022}}. The direction is consistent, but the effect is modest, depends on the source of scarcity and the product, and was absent in some countries {{barton-2022}}, so the grade is Moderate. The popular version, “add a countdown and sales go up”, is partly right at best, and when the scarcity is invented it is a regulatory problem {{mathur-2019,ftc-2022,eu-ucpd-2021}}.

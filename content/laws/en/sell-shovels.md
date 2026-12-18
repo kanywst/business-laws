@@ -62,11 +62,11 @@ sources:
     url: https://ideas.repec.org/a/cup/jechis/v68y2008i04p997-1027_00.html
     accessed: 2026-12-18
     kind: study
-  - id: nvidia-fy2025
-    title: NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2025
-    year: 2025
+  - id: nvidia-fy2026
+    title: NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2026
+    year: 2026
     publisher: NVIDIA
-    url: https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2025
+    url: https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-fourth-quarter-and-fiscal-2026
     accessed: 2026-12-18
     kind: primary
   - id: sequoia-600b
@@ -89,17 +89,17 @@ reviewed: 2026-12-18
 
 ## Origin
 
-The saying has no known author. Quote Investigator traced 19th-century stories of men selling picks and shovels to miners (1876, 1881), an adage-like line in 1977 ("like selling picks and shovels at a gold rush") and the full adage in a UPI item of 19 August 1981, and found nothing linking it to Mark Twain {{qi-gold-shovel}}. The stock hero is Samuel Brannan, who in 1848 walked San Francisco shouting "Gold! Gold! Gold from the American River!", took a large share of the trade in gold country and became, his biographers say, California's first millionaire {{byu-saints-gold}}; California State Parks says he made over $100,000 "selling wares to prospectors" {{ca-parks-brannan}}. The popular detail that he bought up every pan and shovel before announcing the find is repeated widely, but we could not find it in a primary source: Unverified. Levi Strauss is the other stock example, yet his own company describes him as a dry-goods merchant who reached San Francisco in 1853, with the jeans patent coming in 1873 {{levi-history}}.
+The saying has no known author. Quote Investigator traced 19th-century stories of men selling picks and shovels to miners (1876, 1881), an adage-like line in 1977 (“like selling picks and shovels at a gold rush”) and the full adage in a UPI item of 19 August 1981, and found nothing linking it to Mark Twain {{qi-gold-shovel}}. The stock hero is Samuel Brannan, who in 1848 walked San Francisco shouting “Gold! Gold! Gold from the American River!”, took a large share of the trade in gold country and, according to a 1996 BYU history, became California's first millionaire {{byu-saints-gold}}; California State Parks says he made over $100,000 “selling wares to prospectors” {{ca-parks-brannan}}. The popular detail that he bought up every pan and shovel before announcing the find is repeated widely, but we could not find it in any primary source. Levi Strauss is the other stock example, yet his own company describes him as a dry-goods merchant who reached San Francisco in 1853, with the jeans patent coming in 1873 {{levi-history}}.
 
 ## Mechanism
 
-In a rush the prize is uncertain and most entrants will not find it, but every entrant has to buy tools, food and transport first. A supplier is paid up front by all of them, so its income depends on how many people join the rush, not on who wins. When demand arrives faster than supply, prices jump: an 1881 account says Collis Huntington sold picks and shovels to Sacramento Valley miners "at 1,000 per cent. advance" {{qi-gold-shovel}}.
+In a rush the prize is uncertain and most entrants will not find it, but every entrant has to buy tools, food and transport first. A supplier is paid up front by all of them, so its income depends on how many people join the rush, not on who wins. When demand arrives faster than supply, prices jump: an 1881 account says Collis Huntington sold picks and shovels to Sacramento Valley miners “at 1,000 per cent. advance” {{qi-gold-shovel}}.
 
 ## In practice
 
-- Investors use it as a stock-picking rule: in 1981 a fund manager told a newspaper that when everyone is digging gold, "we like to be (invested) in the pick-and-shovel business" {{qi-gold-shovel}}.
-- AI is the current textbook case. Nvidia's fiscal-2025 revenue was $130.5 billion, up 114%, and its data-center revenue rose 142% to $115.2 billion {{nvidia-fy2025}}.
-- The gap behind that case: Sequoia's David Cahn estimated in 2024 that AI end-revenue would have to cover about $600B a year to justify the infrastructure being bought, calling it "AI's $600B question" {{sequoia-600b}}.
+- Investors use it as a stock-picking rule: in April 1981 Gavin Dobson, an investor at Kemper-Murray Johnstone International, told a newspaper that when everyone is digging gold, “we like to be (invested) in the pick-and-shovel business” {{qi-gold-shovel}}.
+- AI is the current textbook case. Nvidia's fiscal-2026 revenue was $215.9 billion, up 65%, and its data-center revenue rose 68% to $193.7 billion {{nvidia-fy2026}}.
+- The gap behind that case: Sequoia's David Cahn estimated in 2024 that AI end-revenue would have to cover about $600B a year to justify the infrastructure being bought, calling it “AI's $600B question” {{sequoia-600b}}.
 
 ## Where it breaks
 
@@ -109,4 +109,4 @@ In a rush the prize is uncertain and most entrants will not find it, but every e
 
 ## Evidence
 
-The strongest test we found is Clay and Jones (2008), who used the 1850 and 1852 censuses and report that economic outcomes "were generally small or even zero for miners but were positive and large for nonminers" {{clay-jones-2008}}. That supports the saying for the California gold rush, although "nonminers" covers far more than tool sellers. For modern booms the evidence is case studies picked on both sides, such as Nvidia {{nvidia-fy2025}} and Cisco {{cisco-q3-2001}}; we found no systematic study of whether suppliers out-earn entrants across booms. Graded weak because the general strategy claim rests on selected cases, and partly because the historical core does hold.
+The strongest test we found is Clay and Jones (2008), who used the 1850 and 1852 censuses and report that economic outcomes “were generally small or even zero for miners but were positive and large for nonminers” {{clay-jones-2008}}. That supports the saying for the California gold rush, although “nonminers” covers far more than tool sellers. For modern booms the evidence is case studies picked on both sides, such as Nvidia {{nvidia-fy2026}} and Cisco {{cisco-q3-2001}}; we found no systematic study of whether suppliers out-earn entrants across booms. Graded Weak because the general strategy claim rests on selected cases, and Partly true because the historical core does hold.

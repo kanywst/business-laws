@@ -5,9 +5,9 @@ aliases:
   - Reciprocation
   - Gift exchange
 phrase: "Give something first and people will feel they owe you."
-summary: "A small unsolicited favour or gift raises the chance that people comply or give back. Lab and field experiments support this for one-off requests and donations, but in employment the extra effort bought by a gift faded within hours."
+summary: "A small unsolicited favour or gift raises the chance that people comply or give back. Lab and field experiments support this for one-off requests and donations, but at work a pay rise framed as a gift raised effort only for the first few hours."
 holds: "A free Coke raised raffle ticket buying from 0.92 to 1.73 in Regan's study, and in about 10,000 charity letters a small gift raised donors by 17%."
-fails: "A 'gift' wage raised effort in data entry and door-to-door fundraising only for a few hours, and more donors need not make a mailing profitable."
+fails: "A 'gift' wage raised effort in data entry and door-to-door fundraising only for a few hours, and the tests are of one-off asks, not lasting loyalty."
 domain: marketing
 kind: empirical
 evidence: moderate
@@ -19,7 +19,7 @@ first:
   precision: exact
 attribution:
   who: Alvin W. Gouldner
-  where: "\"The Norm of Reciprocity: A Preliminary Statement\", American Sociological Review 25(2), 1960"
+  where: "“The Norm of Reciprocity: A Preliminary Statement”, American Sociological Review 25(2), 1960"
   status: primary
   note: "Gouldner named the moral norm in sociology. Its use as a sales and persuasion principle comes from later social psychology, popularised by Cialdini's 1984 book."
 related:
@@ -60,6 +60,22 @@ sources:
     url: https://doi.org/10.1111/j.1468-0262.2007.00800.x
     accessed: 2026-12-18
     kind: study
+  - id: falk-2004-iza
+    title: "Charitable Giving as a Gift Exchange: Evidence from a Field Experiment"
+    author: Armin Falk
+    year: 2004
+    publisher: IZA Discussion Paper No. 1148
+    url: https://docs.iza.org/dp1148.pdf
+    accessed: 2026-12-18
+    kind: study
+  - id: kube-2012
+    title: "The Currency of Reciprocity: Gift Exchange in the Workplace"
+    author: Sebastian Kube, Michel André Maréchal, Clemens Puppe
+    year: 2012
+    publisher: American Economic Review
+    url: https://www.aeaweb.org/articles?id=10.1257/aer.102.4.1644
+    accessed: 2026-12-18
+    kind: study
   - id: strohmetz-2002
     title: "Sweetening the Till: The Use of Candy to Increase Restaurant Tipping"
     author: D. B. Strohmetz, B. Rind, R. Fisher, M. Lynn
@@ -81,11 +97,11 @@ reviewed: 2026-12-18
 
 ## Origin
 
-The sociologist Alvin Gouldner described a "generalized moral norm of reciprocity" in 1960 and proposed that it is one of the universal components of moral codes {{gouldner-1960}}. The classic experiment came in 1971: Dennis Regan had a confederate either buy a participant a Coke or not, then ask him to buy raffle tickets {{regan-1971}}. Cialdini's 1984 book "Influence" later carried the idea into sales and marketing {{cialdini-1984}}.
+The sociologist Alvin Gouldner described a “generalized moral norm of reciprocity” in 1960 and proposed that it is one of the universal components of moral codes {{gouldner-1960}}. The classic experiment came in 1971: Dennis Regan had a confederate either buy a participant a Coke or not, then ask him to buy raffle tickets {{regan-1971}}. Cialdini's 1984 book “Influence” later carried the idea into sales and marketing {{cialdini-1984}}.
 
 ## Mechanism
 
-Receiving a favour creates a felt obligation to return it, even when the giver was not asked and is not liked. In Regan's study with 81 Stanford students, those given a Coke by the confederate bought a mean of 1.73 tickets, against 0.92 with no favour and 1.08 when the experimenter rather than the confederate handed out the drink {{regan-1971}}. Making the confederate pleasant or unpleasant had only a weak effect, and Regan concluded that compliance was driven by normative pressure to reciprocate rather than by liking {{regan-1971}}.
+Receiving a favour creates a felt obligation to return it, even when the giver was not asked and is not liked. In Regan's study of male Stanford freshmen, those given a Coke by the confederate bought a mean of 1.73 tickets, against 0.92 with no favour and 1.08 when the experimenter rather than the confederate handed out the drink {{regan-1971}}. Making the confederate pleasant or unpleasant had only a weak effect, and Regan concluded that compliance was driven by normative pressure to reciprocate rather than by liking {{regan-1971}}.
 
 ## In practice
 
@@ -95,8 +111,8 @@ Receiving a favour creates a felt obligation to return it, even when the giver w
 
 ## Where it breaks
 
-In a labour-market field experiment, paying workers a higher wage as a "gift" raised effort in the first few hours of data entry and door-to-door fundraising, but after that there was no difference, and the employer would have done better with the market wage {{gneezy-list-2006}}. Reciprocity also does not say the return covers the cost: a higher donation rate is not the same as a profitable mailing {{falk-2007}}.
+In a labour-market field experiment, paying workers a higher wage as a “gift” raised effort in the first few hours of data entry and door-to-door fundraising, but after that there was no difference, and the employer would have done better with the market wage {{gneezy-list-2006}}. In another field experiment an in-kind gift raised output much more than cash of the same value {{kube-2012}}. In Falk's mailing the gifts did pay: the charity's estimated net gain was about 22%, with no significant drop in the next mailing, though the postcards were donated {{falk-2004-iza}}.
 
 ## Evidence
 
-The norm is backed by a controlled experiment {{regan-1971}}, randomized field experiments in fundraising and restaurants {{falk-2007,strohmetz-2002}} and a widely cited theoretical statement {{gouldner-1960}}. The grade is moderate rather than strong because the effects that have been measured are short-term, and the best-designed test in employment found that the effect wore off quickly {{gneezy-list-2006}}. "Give first and they will return it" holds for a single ask; as a lasting loyalty strategy it is untested here.
+The norm is backed by a controlled experiment {{regan-1971}}, randomized field experiments in fundraising and restaurants {{falk-2007,strohmetz-2002}} and a widely cited theoretical statement {{gouldner-1960}}. The grade is Moderate rather than Strong because the effects that have been measured are short-term, and the best-designed test in employment found that the effect wore off quickly {{gneezy-list-2006}}. “Give first and they will return it” holds for a single ask; as a lasting loyalty strategy it is untested here.

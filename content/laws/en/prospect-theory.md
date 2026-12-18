@@ -6,7 +6,7 @@ aliases:
 phrase: "Losses loom larger than gains."
 summary: People judge outcomes as gains or losses from a reference point, are risk-averse for gains and risk-seeking for losses, and overweight small probabilities. The patterns replicate widely; how strong and general loss aversion is remains disputed.
 holds: "The 1979 items replicated for 94% of items with 4,098 people in 19 countries, and Chinese factory teams worked harder for a bonus framed as a loss."
-fails: "A fixed loss aversion of about two is contested: Gal and Rucker found losses are not, on balance, more impactful than gains, and countries differ."
+fails: "A fixed loss aversion of about two is contested: Gal and Rucker judged that the evidence does not show losses outweigh gains on balance, and countries differ."
 domain: decision
 kind: theory
 evidence: strong
@@ -19,7 +19,7 @@ first:
   label: "Econometrica, March 1979"
 attribution:
   who: Daniel Kahneman and Amos Tversky
-  where: "\"Prospect Theory: An Analysis of Decision under Risk\", Econometrica 47(2), 263-292"
+  where: "“Prospect Theory: An Analysis of Decision under Risk”, Econometrica 47(2), 263-292"
   status: primary
 related:
   - { slug: framing-effect, rel: mechanism }
@@ -68,6 +68,14 @@ sources:
     url: https://www.aeaweb.org/articles?id=10.1257/jel.20221698
     accessed: 2026-12-18
     kind: review
+  - id: walasek-2024
+    title: "A meta-analysis of loss aversion in risky contexts"
+    author: Lukasz Walasek, Timothy L. Mullett, Neil Stewart
+    year: 2024
+    publisher: Journal of Economic Psychology
+    url: https://wrap.warwick.ac.uk/id/eprint/185745/13/1-s2.0-S0167487024000485-main.pdf
+    accessed: 2026-12-18
+    kind: review
   - id: gal-rucker-2018
     title: "The Loss of Loss Aversion: Will It Loom Larger Than Its Gain?"
     author: David Gal, Derek D. Rucker
@@ -97,7 +105,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Daniel Kahneman and Amos Tversky proposed prospect theory in Econometrica in March 1979 as a descriptive alternative to expected utility theory {{kt-1979}}. The paper says the value function is "steeper for losses than for gains" and expects "losses to loom larger than gains" {{kt-1979-text}}. In 1992 they published cumulative prospect theory, which keeps the same features and names diminishing sensitivity and loss aversion as the two principles behind the value function {{tk-1992}}.
+Daniel Kahneman and Amos Tversky proposed prospect theory in Econometrica in March 1979 as a descriptive alternative to expected utility theory {{kt-1979}}. The paper says the value function is “steeper for losses than for gains” and expects “losses to loom larger than gains” {{kt-1979-text}}. In 1992 they published cumulative prospect theory, which keeps the same features and names diminishing sensitivity and loss aversion as the two principles behind the value function {{tk-1992}}.
 
 ## Mechanism
 
@@ -110,8 +118,8 @@ People code outcomes as gains or losses relative to a reference point, not as fi
 
 ## Where it breaks
 
-The 1979 choice patterns replicate, but that is not the same as proving that losses always hurt more than equal gains. Gal and Rucker reviewed the evidence and concluded that "current evidence does not support that losses, on balance, tend to be any more impactful than gains" {{gal-rucker-2018}}. They argue for a more contextualized view of when losses outweigh gains, so "people hate losses twice as much" should not be applied as a fixed constant to every pricing or product decision. Even the 19-country replication reports some attenuation against 1979 and real differences between countries {{ruggeri-2020}}.
+The 1979 choice patterns replicate, but that is not the same as proving that losses always hurt more than equal gains. Gal and Rucker reviewed the evidence and concluded that “current evidence does not support that losses, on balance, tend to be any more impactful than gains” {{gal-rucker-2018}}. They argue for a more contextualized view of when losses outweigh gains, so “people hate losses twice as much” should not be applied as a fixed constant to every pricing or product decision. Even the 19-country replication reports some attenuation against 1979 and real differences between countries {{ruggeri-2020}}.
 
 ## Evidence
 
-Ruggeri and colleagues re-ran the original 1979 items with 4,098 people in 19 countries and 13 languages; 94% of items and 12 of 13 theoretical contrasts replicated, and they conclude the empirical foundations "replicate beyond any reasonable thresholds" {{ruggeri-2020}}. A meta-analysis of 607 loss-aversion estimates from 150 articles found a mean coefficient of 1.955 {{brown-2024}}. The grade is strong because the core patterns survive a large multinational replication and a meta-analysis. The verdict is partly because the popular version, a universal and fixed loss aversion of about two, is contested {{gal-rucker-2018}}.
+Ruggeri and colleagues re-ran the original 1979 items with 4,098 people in 19 countries and 13 languages; 94% of items and 12 of 13 theoretical contrasts replicated, and they conclude the empirical foundations “replicate beyond any reasonable thresholds” {{ruggeri-2020}}. A meta-analysis of 607 loss-aversion estimates from 150 articles found a mean coefficient of 1.955 {{brown-2024}}. A second meta-analysis, which refitted 19 data sets of risky choices, found a smaller loss aversion of 1.31 (95% CI 1.10–1.53) {{walasek-2024}}. The grade is Strong because the core patterns survive a large multinational replication and a meta-analysis. The verdict is Partly true because the popular version, a universal and fixed loss aversion of about two, is contested {{gal-rucker-2018}}.

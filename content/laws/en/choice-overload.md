@@ -72,7 +72,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-The claim comes from three experiments by Sheena Iyengar and Mark Lepper published in 2000 {{iyengar-lepper-2000}}. In the best-known one, a tasting booth at Draeger's Supermarket in Menlo Park, California showed either 24 or 6 Wilkin & Sons jams. The 24-jam display drew more people (60% of 242 passers-by stopped, against 40% of 260), but only 3% (4 people) of those who stopped there later bought a jar, against nearly 30% (31 people) at the 6-jam display {{iyengar-lepper-2000}}. Barry Schwartz's 2004 book "The Paradox of Choice" carried the idea to a general audience {{schwartz-2004}}.
+The claim comes from three experiments by Sheena Iyengar and Mark Lepper published in 2000 {{iyengar-lepper-2000}}. In the best-known one, a tasting booth at Draeger's Supermarket in Menlo Park, California showed either 24 or 6 Wilkin & Sons jams. The 24-jam display drew more people (60% of 242 passers-by stopped, against 40% of 260), but only 3% (4 people) of those who stopped there later bought a jar, against nearly 30% (31 people) at the 6-jam display {{iyengar-lepper-2000}}. Barry Schwartz's 2004 book “The Paradox of Choice” carried the idea to a general audience {{schwartz-2004}}.
 
 ## Mechanism
 
@@ -80,14 +80,14 @@ More options mean more comparisons, a harder time spotting a clear winner, and m
 
 ## In practice
 
-- Retirement plans: in Vanguard data on 401(k) plans, predicted participation fell about 2% for every 10 extra funds offered, from 75% with 2 funds to 61% with 59 funds {{botti-iyengar-2006}}.
+- Retirement plans: in data on about 800,000 employees in 657 companies' 401(k) plans, predicted participation fell about 2% for every 10 extra funds offered, from 75% with 2 funds to 61% with 59 funds {{botti-iyengar-2006}}.
 - Retail and recommendation design: Botti and Iyengar argue that adding stock-keeping units or showing more recommendations can leave customers worse off when products are similar or hard to tell apart, and that more choice is better when people can tell options apart {{botti-iyengar-2006}}.
-- The practical lever is usually not "fewer items" but less complexity: clearer categories, defaults and comparison aids, which target the moderators found by Chernev et al. {{chernev-2015}}.
+- The practical lever is usually not “fewer items” but less complexity: clearer categories, defaults and comparison aids, which target the moderators found by Chernev et al. {{chernev-2015}}.
 
 ## Where it breaks
 
-A 2010 meta-analysis of 63 conditions from 50 experiments (N = 5,036) found a mean effect of "virtually zero" with large variation between studies, and could not identify sufficient conditions for overload {{scheibehenne-2010}}. Large assortments also attract: in the jam study itself, more people stopped at the 24-jam display {{iyengar-lepper-2000}}. "Cut your range and sales will rise" is therefore not a safe general rule.
+A 2010 meta-analysis of 63 conditions from 50 experiments (N = 5,036) found a mean effect of “virtually zero” with large variation between studies, and could not identify sufficient conditions for overload {{scheibehenne-2010}}. Large assortments also attract: in the jam study itself, more people stopped at the 24-jam display {{iyengar-lepper-2000}}. “Cut your range and sales will rise” is therefore not a safe general rule.
 
 ## Evidence
 
-The original field and lab results are real {{iyengar-lepper-2000}}, but the two meta-analyses pull in different directions. Scheibehenne et al. found an average near zero {{scheibehenne-2010}}; Chernev et al. (99 observations, N = 7,202) found a significant effect once the four moderators are taken into account {{chernev-2015}}. The grade is weak because the claim as people repeat it, that more choice lowers sales, does not hold on average; a conditional version (complex sets, unclear preferences) has better support.
+The original field and lab results are real {{iyengar-lepper-2000}}, but the two meta-analyses pull in different directions. Scheibehenne et al. found an average near zero {{scheibehenne-2010}}; Chernev et al. (99 observations, N = 7,202) found a significant effect once the four moderators are taken into account {{chernev-2015}}. The grade is Weak because the claim as people repeat it, that more choice lowers sales, does not hold on average; a conditional version (complex sets, unclear preferences) has better support.

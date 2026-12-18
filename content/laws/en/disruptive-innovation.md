@@ -6,7 +6,7 @@ aliases:
   - Disruption theory
 phrase: "Good companies fail by serving their best customers while a cheaper, worse product eats the market from below."
 summary: "Incumbents improve for their most demanding customers and ignore cheap entrants at the low end or in new markets until those entrants move up and take the mainstream. A useful lens, but tests find few cases that fit the full theory and little predictive power."
-holds: "Blockbuster fell once Netflix, easy to ignore at first, reached its core customers, and experts saw incumbents flounder in about 62% of cited cases."
+holds: "Blockbuster fell once Netflix, ignored at first, reached its core users; in about 62% of cited cases experts said a disruptive rival made incumbents flounder."
 fails: "Only 7 of 77 cases Christensen and Raynor cited had all four elements tested, and across 36 technologies, attacks from below rarely disrupted firms."
 domain: innovation
 kind: theory
@@ -86,22 +86,22 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Joseph Bower and Clayton Christensen introduced "disruptive technologies" in Harvard Business Review in 1995, asking why leading companies fail to stay on top when technologies or markets change {{bower-christensen-1995}}. Christensen expanded it into "The Innovator's Dilemma" in 1997 {{christensen-1997}}. In 2015 he and two co-authors restated the theory because, in their words, its basic tenets had been "frequently misapplied" {{christensen-2015}}.
+Joseph Bower and Clayton Christensen introduced “disruptive technologies” in Harvard Business Review in 1995, asking why leading companies fail to stay on top when technologies or markets change {{bower-christensen-1995}}. Christensen expanded it into “The Innovator's Dilemma” in 1997 {{christensen-1997}}. In 2015 he and two co-authors restated the theory because, in their words, its basic tenets had been “frequently misapplied” {{christensen-2015}}.
 
 ## Mechanism
 
-Incumbents improve their products for their most demanding and profitable customers, which leaves some segments overserved and others ignored. An entrant takes a foothold there with something simpler or cheaper, then moves upmarket; "When mainstream customers start adopting the entrants' offerings in volume, disruption has occurred" {{christensen-2015}}. The foothold is either at the low end of an existing market or in a new market of people who were not customers before {{christensen-institute}}.
+Incumbents improve their products for their most demanding and profitable customers, which leaves some segments overserved and others ignored. An entrant takes a foothold there with something simpler or cheaper, then moves upmarket; “When mainstream customers start adopting the entrants' offerings in volume, disruption has occurred” {{christensen-2015}}. The foothold is either at the low end of an existing market or in a new market of people who were not customers before {{christensen-2015,christensen-institute}}.
 
 ## In practice
 
-- Netflix and Blockbuster: Netflix's 1997 mail-order service did not appeal to most of Blockbuster's customers, which is why ignoring it looked reasonable; Blockbuster collapsed only after Netflix's later path brought it to Blockbuster's core customers {{christensen-2015}}.
+- Netflix and Blockbuster: Netflix's 1997 mail-order service did not appeal to most of Blockbuster's customers, which is why ignoring it looked reasonable; Blockbuster collapsed only after Netflix's shift to streaming brought it to Blockbuster's core customers {{christensen-2015}}.
 - Retail clinics: the Christensen Institute gives CVS's MinuteClinic as an example of a low-cost business model entering at the bottom of an existing market {{christensen-institute}}.
 - Uber as a misuse: Christensen and co-authors argue Uber is not disruptive under their own theory, because it started in the mainstream taxi market rather than at the low end or among non-customers {{christensen-2015}}.
 
 ## Where it breaks
 
-When King and Baatartogtokh asked 79 experts about 77 cases that Christensen and Raynor had cited as disruption, "only seven of the cases (9%)" contained all four elements of the theory they tested; incumbents overshot customer needs in only a minority of cases {{king-2015}}. A test on 36 technologies in seven markets found that technologies attacking from below were introduced as often by incumbents as by entrants, were not cheaper than older technologies, and rarely disrupted firms {{sood-tellis-2011}}. Historian Jill Lepore's 2014 New Yorker essay "The Disruption Machine" attacked the case base, starting with disk drives; we could not open the essay itself, but readers' letters quote her conclusion that victory in that industry went to manufacturers "good at incremental improvements" {{harvard-magazine-2014}}. The 2015 restatement also says failures of disruptive entrants "are not evidence of the deficiencies of disruption theory", which makes the theory hard to falsify {{christensen-2015}}.
+When King and Baatartogtokh asked 79 experts about 77 cases that Christensen and Raynor had cited as disruption, “only seven of the cases (9%)” contained all four elements of the theory they tested; incumbents overshot customer needs in only a minority of cases {{king-2015}}. A test on 36 technologies in seven markets found that technologies attacking from below were introduced as often by incumbents as by entrants, were not cheaper than older technologies, and rarely disrupted firms {{sood-tellis-2011}}. Historian Jill Lepore's 2014 New Yorker essay “The Disruption Machine” attacked the case base, starting with disk drives; we could not open the essay itself, but readers' letters quote her conclusion that victory in that industry went to manufacturers “good at incremental improvements” {{harvard-magazine-2014}}. The 2015 restatement also says failures of disruptive entrants “are not evidence of the deficiencies of disruption theory”, which makes the theory hard to falsify {{christensen-2015}}.
 
 ## Evidence
 
-The support is a set of industry histories and case studies, led by Christensen's disk-drive study, in which the 2015 article reports that only 6% of sustaining entrants succeeded {{christensen-2015}}. Independent tests are few and mostly unfavourable to the full causal story {{king-2015,sood-tellis-2011}}, though King and Baatartogtokh's experts did agree that incumbents floundered in about 62% of the cases {{king-2015}}. The grade is weak: it is a useful way to look at entrants, but "any cheap newcomer will topple the leader" is overstated.
+The support is a set of industry histories and case studies, led by Christensen's disk-drive study, in which the 2015 article reports that only 6% of sustaining entrants succeeded {{christensen-2015}}. Independent tests are few and mostly unfavourable to the full causal story {{king-2015,sood-tellis-2011}}, though King and Baatartogtokh's experts did agree that incumbents floundered because of a disruptive competitor in about 62% of the cases {{king-2015}}. The grade is Weak: it is a useful way to look at entrants, but “any cheap newcomer will topple the leader” is overstated.

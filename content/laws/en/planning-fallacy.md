@@ -19,7 +19,7 @@ first:
   label: "June 1977 technical report; published 1979"
 attribution:
   who: Daniel Kahneman and Amos Tversky
-  where: "\"Intuitive Prediction: Biases and Corrective Procedures\", Decision Research technical report PTR-1042-77-6 (DTIC ADA047747)"
+  where: "“Intuitive Prediction: Biases and Corrective Procedures”, Decision Research technical report PTR-1042-77-6 (DTIC ADA047747)"
   status: primary
 related:
   - { slug: black-swan, rel: similar }
@@ -68,6 +68,14 @@ sources:
     url: https://arxiv.org/pdf/1409.0003
     accessed: 2026-12-18
     kind: review
+  - id: halkjelsvik-2012
+    title: "From origami to software development: A review of studies on judgment-based predictions of performance time"
+    author: Torleif Halkjelsvik, Magne Jørgensen
+    year: 2012
+    publisher: Psychological Bulletin
+    url: https://doi.org/10.1037/a0025996
+    accessed: 2026-12-18
+    kind: review
   - id: love-2018
     title: "Debunking fake news in a post-truth era: The plausible untruths of cost underestimation in transport infrastructure projects"
     author: Peter E. D. Love, Dominic D. Ahiaga-Dagbui
@@ -89,11 +97,11 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Daniel Kahneman and Amos Tversky used the term in a June 1977 technical report, later published in 1979: "Scientists and writers, for example, are notoriously prone to underestimate the time required to complete a project, even when they have considerable experience of past failures to live up to planned schedules" {{kt-1977}}. They called this the "planning fallacy" and noted it "frequently occurs even when underestimation of duration or cost is actually penalized" {{kt-1977}}.
+Daniel Kahneman and Amos Tversky used the term in a June 1977 technical report, later published in 1979: “Scientists and writers, for example, are notoriously prone to underestimate the time required to complete a project, even when they have considerable experience of past failures to live up to planned schedules” {{kt-1977}}. They called this the “planning fallacy” and noted it “frequently occurs even when underestimation of duration or cost is actually penalized” {{kt-1977}}.
 
 ## Mechanism
 
-Kahneman and Tversky traced it to neglect of distributional data and an "internal approach" that focuses on the specific plan instead of how similar cases turned out {{kt-1977}}. Buehler, Griffin and Ross found that people predicting their own tasks think about future scenarios rather than past experience, and explain away past overruns as external and one-off {{buehler-1994}}. Roy and colleagues propose a further cause: people also misremember how long past tasks took, so even honest use of memory gives estimates that are too short {{roy-2005}}.
+Kahneman and Tversky traced it to neglect of distributional data and an “internal approach” that focuses on the specific plan instead of how similar cases turned out {{kt-1977}}. Buehler, Griffin and Ross found that people predicting their own tasks think about future scenarios rather than past experience, and explain away past overruns as external and one-off {{buehler-1994}}. Roy and colleagues propose a further cause: people also misremember how long past tasks took, so even honest use of memory gives estimates that are too short {{roy-2005}}.
 
 ## In practice
 
@@ -103,8 +111,8 @@ Kahneman and Tversky traced it to neglect of distributional data and an "interna
 
 ## Where it breaks
 
-The bias is about one's own plans: in Buehler's studies, observers overestimated other people's completion times, and the bias disappeared when people were made to connect past experience to the new prediction {{buehler-1994}}. For large projects, psychology is not the only explanation. Love and Ahiaga-Dagbui argue that splitting cost underestimation into "error or lie" is a false dichotomy and that the data behind it are flawed {{love-2018}}; Flyvbjerg and coauthors reply that critics have offered no valid data against the finding that 86% of large transport projects overrun {{flyvbjerg-2018}}. The underestimate is clear; how much comes from optimism, deliberate lowballing or scope change is still argued.
+The bias is about one's own plans: in Buehler's studies, observers overestimated other people's completion times, and the bias disappeared when people were made to connect past experience to the new prediction {{buehler-1994}}. A review of time-prediction studies found underestimation more common than overestimation in engineering and management studies, but not in psychology studies {{halkjelsvik-2012}}. For large projects, psychology is not the only explanation. Love and Ahiaga-Dagbui argue that splitting cost underestimation into “error or lie” is a false dichotomy and that the data behind it are flawed {{love-2018}}; Flyvbjerg and coauthors reply that critics have offered no valid data against the finding that 86% of large transport projects overrun {{flyvbjerg-2018}}. The underestimate is clear; how much comes from optimism, deliberate lowballing or scope change is still argued.
 
 ## Evidence
 
-Buehler and colleagues ran five studies; in one, students predicted a thesis would take 33.9 days on average and it took 55.5 {{buehler-1994}}. Cost data on hundreds of infrastructure projects show overruns as the norm {{flyvbjerg-2006,flyvbjerg-2014}}. The grade is moderate rather than strong because there is no large preregistered replication or meta-analysis among the sources here, and the field data are contested on causes {{love-2018,flyvbjerg-2018}}. The verdict holds for the claim people make: own-project forecasts run short.
+Buehler and colleagues ran five studies; in one, students predicted a thesis would take 33.9 days on average and it took 55.5 {{buehler-1994}}. Cost data on hundreds of infrastructure projects show overruns as the norm {{flyvbjerg-2006,flyvbjerg-2014}}. The grade is Moderate rather than Strong because there is no large preregistered replication or meta-analysis among the sources here, and the field data are contested on causes {{love-2018,flyvbjerg-2018}}. The verdict is Holds up for the claim people make: own-project forecasts run short.

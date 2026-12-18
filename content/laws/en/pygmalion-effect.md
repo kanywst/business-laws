@@ -20,7 +20,7 @@ first:
   label: "Pygmalion in the Classroom, 1968"
 attribution:
   who: Robert Rosenthal and Lenore Jacobson
-  where: "Pygmalion in the Classroom (Holt, Rinehart and Winston, 1968); summary article \"Pygmalion in the classroom\", The Urban Review 3(1), 1968"
+  where: "Pygmalion in the Classroom (Holt, Rinehart and Winston, 1968); summary article “Pygmalion in the classroom”, The Urban Review 3(1), 1968"
   status: secondhand
   note: "We did not read the 1968 book itself; its design is taken from Thorndike's detailed 1968 review. The Golem appears as the negative counterpart in the title of Babad, Inbar and Rosenthal (1982)."
 related:
@@ -84,6 +84,14 @@ sources:
     url: https://doi.org/10.1037/0021-9010.85.3.386
     accessed: 2026-12-18
     kind: study
+  - id: eden-2000
+    title: "Implanting Pygmalion leadership style through workshop training: Seven field experiments"
+    author: Dov Eden, Dvora Geller, Abigail Gewirtz, Ranit Gordon-Terner, Irit Inbar, Moti Liberman, Yaffa Pass, Iris Salomon-Segev, Moriah Shalit
+    year: 2000
+    publisher: The Leadership Quarterly
+    url: https://doi.org/10.1016/S1048-9843(00)00042-4
+    accessed: 2026-12-18
+    kind: study
   - id: jussim-harber-2005
     title: "Teacher Expectations and Self-Fulfilling Prophecies: Knowns and Unknowns, Resolved and Unresolved Controversies"
     author: Lee Jussim, Kent D. Harber
@@ -97,7 +105,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Robert Rosenthal and Lenore Jacobson reported the study in 1968 {{rosenthal-jacobson-1968}}. In May 1964 pupils at one elementary school took an ability test presented to teachers as able to predict an "academic spurt"; in September each teacher received names of supposed bloomers who had in fact been picked with a table of random numbers, and the children were retested through May 1966 {{thorndike-1968}}. The authors concluded that teachers' expectations had raised the children's IQ {{thorndike-1968}}. Babad, Inbar and Rosenthal later paired Pygmalion with the Golem, the negative case {{babad-1982}}.
+Robert Rosenthal and Lenore Jacobson reported the study in 1968 {{rosenthal-jacobson-1968}}. In May 1964 pupils at one elementary school took an ability test presented to teachers as able to predict an “academic spurt”; in September each teacher received names of supposed bloomers who had in fact been picked with a table of random numbers, and the children were retested through May 1966 {{thorndike-1968}}. The authors concluded that teachers' expectations had raised the children's IQ {{thorndike-1968}}. Babad, Inbar and Rosenthal later paired Pygmalion with the Golem, the negative case {{babad-1982}}.
 
 ## Mechanism
 
@@ -111,8 +119,8 @@ Dov Eden's model runs from supervisor expectation through leadership behaviour t
 
 ## Where it breaks
 
-The original study was attacked at once: Thorndike called it "so defective technically that one can only regret that it ever got beyond the eyes of the original investigators", pointing to impossible pretest scores such as a class mean "IQ" of 31 {{thorndike-1968}}. Rosenthal replied that faulty baseline scores did not cancel the later gains measured with the same test {{ellison-2015}}. In classrooms the effects are "typically small", do not accumulate much over time, and teacher expectations may predict outcomes mainly because they are accurate {{jussim-harber-2005}}. In management, McNatt flagged the lack of research in ongoing work and in for-profit firms rather than training and the military {{mcnatt-2000}}.
+The original study was attacked at once: Thorndike called it “so defective technically that one can only regret that it ever got beyond the eyes of the original investigators”, pointing to impossible pretest scores such as a class mean “IQ” of 31 {{thorndike-1968}}. Rosenthal replied that faulty baseline scores did not cancel the later gains measured with the same test {{ellison-2015}}. In classrooms the effects are “typically small”, do not accumulate much over time, and teacher expectations may predict outcomes mainly because they are accurate {{jussim-harber-2005}}. In management, McNatt flagged the lack of research in ongoing work and in for-profit firms rather than training and the military {{mcnatt-2000}}. When managers were trained in a Pygmalion leadership style instead, seven field experiments found little influence on leaders or followers, with a small pooled effect across 61 measures (r = .13) {{eden-2000}}.
 
 ## Evidence
 
-Randomised field experiments in adult training give sizeable effects {{mcnatt-2000}}, but they cluster in military training, and the Golem side rests on very few experiments: as of 2000 only one had demonstrated it {{davidson-eden-2000}}. The 35-year classroom record points to small, often fading effects {{jussim-harber-2005}}. Graded moderate: expectation effects are real in some settings, but "raise your expectations and people will perform" is far stronger than the evidence outside training contexts.
+Randomised field experiments in adult training give sizeable effects {{mcnatt-2000}}, but they cluster in military training, and the Golem side rests on very few experiments: as of 2000 only one had demonstrated it {{davidson-eden-2000}}. The 35-year classroom record points to small, often fading effects {{jussim-harber-2005}}. Graded Moderate: expectation effects are real in some settings, but “raise your expectations and people will perform” is far stronger than the evidence outside training contexts.

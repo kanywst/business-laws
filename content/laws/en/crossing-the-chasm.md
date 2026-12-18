@@ -60,6 +60,12 @@ sources:
     url: https://openlibrary.org/works/OL718011W
     accessed: 2026-12-18
     kind: secondary
+  - id: enwiki-talc
+    title: Technology adoption life cycle
+    publisher: Wikipedia
+    url: https://en.wikipedia.org/wiki/Technology_adoption_life_cycle
+    accessed: 2026-12-18
+    kind: secondary
   - id: glm-2002
     title: "Riding the Saddle: How Cross-Market Communications Can Create a Major Slump in Sales"
     author: Jacob Goldenberg, Barak Libai, Eitan Muller
@@ -81,17 +87,17 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Geoffrey Moore published "Crossing the Chasm" in 1991 {{moore-1991}}. He took the technology adoption life cycle, which goes back to work on how farmers adopt new practices, including Beal and Bohlen's 1957 Iowa report and Everett Rogers's 1962 "Diffusion of Innovations" {{beal-bohlen-1957,rogers-1962}}, and added a break in it: "the deep and dividing chasm that separates the early adopters from the early majority" {{moore-2014}}. Moore himself writes that the original research behind the model was "done on the adoption of new strains of seed potatoes" {{moore-2014}}.
+Geoffrey Moore published “Crossing the Chasm” in 1991 {{moore-1991}}. He took the technology adoption life cycle, which goes back to work on how farmers adopt new practices, including Beal and Bohlen's 1957 Iowa report and Everett Rogers's 1962 “Diffusion of Innovations” {{beal-bohlen-1957,rogers-1962,enwiki-talc}}, and added a break in it: “the deep and dividing chasm that separates the early adopters from the early majority” {{moore-2014}}. Moore himself writes that the original research behind the model was “done on the adoption of new strains of seed potatoes” {{moore-2014}}.
 
 ## Mechanism
 
-Early adopters are visionaries buying "some kind of change agent" to "get a jump on the competition"; they want "a fundamental breakthrough", not an improvement {{moore-2014}}. The early majority are pragmatists, and for them "good references are critical to their buying decisions" {{moore-2014}}. Moore argues that "early adopters do not make good references for the early majority", so sales can stall once the early market is used up {{moore-2014}}. Moore's remedy is to "target a specific niche market as your point of attack", then pick each next segment because winning it "will help knock over the next target segment", the bowling-pin strategy {{moore-2014}}.
+Early adopters are visionaries buying “some kind of change agent” to “get a jump on the competition”; they want “a fundamental breakthrough”, not an improvement {{moore-2014}}. The early majority are pragmatists, and for them “good references are critical to their buying decisions” {{moore-2014}}. Moore argues that “early adopters do not make good references for the early majority”, so sales can stall once the early market is used up {{moore-2014}}. Moore's remedy is to “target a specific niche market as your point of attack”, then pick each next segment because winning it “will help knock over the next target segment”, the bowling-pin strategy {{moore-2014}}.
 
 ## In practice
 
 - Personal computers: US PC sales peaked in 1984 and then fell by 30%, taking seven years to recover, even though the economy was not in recession {{glm-2002}}.
 - Other consumer electronics: the same study found drops of 30% for VCR stereo decks over three years and 35.5% for cordless telephones over three years after an initial peak {{glm-2002}}.
-- Go-to-market planning: the 2014 edition, retitled for "disruptive products", frames the first mainstream entry as a D-Day landing: "Replicate D-Day, and win entry to the mainstream" {{moore-2014}}.
+- Go-to-market planning: the 2014 edition, retitled for “disruptive products”, frames the first mainstream entry as a D-Day landing: “Replicate D-Day, and win entry to the mainstream” {{moore-2014}}.
 
 ## Where it breaks
 
@@ -99,4 +105,4 @@ A mid-growth dip is not proof of a chasm. Across 10 products in 19 countries, Ch
 
 ## Evidence
 
-The chasm is a practitioner's framework; Moore describes the model as derived from an abstraction of the histories of flagship high-tech products {{moore-2014}}. Sales data show the predicted dip is common: Goldenberg, Libai and Muller found it in between one-third and one-half of consumer-electronics cases {{glm-2002}}, and it recurs across countries {{chandrasekaran-tellis-2011}}. But the dip has rival explanations and the strategic advice has no systematic test, so the grade is weak and the verdict partly.
+The chasm is a practitioner's framework; Moore describes the model as derived from an abstraction of the histories of flagship high-tech products {{moore-2014}}. Sales data show the predicted dip is common: Goldenberg, Libai and Muller found it in between one-third and one-half of consumer-electronics cases {{glm-2002}}, and it recurs across countries {{chandrasekaran-tellis-2011}}. But the dip has rival explanations and the strategic advice has no systematic test, so the grade is Weak and the verdict Partly true.

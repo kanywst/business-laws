@@ -4,8 +4,8 @@ aliases:
   - Janis's groupthink
 phrase: "A tight-knit team that values agreement will talk itself into a bad decision."
 summary: "Irving Janis's theory that cohesive groups under stress seek consensus over realistic appraisal. Built on case studies, it has little experimental support, and using it for any bad group decision goes far beyond what Janis claimed."
-holds: "Conformity pressure in groups is real, and a 1998 review credited Janis's model with considerable heuristic value."
-fails: "The symptoms do not reliably cluster, and in Park's 2000 experiment testing 23 predictions, 2 were supported and 7 came out the opposite way."
+holds: "A 1998 review found a small but growing empirical literature and credited groupthink research with considerable heuristic value."
+fails: "There is no evidence the symptoms cluster, and in Park's 2000 experiment testing 23 predictions, 2 were supported and 7 came out the opposite way."
 domain: organization
 kind: theory
 evidence: weak
@@ -65,22 +65,22 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Irving Janis introduced the term in a 1971 Psychology Today article {{aldag-2022}} and developed it in the 1972 book Victims of Groupthink {{janis-1972}}. There he defined it as "a mode of thinking that people engage in when they are deeply involved in a cohesive in-group, when the members' strivings for unanimity override their motivation to realistically appraise alternative courses of action", and chose the word to echo Orwell's "doublethink" {{janis-1972}}. His cases were US foreign-policy fiascoes such as the Bay of Pigs, Pearl Harbor, the escalation in Korea and Vietnam {{janis-1972,aldag-2022}}.
+Irving Janis introduced the term in a 1971 Psychology Today article {{aldag-2022}} and developed it in the 1972 book Victims of Groupthink {{janis-1972}}. There he defined it as “a mode of thinking that people engage in when they are deeply involved in a cohesive in-group, when the members' strivings for unanimity override their motivation to realistically appraise alternative courses of action”, and chose the word to echo Orwell's “doublethink” {{janis-1972}}. His cases were US foreign-policy fiascoes such as the Bay of Pigs, Pearl Harbor, the escalation in Korea and Vietnam {{janis-1972,aldag-2022}}.
 
 ## Mechanism
 
-Janis named high cohesion as a necessary but not sufficient condition, plus structural faults (insulation, partial leadership, no methodical procedures, similar backgrounds) and a stressful situation {{aldag-2022}}. These lead to symptoms such as an illusion of invulnerability, self-censorship, an illusion of unanimity and "mindguards" who screen out bad news, and then to defective decision making: few alternatives, ignored risks, no contingency plans {{aldag-2022}}. Janis meant it for "hot", high-stress decisions, and said it applied only when practically all symptoms were present {{aldag-2022}}.
+Janis named high cohesion as a necessary but not sufficient condition, plus structural faults (insulation, partial leadership, no methodical procedures, similar backgrounds) and a stressful situation {{aldag-2022}}. These lead to symptoms such as an illusion of invulnerability, self-censorship, an illusion of unanimity and “mindguards” who screen out bad news, and then to defective decision making: few alternatives, ignored risks, no contingency plans {{aldag-2022}}. Janis meant it for “hot”, high-stress decisions, and said it applied only when practically all symptoms were present {{aldag-2022}}.
 
 ## In practice
 
-- Executives adopted Janis's own remedies, such as appointing a devil's advocate; Janis himself warned that many "go through the motions without any apparent effect" {{janis-1972}}.
+- Janis recommended assigning a devil's advocate at every meeting, but noted the practice had already “become popular among high-level executives” and that “many go through the motions without any apparent effect” {{janis-1972}}.
 - Economists have formalised a version for firms and markets: Bénabou models how denial of bad news spreads in hierarchies and asset markets, and separates healthy group morale from groupthink {{benabou-2013}}.
 - The label is now applied to almost any corporate or public failure, from the Volkswagen emissions scandal to pandemic policy, often after the fact {{aldag-2022}}.
 
 ## Where it breaks
 
-The symptoms do not reliably cluster together, and there is no evidence they are worst in highly cohesive groups {{aldag-2022}}. In a 2000 experiment by Won-Woo Park testing 23 predictions of the model, 2 were supported and 7 came out significant in the opposite direction {{aldag-2022}}. Used as "any process that preceded a bad outcome", groupthink becomes circular: every failure can be explained by it after the fact {{aldag-2022}}.
+There is no evidence that the symptoms cluster together, or that they are worst in highly cohesive groups {{aldag-2022}}. In a 2000 experiment by Won-Woo Park testing 23 predictions of the model, 2 were supported and 7 came out significant in the opposite direction {{aldag-2022}}. Used as “any process that preceded a bad outcome”, groupthink becomes circular: every failure can be explained by it after the fact {{aldag-2022}}.
 
 ## Evidence
 
-Most support comes from historical case analyses chosen because they ended badly; a 1998 review credited the theory with "considerable heuristic value" but described only "a small, but growing" empirical literature and many derived ideas "yet to be tested" {{esser-1998}}. Critics on the 25th anniversary called the field's acceptance of the idea a case of "unthinking conformity", quoted in Aldag's 2022 review, which concludes that support is still largely absent {{aldag-2022}}. Graded weak: conformity pressure in groups is real, but Janis's specific model and the popular catch-all use are not supported.
+Most support comes from historical case analyses chosen because they ended badly; a 1998 review credited groupthink research with “considerable heuristic value” but described only “a small, but growing” empirical literature and many derived ideas “yet to be tested” {{esser-1998}}. Critics on the 25th anniversary called the field's acceptance of the idea a case of “unthinking conformity”, quoted in Aldag's 2022 review, which concludes that support is still largely absent {{aldag-2022}}. Graded Weak: Janis's specific model and the popular catch-all use are not supported.

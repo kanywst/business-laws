@@ -4,9 +4,9 @@ aliases:
   - The road to Abilene
   - Management of agreement
 phrase: "Everyone goes to Abilene, and nobody wanted to go."
-summary: "Jerry Harvey's 1974 parable of a group doing what none of its members wants, each assuming the others want it. The parable is untested; its core, misreading what peers privately think, is backed by pluralistic-ignorance research."
+summary: "Jerry Harvey's 1974 parable of a group doing what none of its members wants, each assuming the others want it. Only two small experiments reproduce the full story; its core, misreading what peers privately think, is backed by pluralistic-ignorance research."
 holds: "People misjudge what peers privately think: four studies of campus drinking norms and a survey of outside directors on US boards found this pattern."
-fails: "No study tests the full story of a group doing what no member wants; Harvey told it as a parable built on one family trip to Abilene."
+fails: "Only an online voting game and one lab task have produced it; nobody has shown real groups often do what no member wants. Harvey's case is one family trip."
 domain: organization
 kind: aphorism
 evidence: weak
@@ -69,12 +69,28 @@ sources:
     url: https://www.bps.org.uk/psychologist/groupthink-monument-truthiness
     accessed: 2026-12-18
     kind: critique
+  - id: browne-2018
+    title: "Investigating illusions of agreement in group requirements determination"
+    author: Glenn J. Browne, Radha Appan, Roozmehr Safi, Vidhya Mellarkod
+    year: 2018
+    publisher: Information & Management 55(8), 1071-1083
+    url: https://doi.org/10.1016/j.im.2018.05.013
+    accessed: 2026-12-18
+    kind: study
+  - id: flores-2025
+    title: "The Abilene Paradox: The Curse of Caring Too Much"
+    author: Lia Flores, Rachel Mannahan, Jin-Yeong Sohn
+    year: 2025
+    publisher: Southern Economic Journal 92(3), 728-742
+    url: https://doi.org/10.1002/soej.70009
+    accessed: 2026-12-18
+    kind: study
 reviewed: 2026-12-18
 ---
 
 ## Origin
 
-Jerry B. Harvey published the paradox in Organizational Dynamics in 1974 {{harvey-1974}}. It opens with a family story: on a hot July afternoon in Coleman, Texas, his father-in-law suggests driving 53 miles to Abilene for dinner, everyone agrees, and after a miserable 106-mile round trip each admits they only went along because they thought the others wanted to {{gaskins-1988}}. Harvey's point was that "the inability to manage agreement is a major source of organizational dysfunction", not the inability to manage conflict {{gaskins-1988}}.
+Jerry B. Harvey published the paradox in Organizational Dynamics in 1974 {{harvey-1974}}. It opens with a family story: on a hot July afternoon in Coleman, Texas, his father-in-law suggests driving 53 miles to Abilene for dinner, everyone agrees, and after a miserable 106-mile round trip each admits they only went along because they thought the others wanted to {{gaskins-1988}}. Harvey's point was that “the inability to manage agreement is a major source of organizational dysfunction”, not the inability to manage conflict {{gaskins-1988}}.
 
 ## Mechanism
 
@@ -83,13 +99,13 @@ Harvey explained it with five psychological ideas: action anxiety, negative fant
 ## In practice
 
 - Corporate boards: in a survey of outside directors at medium-sized US firms, directors underestimated how far fellow directors shared their concerns about a failing strategy, which made them less likely to speak up and boards slower to change course {{westphal-bednar-2005}}.
-- The same study found the misreading was stronger on boards whose outside directors were demographically similar and closely tied by friendship {{westphal-bednar-2005}}.
+- The same study found the misreading was weaker on boards whose outside directors were demographically similar and closely tied by friendship, because they talked more and found out that others shared their concerns {{westphal-bednar-2005}}.
 - A 1988 Air War College report used the paradox, alongside groupthink, to analyse the decision to launch the Challenger shuttle {{gaskins-1988}}.
 
 ## Where it breaks
 
-The story is a single anecdote, and Harvey offered it as a parable, not a finding {{gaskins-1988}}. Pluralistic ignorance shows people misjudge the norm, but it does not show that groups regularly end up doing what literally nobody wants; in Prentice and Miller's study, male students shifted their own attitudes toward the misperceived norm, so the private disagreement did not stay fixed {{prentice-miller-1993}}. Hindsight readings of disasters as "trips to Abilene" carry the same risk as groupthink: any bad outcome can be fitted to the story {{aldag-2022}}.
+The story is a single anecdote: Harvey presented it as a story from his own family and three illustrative examples, not as a tested finding {{gaskins-1988}}. Pluralistic ignorance shows people misjudge the norm, but it does not show that groups regularly end up doing what literally nobody wants; in Prentice and Miller's study, male students shifted their own attitudes toward the misperceived norm, so the private disagreement did not stay fixed {{prentice-miller-1993}}. Hindsight readings of disasters as “trips to Abilene” carry the same risk as groupthink: any bad outcome can be fitted to the story {{aldag-2022}}.
 
 ## Evidence
 
-No study we found tests the paradox in its full form. The mechanism has real support: four studies on campus drinking norms found consistent pluralistic ignorance {{prentice-miller-1993}}, and survey data from corporate boards found the same pattern linked to strategic persistence {{westphal-bednar-2005}}. Graded weak because the claim as told, that groups often act against every member's wishes, rests on a parable; the narrower claim about misread private opinion is better supported.
+Two experiments have produced the pattern: in an online sequential-voting game, subjects voted for what they thought the group preferred rather than their own preference {{flores-2025}}, and a lab study of group requirements work found behaviour consistent with an illusion of agreement {{browne-2018}}. Neither shows how often it happens in real organizations. The mechanism has real support: four studies on campus drinking norms found consistent pluralistic ignorance {{prentice-miller-1993}}, and survey data from corporate boards found the same pattern linked to strategic persistence {{westphal-bednar-2005}}. Graded Weak because the claim as told, that groups often act against every member's wishes, rests on a parable; the narrower claim about misread private opinion is better supported.

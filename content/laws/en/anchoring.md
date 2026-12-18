@@ -79,7 +79,7 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Amos Tversky and Daniel Kahneman described "adjustment from an anchor" as one of three judgment heuristics in Science in 1974, alongside representativeness and availability {{tk-1974}}. Their best-known demonstration had people estimate the percentage of African countries in the United Nations after a wheel of fortune produced a random starting number, as later summarised by Northcraft and Neale {{northcraft-neale-1987}}.
+Amos Tversky and Daniel Kahneman described “adjustment from an anchor” as one of three judgment heuristics in Science in 1974, alongside representativeness and availability {{tk-1974}}. Their best-known demonstration had people estimate the percentage of African countries in the United Nations after a wheel of fortune produced a random starting number, as later summarised by Northcraft and Neale {{northcraft-neale-1987}}.
 
 ## Mechanism
 
@@ -93,8 +93,8 @@ When a number is available, people start from it and adjust, and the adjustment 
 
 ## Where it breaks
 
-Galinsky and Mussweiler found that the first-offer advantage was eliminated when the other side thought about the opponent's alternatives, the opponent's reservation price or their own target {{galinsky-mussweiler-2001}}. Popular claims that any number in the environment (a restaurant called "Studio 97" rather than "Studio 17") raises what people will pay did not survive three high-powered studies, which found no significant incidental anchoring but robust standard anchoring {{shanks-2020}}.
+Galinsky and Mussweiler found that the first-offer advantage was eliminated when the other side thought about the opponent's alternatives, the opponent's reservation price or their own target {{galinsky-mussweiler-2001}}. Popular claims that any number in the environment (a restaurant called “Studio 97” rather than “Studio 17”) raises what people will pay did not survive three high-powered studies, which found no significant incidental anchoring but robust standard anchoring {{shanks-2020}}.
 
 ## Evidence
 
-Anchoring was one of the effects in the Many Labs replication across 36 samples; it replicated, and the original study had underestimated its size {{many-labs-2014}}. Field-like studies with real estate agents and judges show the effect in experts {{northcraft-neale-1987,englich-2006}}. Grade strong and verdict holds for the claim as usually applied (a number you are asked to consider pulls your estimate); the weaker claim about incidental background numbers is not supported {{shanks-2020}}.
+Anchoring was one of the effects in the Many Labs replication across 36 samples; it replicated, and the original study had underestimated its size {{many-labs-2014}}. Field-like studies with real estate agents and judges show the effect in experts {{northcraft-neale-1987,englich-2006}}. Graded Strong, verdict Holds up, for the claim as usually applied (a number you are asked to consider pulls your estimate); the weaker claim about incidental background numbers is not supported {{shanks-2020}}.

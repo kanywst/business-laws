@@ -7,7 +7,7 @@ laws:
   - black-swan
   - antifragility
 sources:
-  - id: taleb-2007
+  - id: taleb-2010
     title: "The Black Swan: Second Edition"
     author: Nassim Nicholas Taleb
     year: 2010
@@ -33,4 +33,4 @@ sources:
     kind: critique
 ---
 
-Tail risk is a property of a distribution: the chance of outcomes far from the average, which in fat-tailed domains is much larger than a normal curve suggests and can dominate the total {{taleb-fat-tails}}. A black swan is an event judged against what someone knew: Taleb defines it as unpredictable, massive in impact, and explained afterwards as if it had been predictable {{taleb-2007}}. A known tail risk, such as a market crash that a fund already hedges against, is by that definition not a black swan, because it was identified in advance. Aven makes the same point from risk analysis: whether an event counts as a black swan depends on the assessor's knowledge, not only on its probability {{aven-2013}}. The terms are mixed up because black swans live in the tails and Taleb writes about both, but treating every tail loss as a black swan lets people present a risk they priced, or ignored, as one nobody could have known about.
+Tail risk is a property of a distribution: the chance of outcomes far from the average, which in fat-tailed domains is much larger than a normal curve suggests and can dominate the total {{taleb-fat-tails}}. A black swan is an event judged against what someone knew: Taleb defines it as unpredictable, massive in impact, and explained afterwards as if it had been predictable {{taleb-2010}}. A known tail risk, such as a market crash that a fund already hedges against, is by that definition not a black swan, because it was identified in advance. Aven makes the same point from risk analysis: whether an event counts as a black swan depends on the assessor's knowledge, not only on its probability {{aven-2013}}. The terms are mixed up because black swans live in the tails and Taleb writes about both, but treating every tail loss as a black swan lets people present a risk they priced, or ignored, as one nobody could have known about.

@@ -5,7 +5,7 @@ aliases:
   - Familiarity principle
 phrase: "The more often people see something, the more they like it."
 summary: "Repeated exposure to a neutral stimulus tends to raise liking for it. The effect is well documented, but it rises and then falls: past a point, more repetition stops helping and can hurt, which is why ad frequency has a ceiling."
-holds: "Two meta-analyses spanning fifty years back it, and in ad experiments brand attitude kept rising with repetition up to about ten exposures."
+holds: "Two meta-analyses that together span fifty years back it, and in ad experiments attitude kept rising with repetition up to about ten exposures."
 fails: "Across 268 curves from 81 articles, liking rose and then fell with more exposures, and that curve appeared for visual but not auditory stimuli."
 domain: marketing
 kind: empirical
@@ -18,7 +18,7 @@ first:
   precision: exact
 attribution:
   who: Robert B. Zajonc
-  where: "\"Attitudinal effects of mere exposure\", Journal of Personality and Social Psychology Monograph Supplement 9(2, Pt. 2), 1968"
+  where: "“Attitudinal effects of mere exposure”, Journal of Personality and Social Psychology Monograph Supplement 9(2, Pt. 2), 1968"
   status: primary
 related:
   - { slug: social-proof, rel: similar }
@@ -60,16 +60,16 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Robert Zajonc stated the hypothesis in a 1968 monograph: "mere repeated exposure of the individual to a stimulus is a sufficient condition for the enhancement of his attitude toward it" {{zajonc-1968}}. He supported it with four kinds of evidence, including correlations between word frequency and how positive words feel, and experiments in which nonsense words and symbols were shown different numbers of times {{zajonc-1968}}. In Japan it is usually called ザイオンス効果 after him.
+Robert Zajonc stated the hypothesis in a 1968 monograph: “mere repeated exposure of the individual to a stimulus is a sufficient condition for the enhancement of his attitude toward it” {{zajonc-1968}}. He supported it with four kinds of evidence, including correlations between word frequency and how positive words feel, and experiments in which nonsense words and symbols were shown different numbers of times {{zajonc-1968}}. In Japan it is usually called ザイオンス効果 after him.
 
 ## Mechanism
 
-"Mere" exposure means only that the stimulus is made perceptible, with no reward or argument attached {{zajonc-1968}}. A familiar stimulus is processed more easily, and that ease is read as liking. Bornstein's review of two decades of studies looked at what changes the size of the effect: stimulus type and complexity, exposure time, the interval between exposures and characteristics of the viewer {{bornstein-1989}}.
+“Mere” exposure means only that the stimulus is made perceptible, with no reward or argument attached {{zajonc-1968}}. A common explanation is that a familiar stimulus is easier to process and that ease is felt as liking, but a 2017 meta-analysis concluded that existing models of the effect “do not adequately account for the findings” {{montoya-2017}}. Bornstein's review of two decades of studies looked at what changes the size of the effect: stimulus type and complexity, exposure time, the interval between exposures and characteristics of the viewer {{bornstein-1989}}.
 
 ## In practice
 
 - Advertising frequency: a meta-analysis of repetition experiments found brand attitude peaks at about ten exposures, while recall keeps rising at least to the eighth exposure {{schmidt-eisend-2015}}.
-- Scheduling: spaced exposures and low-involvement settings strengthened the effect on brand attitude, and both attitude and recall decayed over time, which is the case for keeping a campaign running at moderate weight rather than in one burst {{schmidt-eisend-2015}}.
+- Scheduling: spaced exposures and low involvement strengthened the effect on brand attitude, while massed exposures and embedded ads strengthened recall; both attitude and recall decayed over time {{schmidt-eisend-2015}}.
 - Bornstein already listed advertising among the practical uses of the effect {{bornstein-1989}}.
 
 ## Where it breaks
@@ -78,4 +78,4 @@ The relationship is an inverted U, not a straight line. Montoya et al. estimated
 
 ## Evidence
 
-Two meta-analyses of experiments span fifty years {{bornstein-1989,montoya-2017}}, and an advertising meta-analysis finds the same rise-and-plateau pattern in ad settings {{schmidt-eisend-2015}}. The effect itself is strong. The verdict is "partly" because the popular version, "more contact always means more liking", ignores the downturn and the limits by stimulus type {{montoya-2017}}.
+Two meta-analyses of experiments span fifty years {{bornstein-1989,montoya-2017}}, and an advertising meta-analysis finds the same rise-and-plateau pattern in ad settings {{schmidt-eisend-2015}}. The effect itself is strong. The verdict is Partly true because the popular version, “more contact always means more liking”, ignores the downturn and the limits by stimulus type {{montoya-2017}}.

@@ -17,7 +17,7 @@ field: economics
 first:
   year: 1985
   precision: exact
-  label: "1985 (David on QWERTY); Klemperer on switching costs 1987; Arthur on lock-in 1989"
+  label: "1985 (David on QWERTY); Arthur's lock-in model circulated from 1983 and was published in 1989; Klemperer on switching costs 1987"
 attribution:
   who: Paul A. David; W. Brian Arthur; Paul Klemperer
   where: "David, \"Clio and the Economics of QWERTY\", American Economic Review 75(2), 1985; Arthur, \"Competing Technologies, Increasing Returns, and Lock-In by Historical Events\", Economic Journal 99, 1989; Klemperer, \"Markets with Consumer Switching Costs\", Quarterly Journal of Economics, 1987"
@@ -43,6 +43,14 @@ sources:
     year: 1989
     publisher: Economic Journal
     url: https://econpapers.repec.org/RePEc:ecj:econjl:v:99:y:1989:i:394:p:116-31
+    accessed: 2026-12-18
+    kind: primary
+  - id: arthur-1983
+    title: "On Competing Technologies and Historical Small Events: The Dynamics of Choice under Increasing Returns"
+    author: W. Brian Arthur
+    year: 1983
+    publisher: IIASA Working Paper WP-83-090
+    url: https://sites.santafe.edu/~wbarthur/Papers/Arthur%20IIASA%201983%20paper.pdf
     accessed: 2026-12-18
     kind: primary
   - id: klemperer-palgrave
@@ -87,24 +95,24 @@ reviewed: 2026-12-18
 
 ## Origin
 
-Two lines of work meet here. Paul David's 1985 paper "Clio and the Economics of QWERTY" told the story of a keyboard layout that stayed standard after its reasons had gone {{david-1985}}, and W. Brian Arthur's 1989 model showed that an economy "can become locked-in, by 'random' historical events, to a technological path that is not necessarily efficient" {{arthur-1989}}. Separately, Paul Klemperer's work from 1987 on switching costs explained lock-in between a buyer and a seller; his survey describes how "Large switching costs lock in a buyer once he makes an initial purchase" {{klemperer-palgrave}}.
+Two lines of work meet here. Paul David's 1985 paper “Clio and the Economics of QWERTY” told the story of a keyboard layout that stayed standard after its reasons had gone {{david-1985}}, and W. Brian Arthur's 1989 model showed that an economy “can become locked-in, by 'random' historical events, to a technological path that is not necessarily efficient” {{arthur-1989}}; the model had circulated since a 1983 working paper in which market shares “become locked-in” {{arthur-1983}}. Separately, Paul Klemperer's work from 1987 on switching costs explained lock-in between a buyer and a seller; his survey describes how “Large switching costs lock in a buyer once he makes an initial purchase” {{klemperer-palgrave}}.
 
 ## Mechanism
 
-Switching costs arise "when transactions, learning, or pecuniary costs are incurred by a user who changes suppliers", including for refills, repairs and other follow-on purchases {{klemperer-palgrave}}. That gives sellers power after the sale, so they compete hard up front with penetration pricing and introductory offers; Klemperer calls the pattern "bargain" then "rip-off" pricing {{klemperer-palgrave}}. At the level of whole technologies, each adoption makes the next more likely when a technology improves with use, so early chance events can decide the outcome {{arthur-1989}}.
+Switching costs arise “when transactions, learning, or pecuniary costs are incurred by a user who changes suppliers”, including for refills, repairs and other follow-on purchases {{klemperer-palgrave}}. That gives sellers power after the sale, so they compete hard up front with penetration pricing and introductory offers; Klemperer calls the pattern “bargain” then “rip-off” pricing {{klemperer-palgrave}}. At the level of whole technologies, each adoption makes the next more likely when a technology improves with use, so early chance events can decide the outcome {{arthur-1989}}.
 
 ## In practice
 
-- Cloud: the UK competition authority found that "less than 1% of customers switch provider each year" and that egress fees for moving data out "reduce the ability and incentives for customers to switch or multi-cloud" {{cma-cloud-2025}}.
-- Regulation now targets it directly: under the EU Data Act, providers may charge only cost-based switching fees during a transition period, and from 12 January 2027 the Act will "entirely remove switching charges, including charges for data egress" {{eu-data-act}}.
+- Cloud: the UK competition authority found that “less than 1% of customers switch provider each year” and that egress fees for moving data out “reduce the ability and incentives for customers to switch or multi-cloud” {{cma-cloud-2025}}.
+- Regulation now targets it directly: under the EU Data Act, providers may charge only cost-based switching fees during a transition period, and from 12 January 2027 the Act will “entirely remove switching charges, including charges for data egress” {{eu-data-act}}.
 - Klemperer's everyday examples are bank accounts, learning a new software package, and frequent-flyer programmes that build switching costs through non-linear pricing {{klemperer-palgrave}}.
 
 ## Where it breaks
 
-- The famous example may be false. Liebowitz and Margolis found that the claim that Dvorak beats QWERTY "is supported only by evidence that is both scant and suspect", and called the case one that "will not withstand rigorous examination of the historical record" {{liebowitz-margolis-1990}}.
-- Lock-in does not always mean higher prices. Calibrating a model on packaged-goods data, Dubé, Hitsch and Rossi found prices "as much as 18% lower with than without switching costs", because firms fight to win customers {{dube-2009}}.
-- Klemperer himself notes that ex ante competition can hand the later profits back to buyers as early bargains, and that there "is little convincing empirical evidence" on the profit effect beyond limited lab studies {{klemperer-palgrave}}.
+- The famous example may be false. Liebowitz and Margolis found that the claim that Dvorak beats QWERTY “is supported only by evidence that is both scant and suspect”, and called the case one that “will not withstand rigorous examination of the historical record” {{liebowitz-margolis-1990}}.
+- Lock-in does not always mean higher prices. Calibrating a model on packaged-goods data, Dubé, Hitsch and Rossi found prices “as much as 18% lower with than without switching costs”, because firms fight to win customers {{dube-2009}}.
+- Klemperer notes that in the simplest models early “bargain” prices fully compensate buyers for later “rip-off” prices, though he adds that things “do not usually work so well”; on profits there “is little convincing empirical evidence”, and the limited laboratory evidence suggests switching costs raise them {{klemperer-palgrave}}.
 
 ## Evidence
 
-That switching costs exist and keep customers in place is well documented, most plainly in the cloud market data {{cma-cloud-2025}}. Theory mostly predicts that they raise profits and lower welfare, but direct evidence on that is thin and one careful calibration points the other way {{klemperer-palgrave,dube-2009}}. The stronger claim, that markets get stuck on inferior technologies by accident, has Arthur's model behind it {{arthur-1989}} but its showcase example is contested {{liebowitz-margolis-1990}}. Graded moderate, verdict partly.
+That switching costs exist and keep customers in place is well documented, most plainly in the cloud market data {{cma-cloud-2025}}. Theory mostly predicts that they raise profits and lower welfare, but direct evidence is thin: limited lab studies point to higher profits, while one careful calibration points the other way {{klemperer-palgrave,dube-2009}}. The stronger claim, that markets get stuck on inferior technologies by accident, has Arthur's model behind it {{arthur-1989}} but its showcase example is contested {{liebowitz-margolis-1990}}. Graded Moderate, verdict Partly true.
