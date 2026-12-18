@@ -5,6 +5,8 @@ aliases:
   - Black Swan theory
 phrase: "The event that changes everything is the one nobody saw coming."
 summary: Rare, high-impact events that sit outside past experience dominate outcomes and are explained away after the fact. Fat tails are real, but the label is often stuck on shocks that were foreseeable, and the concept is hard to test as a forecasting claim.
+holds: "In fat-tailed domains a few extreme observations dominate the total, as Taleb's statistical work and the 2020 tail-hedge payoff show."
+fails: "No test could show that black swans dominate outcomes, and the label gets stuck on foreseeable risks like COVID-19, which Taleb called a white swan."
 domain: risk
 kind: theory
 evidence: weak

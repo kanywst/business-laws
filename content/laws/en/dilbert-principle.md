@@ -4,6 +4,8 @@ aliases:
   - Dilbert's law
 phrase: "The most ineffective workers are moved to where they can do the least damage: management."
 summary: "Scott Adams's 1995 satire that firms promote their worst people into management to keep them from real work. A joke about management seen from below, not a tested claim; the one large promotion study found firms promote top performers."
+holds: "As satire it captures a real grievance about managers who look cut off from the work, built from office stories that readers sent Adams."
+fails: "No study tests it; the closest data, on sales workers at 131 firms, show top sellers promoted, and jobs with hard-to-see output are unexamined."
 domain: organization
 kind: aphorism
 evidence: unverified

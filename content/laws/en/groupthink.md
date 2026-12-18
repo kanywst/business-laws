@@ -4,6 +4,8 @@ aliases:
   - Janis's groupthink
 phrase: "A tight-knit team that values agreement will talk itself into a bad decision."
 summary: "Irving Janis's theory that cohesive groups under stress seek consensus over realistic appraisal. Built on case studies, it has little experimental support, and using it for any bad group decision goes far beyond what Janis claimed."
+holds: "Conformity pressure in groups is real, and a 1998 review credited Janis's model with considerable heuristic value."
+fails: "The symptoms do not reliably cluster, and in Park's 2000 experiment testing 23 predictions, 2 were supported and 7 came out the opposite way."
 domain: organization
 kind: theory
 evidence: weak

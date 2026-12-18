@@ -6,6 +6,8 @@ aliases:
   - Superstar economics
 phrase: "In winner-take-all markets, the best player takes nearly everything."
 summary: Where top quality can be copied to every buyer at little extra cost, small leads in quality turn into large leads in income and share. Rising concentration supports this, but many such markets end up with two or three large players, not one.
+holds: "Sales concentration in US industries has risen since 1982, and a US court found Google's share of general search reached 89.2% by 2020."
+fails: "Where lesser quality is an acceptable substitute or serving more buyers costs more, Rosen's own model predicts no superstar outcome."
 domain: market
 kind: theory
 evidence: moderate

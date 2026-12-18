@@ -4,6 +4,8 @@ aliases:
   - Censorship backfire
 phrase: "Trying to hide something online only makes more people see it."
 summary: Attempts to suppress information can draw far more attention to it than doing nothing. Real cases and some large-scale data support it in specific settings, but most suppression does not backfire, and bans of accounts have measurably reduced attention.
+holds: "Streisand's suit took her house photo from six downloads to over 420,000 in a month, and China's 2014 Instagram block set off a VPN download spike."
+fails: "Famous cases are picked because they backfired; in everyday life Goliath usually wins, and banning three influencers cut talk about them on Twitter."
 domain: risk
 kind: rule-of-thumb
 evidence: moderate

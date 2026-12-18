@@ -3,6 +3,8 @@ title: Name of the law
 aliases: []
 phrase: "The saying itself, as people repeat it."
 summary: One or two sentences on what it claims and how far that claim holds.
+holds: The part of the popular claim the evidence supports, in one sentence.
+fails: The part it does not support, or where it breaks, in one sentence.
 domain: market # market | organization | decision | marketing | innovation | risk
 kind: rule-of-thumb # empirical | rule-of-thumb | aphorism | theory
 evidence: unverified # strong | moderate | weak | unverified

@@ -5,6 +5,8 @@ aliases:
   - Losses loom larger than gains
 phrase: "Losses loom larger than gains."
 summary: People judge outcomes as gains or losses from a reference point, are risk-averse for gains and risk-seeking for losses, and overweight small probabilities. The patterns replicate widely; how strong and general loss aversion is remains disputed.
+holds: "The 1979 items replicated for 94% of items with 4,098 people in 19 countries, and Chinese factory teams worked harder for a bonus framed as a loss."
+fails: "A fixed loss aversion of about two is contested: Gal and Rucker found losses are not, on balance, more impactful than gains, and countries differ."
 domain: decision
 kind: theory
 evidence: strong

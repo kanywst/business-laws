@@ -3,6 +3,8 @@ title: 法則名
 aliases: []
 phrase: よく言われる形の言葉
 summary: 何を主張していて、どこまで成り立つかを 1〜2 文で。
+holds: 証拠が支える部分を 1 文で。
+fails: 証拠が支えない部分、成り立たない場面を 1 文で。
 first_label: "" # only when the English file has first.label
 attribution:
   who: 未確認

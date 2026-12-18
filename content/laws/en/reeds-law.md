@@ -5,6 +5,8 @@ aliases:
   - Law of the pack
 phrase: "The value of a group-forming network grows exponentially with its size (2^N)."
 summary: Networks that let users form groups gain value faster than ones that only connect pairs. That core insight is reasonable, but the exponential formula assumes every possible group is worth the same, and the data we found fit far slower growth.
+holds: "Even its main critics, Briscoe, Odlyzko and Tilly, accept the core insight that there is value in group formation."
+fails: "No data support 2^N growth: fits to Tencent and Facebook data favoured Metcalfe's law, and the formula has each new member doubling a network's value."
 domain: market
 kind: theory
 evidence: weak

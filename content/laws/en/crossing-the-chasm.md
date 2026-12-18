@@ -5,6 +5,8 @@ aliases:
   - Technology adoption life cycle
 phrase: "Early adopters will buy your product; the mainstream won't until it sees other pragmatists using it."
 summary: "Tech products stall between enthusiastic early buyers and the pragmatic mainstream, so firms should win one niche first and use it as a reference. Many products do show a mid-growth sales dip, but it has several causes and the niche-first advice is untested."
+holds: "Mid-growth sales dips are common: US PC sales fell 30% after their 1984 peak, and dips appeared in a third to half of consumer electronics cases."
+fails: "No study tests niche-first against other launch plans, and across 19 countries the average dip began at about 30% penetration, past the early market."
 domain: innovation
 kind: rule-of-thumb
 evidence: weak

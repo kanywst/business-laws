@@ -6,6 +6,8 @@ aliases:
   - Disruption theory
 phrase: "Good companies fail by serving their best customers while a cheaper, worse product eats the market from below."
 summary: "Incumbents improve for their most demanding customers and ignore cheap entrants at the low end or in new markets until those entrants move up and take the mainstream. A useful lens, but tests find few cases that fit the full theory and little predictive power."
+holds: "Blockbuster fell once Netflix, easy to ignore at first, reached its core customers, and experts saw incumbents flounder in about 62% of cited cases."
+fails: "Only 7 of 77 cases Christensen and Raynor cited had all four elements tested, and across 36 technologies, attacks from below rarely disrupted firms."
 domain: innovation
 kind: theory
 evidence: weak

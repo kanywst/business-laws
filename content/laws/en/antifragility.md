@@ -4,6 +4,8 @@ aliases:
   - Antifragile
 phrase: "Some things don't just survive shocks, they get stronger from them."
 summary: Some systems gain from volatility, not just survive it, so organizations should be built to benefit from stress. The convexity idea is precise, but firm-level evidence is case studies and simulations; the edge can vanish in fast-changing conditions.
+holds: "The convexity definition is mathematically sound, and a Risk Analysis review called the focus on variation and learning a useful addition."
+fails: "Firm-level support is six Italian SMEs during COVID-19 and supply chain simulations, where the advantage can vanish in highly dynamic situations."
 domain: risk
 kind: theory
 evidence: weak

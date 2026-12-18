@@ -6,6 +6,8 @@ aliases:
   - 決定回避の法則
 phrase: 選択肢が多すぎると、人は何も買わなくなる
 summary: 品揃えが多いと購入や満足度が下がることがある。ジャムの実験はそれを一度示したが、研究全体を平均すると効果はほぼゼロで、選択肢が比べにくいときや好みが定まっていないときに限って現れる。
+holds: "ジャムの試食では24種の売り場で立ち止まった人の3%しか買わず、6種では約30%が買った。"
+fails: "50の実験・5,036人のメタ分析では平均効果がほぼゼロで、品揃えを減らせば売れるとは一般には言えない。"
 attribution:
   who: シーナ・アイエンガー、マーク・レッパー
   where: "「When choice is demotivating: Can one desire too much of a good thing?」Journal of Personality and Social Psychology 79巻6号、2000年"

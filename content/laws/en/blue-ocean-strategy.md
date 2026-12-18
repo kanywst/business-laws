@@ -4,6 +4,8 @@ aliases:
   - Red ocean vs. blue ocean
 phrase: "Don't fight over a crowded market. Create uncontested market space and make the competition irrelevant."
 summary: "Firms earn more by creating new market space than by competing in existing industries. The evidence is mostly author-selected success stories; one test in Dutch retail supports it, and there competition still eroded the profits over roughly 15 years."
+holds: "Creating new demand can pay: Cirque du Soleil grew revenue 22-fold in ten years while the circus industry declined."
+fails: "The 150-plus cases and the 108-company figures come from the authors themselves, and critics see selection bias in success stories told in hindsight."
 domain: innovation
 kind: theory
 evidence: weak

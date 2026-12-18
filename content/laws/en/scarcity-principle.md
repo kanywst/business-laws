@@ -6,6 +6,8 @@ aliases:
   - Limited-time offer effect
 phrase: "Tell people it is running out and they will want it more."
 summary: "Signals that a product is scarce or about to run out raise its perceived value and stated purchase intent. The effect is real but modest and varies by source, product and country; regulators treat fake scarcity as unfair."
+holds: "Scarce cookies were rated more desirable, and a 131-study meta-analysis found demand, supply and time limits each work best for different products."
+fails: "The average effect on perceived value was r = 0.12, it was not significant in Germany or the Netherlands, and it measures stated intent, not sales."
 domain: marketing
 kind: empirical
 evidence: moderate

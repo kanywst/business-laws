@@ -39,6 +39,8 @@ export const lawEnSchema = z.object({
   aliases: z.array(z.string()).default([]),
   phrase: z.string().min(1).max(110),
   summary: z.string().min(1).max(260),
+  holds: z.string().min(1).max(160),
+  fails: z.string().min(1).max(160),
   domain: z.enum(DOMAINS),
   kind: z.enum(KINDS),
   evidence: z.enum(EVIDENCE),
@@ -72,6 +74,8 @@ export const lawJaSchema = z.object({
   aliases: z.array(z.string()).default([]),
   phrase: z.string().min(1).max(80),
   summary: z.string().min(1).max(160),
+  holds: z.string().min(1).max(90),
+  fails: z.string().min(1).max(90),
   first_label: z.string().optional(),
   attribution: z.object({
     who: z.string().min(1),

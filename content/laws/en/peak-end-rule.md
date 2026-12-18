@@ -5,6 +5,8 @@ aliases:
   - Duration neglect
 phrase: "People remember an experience by its best or worst moment and how it ended."
 summary: "Looking back, people judge an episode mostly by its most intense and final moments and largely ignore its length. The effect is large for single episodes, but the plain average predicts about as well, and it fades for whole days."
+holds: "A meta-analysis of 174 effect sizes found a large peak-end link (r = 0.581), and a milder ending made colonoscopy feel better in a 682-patient trial."
+fails: "The plain average predicted ratings about as well, and when samples in the US, France and Denmark rated whole days, endings were ignored."
 domain: marketing
 kind: empirical
 evidence: moderate

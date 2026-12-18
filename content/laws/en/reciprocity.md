@@ -6,6 +6,8 @@ aliases:
   - Gift exchange
 phrase: "Give something first and people will feel they owe you."
 summary: "A small unsolicited favour or gift raises the chance that people comply or give back. Lab and field experiments support this for one-off requests and donations, but in employment the extra effort bought by a gift faded within hours."
+holds: "A free Coke raised raffle ticket buying from 0.92 to 1.73 in Regan's study, and in about 10,000 charity letters a small gift raised donors by 17%."
+fails: "A 'gift' wage raised effort in data entry and door-to-door fundraising only for a few hours, and more donors need not make a mailing profitable."
 domain: marketing
 kind: empirical
 evidence: moderate

@@ -5,6 +5,8 @@ aliases:
   - Familiarity principle
 phrase: "The more often people see something, the more they like it."
 summary: "Repeated exposure to a neutral stimulus tends to raise liking for it. The effect is well documented, but it rises and then falls: past a point, more repetition stops helping and can hurt, which is why ad frequency has a ceiling."
+holds: "Two meta-analyses spanning fifty years back it, and in ad experiments brand attitude kept rising with repetition up to about ten exposures."
+fails: "Across 268 curves from 81 articles, liking rose and then fell with more exposures, and that curve appeared for visual but not auditory stimuli."
 domain: marketing
 kind: empirical
 evidence: strong

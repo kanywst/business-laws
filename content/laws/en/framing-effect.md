@@ -6,6 +6,8 @@ aliases:
   - Attribute framing
 phrase: "It's not what you say, it's how you say it."
 summary: Equivalent descriptions of the same choice (lives saved vs lost, 75% lean vs 25% fat, cash discount vs card surcharge) shift preferences. Reliable in a meta-analysis and large replications, but small to moderate and dependent on the kind of frame.
+holds: "A meta-analysis of 136 papers and nearly 30,000 people found framing reliable, and the disease problem replicated across 36 Many Labs samples."
+fails: "Size depends on how the frame is built: tasting the beef shrank the '75% lean' label's effect, and results for one frame type do not carry to another."
 domain: decision
 kind: empirical
 evidence: strong

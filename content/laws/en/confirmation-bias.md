@@ -5,6 +5,8 @@ aliases:
   - Myside bias
 phrase: "People see what they want to see."
 summary: People seek, read and remember evidence in ways that favour what they already believe. The preference for congenial information is real and moderate, but much of what gets this label is a positive testing strategy that is often reasonable.
+holds: "A meta-analysis of selective exposure found people prefer congenial over uncongenial information (d = 0.36), more so when beliefs are tied to values."
+fails: "People do not simply ignore contrary evidence: testing cases expected to fit is often sound, and the preference flips when contrary data serve a goal."
 domain: decision
 kind: empirical
 evidence: strong

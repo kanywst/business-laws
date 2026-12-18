@@ -6,6 +6,8 @@ aliases:
   - Bandwagon effect (economics)
 phrase: "Every new user makes the product more valuable for everyone else."
 summary: A product can gain value as more people use it, which is well documented in phones, software and payments. The popular corollary, that the biggest network wins and stays on top, fails where users multi-home, networks are local or extra users add little.
+holds: "Klemperer cites econometric and case evidence in telecoms, operating systems, exchanges and credit cards, and Uber's IPO filing relies on it."
+fails: "Uber's own filing says its network effects may be overcome by smaller rivals, and Liebowitz and Margolis found scant evidence of bad market outcomes."
 domain: market
 kind: theory
 evidence: moderate

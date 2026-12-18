@@ -6,6 +6,8 @@ aliases:
   - Path dependence
 phrase: "Once customers are locked in, they stay even when something better comes along."
 summary: Switching costs and early adoption keep buyers with suppliers or standards they would not pick today. Switching costs are well documented (under 1% of UK cloud customers switch a year); the QWERTY tale of a market stuck on an inferior standard is disputed.
+holds: "Switching costs keep customers in place, and the UK competition authority found egress fees reduce cloud customers' ability to switch or multi-cloud."
+fails: "Dvorak's edge over QWERTY rests on scant and suspect evidence, and a packaged-goods calibration found switching costs left prices up to 18% lower."
 domain: market
 kind: theory
 evidence: moderate

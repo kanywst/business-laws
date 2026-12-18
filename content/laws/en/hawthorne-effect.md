@@ -4,6 +4,8 @@ aliases:
   - Observer effect (in organizations)
 phrase: "People work harder when they know they are being watched."
 summary: "Named after Western Electric's Hawthorne Works studies of 1924–1933. The famous lighting result turned out to be fiction when the data were found, and a systematic review finds observation effects do exist but with unknown size and conditions."
+holds: "Being watched changes behaviour in some settings: hand hygiene in hospital hallways ran about three times higher where auditors could be seen."
+fails: "Watching can cut output too: at a Chinese phone factory a little privacy raised performance, and the recovered lighting data showed no such pattern."
 domain: organization
 kind: empirical
 evidence: moderate

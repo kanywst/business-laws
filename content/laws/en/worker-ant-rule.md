@@ -6,6 +6,8 @@ aliases:
   - Hataraki-ari no hōsoku
 phrase: "In any group, 20% work hard, 60% are average and 20% slack off. Remove the slackers and the ratio comes back."
 summary: "A Japanese management saying dressed up as ant biology. Ant colonies do keep many workers idle, and that reserve helps colonies last, but no study found a fixed 2:6:2 split, regrouping results differ by species, and the human version is untested."
+holds: "In Hokkaido University's ant studies idle workers took over when busy ones tired, and sorted Myrmica kotokui groups returned to the original spread."
+fails: "Idle shares are put at 20-30% or about 50%, removed idle Temnothorax workers were not replaced in two weeks, and an organization model missed 2:6:2."
 domain: organization
 kind: rule-of-thumb
 evidence: weak

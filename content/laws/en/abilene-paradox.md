@@ -5,6 +5,8 @@ aliases:
   - Management of agreement
 phrase: "Everyone goes to Abilene, and nobody wanted to go."
 summary: "Jerry Harvey's 1974 parable of a group doing what none of its members wants, each assuming the others want it. The parable is untested; its core, misreading what peers privately think, is backed by pluralistic-ignorance research."
+holds: "People misjudge what peers privately think: four studies of campus drinking norms and a survey of outside directors on US boards found this pattern."
+fails: "No study tests the full story of a group doing what no member wants; Harvey told it as a parable built on one family trip to Abilene."
 domain: organization
 kind: aphorism
 evidence: weak

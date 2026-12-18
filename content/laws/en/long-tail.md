@@ -5,6 +5,8 @@ aliases:
   - Selling less of more
 phrase: "Niche products, added together, can make a market as big as the hits."
 summary: "When shelf space is nearly free, sales of many obscure items add up to a real share of demand. Online stores do sell more niche titles than physical ones, but hits still dominate, the tail grows longer and thinner, and most items sell almost nothing."
+holds: "Online booksellers' extra variety was worth $731 million to $1.03 billion to consumers in 2000, roughly 7 to 10 times the gain from lower prices."
+fails: "In home video from 2000 to 2005 hits grew more concentrated, and 93.2 million of 202 million streaming tracks were played 10 times or fewer in 2024."
 domain: marketing
 kind: empirical
 evidence: moderate

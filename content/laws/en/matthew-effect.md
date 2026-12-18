@@ -6,6 +6,8 @@ aliases:
   - The rich get richer
 phrase: "To those who have, more will be given."
 summary: "An early lead in recognition, money or ratings attracts more of the same, so small or even random head starts can grow into large gaps. Randomized experiments confirm the effect, but it has diminishing returns and can be small where quality is easy to judge."
+holds: "Success handed at random on Kickstarter, Epinions and Wikipedia brought more later success, and showing download counts made hits harder to predict."
+fails: "Four early boosts added little over one, the best songs rarely did poorly, and becoming an HHMI Investigator gave only a small, brief citation boost."
 domain: market
 kind: empirical
 evidence: moderate

@@ -6,6 +6,8 @@ aliases:
   - Too-much-choice effect
 phrase: "Offer too many options and people buy nothing."
 summary: "A larger assortment can lower purchase, satisfaction or willingness to choose. The famous jam study showed it once, but across studies the average effect is close to zero; it appears only when options are hard to compare or preferences are unclear."
+holds: "In the 2000 jam study 3% of shoppers who stopped at 24 jams bought, against about 30% at 6; a later meta-analysis found effects under four conditions."
+fails: "A meta-analysis of 50 experiments with 5,036 people found a mean effect of virtually zero, so cutting a range is no general way to raise sales."
 domain: marketing
 kind: empirical
 evidence: weak

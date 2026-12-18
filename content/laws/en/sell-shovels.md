@@ -5,6 +5,8 @@ aliases:
   - Picks-and-shovels strategy
 phrase: "In a gold rush, sell shovels."
 summary: Supplying everyone in a boom beats betting on which prospector wins. Census data back it for the California gold rush, but in modern booms suppliers rise and fall with the rush, so it is a hedge, not a guarantee.
+holds: "The 1850 and 1852 censuses show California gold rush outcomes small or near zero for miners but positive and large for nonminers."
+fails: "No study compares suppliers with entrants across booms, and Cisco shows the risk: a $2.2 billion excess inventory charge when the dot-com boom ended."
 domain: market
 kind: aphorism
 evidence: weak

@@ -5,6 +5,8 @@ aliases:
   - Anchoring and adjustment
 phrase: "The first number on the table sets the range."
 summary: Estimates drift toward a number people have just considered, even an irrelevant one, and adjustment away from it falls short. Robust when people compare against the anchor; numbers that merely appear in the background have little effect.
+holds: "A number people are asked to consider pulls their estimate: it replicated across 36 Many Labs samples and moved real estate agents and judges too."
+fails: "Numbers that just sit in the background, like a restaurant named Studio 97, had no significant effect on prices in three high-powered studies."
 domain: decision
 kind: empirical
 evidence: strong

@@ -5,6 +5,8 @@ aliases:
   - Inside view
 phrase: "It always takes longer and costs more than planned."
 summary: People forecasting their own projects underestimate time and cost even when similar projects ran late. Well documented in experiments and project cost data; how much is self-deception rather than strategic lowballing or scope change is disputed.
+holds: "Students predicted a thesis would take 33.9 days and it took 55.5, and nine in ten megaprojects overrun on cost, the Channel Tunnel by 80%."
+fails: "It applies to one's own plans, as observers overestimated others' times, and for megaprojects optimism versus deliberate lowballing is still argued."
 domain: decision
 kind: empirical
 evidence: moderate

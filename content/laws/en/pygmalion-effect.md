@@ -6,6 +6,8 @@ aliases:
   - Self-fulfilling prophecy at work
 phrase: "Expect more from people and they will deliver more; expect less and they will deliver less."
 summary: "A leader's or teacher's expectations can shift performance. Military and training experiments found large effects, but classroom effects are usually small, the original study was badly flawed, and the Golem effect is barely tested."
+holds: "A meta-analysis of 17 management studies with 2,874 people found an average effect of d = 1.13, largest in the military."
+fails: "In classrooms the effects are typically small and do not build up, and as of 2000 only one experiment had shown the negative Golem effect."
 domain: organization
 kind: empirical
 evidence: moderate

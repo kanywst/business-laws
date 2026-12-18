@@ -5,6 +5,8 @@ aliases:
   - Descriptive norms
 phrase: "If everyone else is doing it, it must be the right thing to do."
 summary: "People use what others do as evidence of what is correct, so telling them what most people do can shift behaviour. Large field experiments show real but usually modest effects, and the most famous hotel-towel result did not replicate cleanly."
+holds: "Norm messages in letters to over 200,000 UK taxpayers raised payment of overdue tax, and 'most popular' dish lists raised demand by roughly 13 to 20%."
+fails: "Two German hotel experiments found norm signs no better than the usual environmental message, and five towel replications each failed on their own."
 domain: marketing
 kind: empirical
 evidence: moderate
