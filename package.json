@@ -1,0 +1,32 @@
+{
+  "name": "business-laws",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate": "node --import tsx scripts/validate.ts",
+    "map": "node --import tsx scripts/build-map.ts",
+    "map:check": "node --import tsx scripts/build-map.ts --check",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/zen-kaku-gothic-new": "^5.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
+  }
+}
