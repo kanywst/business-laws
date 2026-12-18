@@ -19,6 +19,8 @@ export interface Law extends LawEn {
     who: string;
     where: string;
     note?: string;
+    holds?: string;
+    fails?: string;
   };
   hammurabiNotes: Record<string, string>;
   sections: Section[];
@@ -32,11 +34,15 @@ export const domainOrder = [...DOMAINS];
 
 const SECTION_IDS = ['origin', 'mechanism', 'in-practice', 'where-it-breaks', 'evidence'];
 
-function citeHtml(ids: string[], order: Map<string, number>) {
+function citeHtml(ids: string[], order: Map<string, number>, seen: Set<string>) {
   const links = ids
     .map((id) => {
       const n = order.get(id);
-      return n ? `<a href="#src-${id}" class="cite" data-src="${id}" aria-label="source ${n}">${n}</a>` : '';
+      if (!n) return '';
+      // the first citation of each source gets an id so the source list can link back to it
+      const anchor = seen.has(id) ? '' : ` id="ref-${id}"`;
+      seen.add(id);
+      return `<a href="#src-${id}"${anchor} class="cite" data-src="${id}" aria-label="source ${n}">${n}</a>`;
     })
     .join('');
   return `<sup class="cites">${links}</sup>`;
@@ -48,8 +54,9 @@ function sectionize(html: string, lang: Lang, order: Map<string, number>): Secti
   for (const m of html.matchAll(/\{\{([a-z0-9,\s-]+)\}\}/g)) {
     for (const id of m[1].split(',').map((s) => s.trim())) if (!order.has(id)) order.set(id, order.size + 1);
   }
+  const seen = new Set<string>();
   const withCites = html.replace(/\s+(\{\{)/g, '$1').replace(/\{\{([a-z0-9,\s-]+)\}\}/g, (_, g: string) =>
-    citeHtml(g.split(',').map((s) => s.trim()), order),
+    citeHtml(g.split(',').map((s) => s.trim()), order, seen),
   );
   const parts = withCites.split(/<h2[^>]*>[\s\S]*?<\/h2>/);
   const titles = SECTIONS[lang];
@@ -82,6 +89,8 @@ export async function getLaws(lang: Lang): Promise<Law[]> {
                   aliases: e.data.aliases,
                   phrase: e.data.phrase,
                   summary: e.data.summary,
+                  holds: e.data.holds,
+                  fails: e.data.fails,
                   who: e.data.attribution.who,
                   where: e.data.attribution.where,
                   note: e.data.attribution.note,
@@ -91,6 +100,8 @@ export async function getLaws(lang: Lang): Promise<Law[]> {
                   aliases: j.data.aliases,
                   phrase: j.data.phrase,
                   summary: j.data.summary,
+                  holds: j.data.holds,
+                  fails: j.data.fails,
                   who: j.data.attribution.who,
                   where: j.data.attribution.where,
                   note: j.data.attribution.note,

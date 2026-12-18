@@ -1,4 +1,4 @@
-// Client behaviour shared by every page: theme, mobile menu, language switch, search.
+// Client behaviour shared by every page: theme, language switch, search.
 interface Entry {
   slug: string;
   title: string;
@@ -61,10 +61,9 @@ function initSearch() {
     list.innerHTML = hits
       .map(
         (e, i) => `<li role="option" id="sr-${i}" aria-selected="${i === 0}" data-domain="${e.domain}">
-          <a href="${dlg.dataset.base}laws/${e.slug}/" class="flex items-start gap-3 rounded-xl px-3 py-2.5 no-underline aria-selected:bg-paper-2 hover:bg-paper-2">
-            <span class="mt-1.5 size-2.5 shrink-0 rounded-[2px]" style="background:var(--d)"></span>
-            <span class="min-w-0"><span class="block font-semibold">${esc(e.title)}</span><span class="block truncate text-sm text-ink-2">${esc(e.phrase)}</span></span>
-            <span class="mono ml-auto shrink-0 pt-1 text-[0.65rem] uppercase tracking-wide text-ink-3">${esc(e.domainLabel)}</span>
+          <a href="${dlg.dataset.base}laws/${e.slug}/" class="flex items-start gap-3 border-b border-rule px-3 py-2.5 no-underline hover:bg-paper-2">
+            <span class="min-w-0"><span class="head block text-[1.05rem]">${esc(e.title)}</span><span class="saying block truncate text-[0.95rem] text-ink-2">${esc(e.phrase)}</span></span>
+            <span class="ml-auto inline-flex shrink-0 items-center gap-1.5 pt-1 text-[0.8rem] text-ink-3"><span class="dmark"></span>${esc(e.domainLabel)}</span>
           </a></li>`,
       )
       .join('');
@@ -119,17 +118,29 @@ function initSearch() {
 }
 
 export function initChrome() {
-  document.getElementById('theme-toggle')?.addEventListener('click', () => {
-    const dark = !document.documentElement.classList.contains('dark');
-    document.documentElement.classList.toggle('dark', dark);
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
-  });
-
-  const menu = document.getElementById('menu-toggle');
-  const mnav = document.getElementById('mobile-nav');
-  menu?.addEventListener('click', () => {
-    const open = mnav?.classList.toggle('hidden') === false;
-    menu.setAttribute('aria-expanded', String(open));
+  // three states: follow the system, light, dark
+  const btn = document.getElementById('theme-toggle');
+  const state = document.getElementById('theme-state');
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const apply = (mode: string) => {
+    const root = document.documentElement;
+    root.dataset.theme = mode;
+    root.classList.toggle('dark', mode === 'dark' || (mode === 'auto' && media.matches));
+    if (btn) {
+      const label = btn.dataset[mode] ?? '';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+    if (state) state.textContent = mode === 'auto' ? 'auto' : mode === 'dark' ? 'dark' : 'light';
+  };
+  apply(document.documentElement.dataset.theme ?? 'auto');
+  media.addEventListener('change', () => apply(document.documentElement.dataset.theme ?? 'auto'));
+  btn?.addEventListener('click', () => {
+    const order = ['auto', 'light', 'dark'];
+    const next = order[(order.indexOf(document.documentElement.dataset.theme ?? 'auto') + 1) % 3];
+    if (next === 'auto') localStorage.removeItem('theme');
+    else localStorage.setItem('theme', next);
+    apply(next);
   });
 
   // keep query (compare selections, filters) and hash when switching language

@@ -7,9 +7,6 @@ const { verdict, lang, size = 'sm' } = Astro.props;
 const glyph = { holds: '●', partly: '◐', overstated: '◔', myth: '○', untested: '◌' }[verdict];
 ---
 <span
-  class:list={[
-    'inline-flex items-center gap-1.5 font-semibold whitespace-nowrap',
-    size === 'lg' ? 'text-xl' : 'text-[0.8rem]',
-  ]}
+  class:list={['inline-flex items-baseline gap-1.5 whitespace-nowrap', size === 'lg' ? 'head text-[1.6rem]' : 'text-[0.85rem]', (verdict === 'myth' || verdict === 'overstated') && 'text-accent']}
   data-verdict={verdict}
-><span aria-hidden="true" class="leading-none">{glyph}</span>{verdictLabel[verdict][lang]}</span>
+><span aria-hidden="true" class:list={['leading-none', size === 'lg' ? 'text-[1.1rem]' : 'text-[0.7rem]']}>{glyph}</span>{verdictLabel[verdict][lang]}</span>

@@ -1,6 +1,6 @@
 // Renders share cards (public/og/<lang>/<slug>.png and public/og/<lang>/site.png) with headless Chromium.
 // Run after adding a law or changing a title, phrase or verdict: npm run og
-// Needs `npx playwright install chromium` once.
+// Needs `npx playwright install chromium` once. Run `npm run figures` first so the pictures are in.
 import { chromium } from 'playwright';
 import { readFileSync, readdirSync, mkdirSync, existsSync, writeFileSync, rmSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -12,43 +12,73 @@ const root = new URL('..', import.meta.url).pathname;
 const only = process.argv[2];
 const fm = (p) => parse(readFileSync(p, 'utf8').split('\n---\n')[0].replace(/^---\n/, ''));
 const colors = {
-  market: ['#c43d24', '#f8dcd3'],
-  innovation: ['#a87300', '#f8ebc6'],
-  organization: ['#3a7535', '#dcebd5'],
-  decision: ['#5539ad', '#e3ddf5'],
-  marketing: ['#ad2d72', '#f5dae7'],
-  risk: ['#0d6f75', '#d0eaeb'],
+  market: '#b8452c',
+  innovation: '#a07408',
+  organization: '#3d7043',
+  decision: '#4b4a9e',
+  marketing: '#9e3768',
+  risk: '#1f6b70',
+};
+const domain = {
+  market: ['Markets & competition', '市場・競争'],
+  innovation: ['Innovation', 'イノベーション'],
+  organization: ['Organizations & people', '組織・人事'],
+  decision: ['Decisions & bias', '意思決定・認知バイアス'],
+  marketing: ['Marketing & consumers', 'マーケティング・消費者行動'],
+  risk: ['Risk & uncertainty', 'リスク・不確実性'],
 };
 const verdict = {
-  holds: ['Holds up', 'おおむね本当'],
-  partly: ['Partly true', '条件付きで本当'],
-  overstated: ['Overstated', '言い過ぎ'],
-  myth: ['Mostly myth', 'ほぼ俗説'],
-  untested: ['Untested', '検証されていない'],
+  holds: ['● Holds up', '● おおむね本当'],
+  partly: ['◐ Partly true', '◐ 条件付きで本当'],
+  overstated: ['◔ Overstated', '◔ 言い過ぎ'],
+  myth: ['○ Mostly myth', '○ ほぼ俗説'],
+  untested: ['◌ Untested', '◌ 検証されていない'],
+};
+const evidence = {
+  strong: ['Strong evidence', '証拠: 強い'],
+  moderate: ['Moderate evidence', '証拠: 中程度'],
+  weak: ['Weak evidence', '証拠: 弱い'],
+  unverified: ['Untested', '証拠: 未検証'],
 };
 const filled = { strong: 3, moderate: 2, weak: 1, unverified: 0 };
 const font = (p) => pathToFileURL(join(root, 'node_modules', p)).href;
 const css = `
-@font-face{font-family:B;src:url(${font('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2')}) format('woff2');font-weight:200 800}
-@font-face{font-family:M;src:url(${font('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')}) format('woff2');font-weight:100 800}
+@font-face{font-family:N;src:url(${font('@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2')}) format('woff2');font-weight:200 800}
+@font-face{font-family:N;font-style:italic;src:url(${font('@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2')}) format('woff2');font-weight:200 800}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#f3efe6;color:#1a1714;font-family:B,'Zen Kaku Gothic New',sans-serif;display:flex;padding:56px;gap:52px;align-items:center}
-.ja{font-family:'Zen Kaku Gothic New',B,sans-serif}
-.tile{width:360px;height:360px;border-radius:28px;display:grid;place-items:center;flex:none}
-.tile svg{width:74%;height:74%}.tile .hi{fill:#fbf9f4}
-.r{display:flex;flex-direction:column;gap:22px;min-width:0;flex:1;padding-bottom:40px}
-.k{font:600 20px M,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7a7265}
-.p{font-weight:720;font-size:58px;line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
-.ja .p{font-weight:700;letter-spacing:0;font-size:52px;line-height:1.25}
-.f{display:flex;align-items:center;gap:22px;margin-top:8px}
-.v{background:#1a1714;color:#f3efe6;border-radius:999px;padding:10px 22px;font-weight:700;font-size:26px}
-.m{display:flex;gap:5px}.m i{width:34px;height:14px;border-radius:3px;background:#d6cebd}.m i.on{background:#1a1714}.m.u i{background:none;border:2px dashed #7a7265}
-.brand{position:absolute;right:56px;bottom:40px;display:flex;align-items:center;gap:12px;font-weight:760;font-size:24px}
-.brand small{font:500 15px M,monospace;color:#7a7265;letter-spacing:.1em}
+body{width:1200px;height:630px;background:#f6f5f1;color:#161615;font-family:N,'Zen Old Mincho',serif;padding:44px 64px 0;position:relative}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:10px;border-bottom:4px double #161615}
+.mast{font-weight:640;font-size:40px;letter-spacing:-.025em;line-height:1}
+.tag{font-size:22px;color:#7c7a74;font-style:italic}
+.ja .tag{font-family:'Zen Kaku Gothic New',sans-serif;font-style:normal;font-size:20px}
+.main{display:flex;gap:44px;margin-top:44px}
+.fig{width:220px;height:220px;flex:none;background:#ecebe5;outline:1px solid #d5d3cc;outline-offset:-1px;overflow:hidden;display:grid;place-items:center}
+.fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04)}
+.fig.logo{background:#fff}.fig.logo img{object-fit:contain;padding:14%;filter:none}
+.fig .i{font-style:italic;font-size:110px;color:#7c7a74}
+.r{min-width:0;flex:1}
+.d{display:flex;align-items:center;gap:10px;font-size:22px;color:#7c7a74}.d i{width:12px;height:12px;display:inline-block}
+.ja .d{font-family:'Zen Kaku Gothic New',sans-serif;font-size:20px}
+.t{font-weight:560;letter-spacing:-.015em;line-height:1.06;margin-top:10px;text-wrap:balance}
+.ja .t{font-family:'Zen Old Mincho',serif;font-weight:900;letter-spacing:.02em;line-height:1.3}
+.p{font-style:italic;color:#4a4945;line-height:1.25;margin-top:16px;text-wrap:balance}
+.ja .p{font-family:'Zen Old Mincho',serif;font-style:normal;font-weight:600;line-height:1.5}
+.f{position:absolute;left:64px;right:64px;bottom:44px;display:flex;align-items:center;gap:28px;border-top:2px solid #161615;padding-top:16px;font-size:26px}
+.ja .f{font-family:'Zen Kaku Gothic New',sans-serif;font-size:24px}
+.v.bad{color:#b02a1c}
+.m{display:inline-flex;align-items:flex-end;gap:3px;margin-right:10px}.m i{width:6px;height:22px;background:#d3d1c9}.m i.on{background:#161615}.m.u i{background:none;box-shadow:inset 0 0 0 1.5px #7c7a74}
+.e{display:flex;align-items:center;color:#4a4945}
 `;
-const logo = `<svg width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1a1714"/><path d="M5.2 13.4a4.6 4.6 0 1 1 8.6 2.3L10.2 24H6.6l2.9-6.1a4.6 4.6 0 0 1-4.3-4.5Z" fill="#f3efe6"/><rect x="16.5" y="18" width="3" height="6" rx=".6" fill="#f3efe6"/><rect x="21" y="14" width="3" height="10" rx=".6" fill="#f3efe6"/><rect x="26" y="9.8" width="2.6" height="13.7" rx=".6" fill="none" stroke="#f3efe6" stroke-width="1.1" stroke-dasharray="2 1.4"/></svg>`;
-const size = (p, lang) => (lang === 'en' ? (p.length <= 40 ? 64 : p.length <= 70 ? 52 : 44) : p.length <= 22 ? 58 : p.length <= 36 ? 48 : 42);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const titleSize = (t, lang) => (lang === 'en' ? (t.length <= 22 ? 72 : t.length <= 34 ? 60 : 50) : t.length <= 8 ? 72 : t.length <= 14 ? 58 : 48);
+const phraseSize = (p, lang) => (lang === 'en' ? (p.length <= 50 ? 38 : p.length <= 80 ? 32 : 28) : p.length <= 24 ? 34 : p.length <= 40 ? 30 : 26);
+const figures = JSON.parse(readFileSync(join(root, 'data/figures.json'), 'utf8'));
+const head = (lang) => `<!doctype html><html lang="${lang}"><meta charset="utf-8">
+<link rel="stylesheet" href="${font('@fontsource/zen-kaku-gothic-new/400.css')}">
+<link rel="stylesheet" href="${font('@fontsource/zen-old-mincho/600.css')}">
+<link rel="stylesheet" href="${font('@fontsource/zen-old-mincho/900.css')}">
+<style>${css}</style><body class="${lang === 'ja' ? 'ja' : ''}">
+<div class="top"><span class="mast">Business Laws</span><span class="tag">${lang === 'en' ? 'How true is it?' : 'それ、どこまで本当？'}</span></div>`;
 
 const tmp = mkdtempSync(join(tmpdir(), 'og-'));
 const browser = await chromium.launch();
@@ -69,27 +99,31 @@ for (const lang of ['en', 'ja']) {
     if (only && only !== slug) continue;
     const en = fm(join(root, 'content/laws/en', f));
     const tx = lang === 'en' ? en : fm(join(root, 'content/laws/ja', f));
-    const [ink, tint] = colors[en.domain];
-    const svg = readFileSync(join(root, 'src/emblems', `${slug}.svg`), 'utf8').replace(/var\(--card\)/g, '#fbf9f4');
+    const L = lang === 'en' ? 0 : 1;
     const k = filled[en.evidence];
     const meter = `<span class="m ${en.evidence === 'unverified' ? 'u' : ''}">${[0, 1, 2].map((i) => `<i class="${i < k ? 'on' : ''}"></i>`).join('')}</span>`;
-    const html = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><link rel="stylesheet" href="${font('@fontsource/zen-kaku-gothic-new/700.css')}"><style>${css}</style><body class="${lang === 'ja' ? 'ja' : ''}">
-      <div class="tile" style="background:${tint};color:${ink}">${svg}</div>
-      <div class="r"><div class="k">${esc(tx.title)}</div><div class="p" style="font-size:${size(tx.phrase, lang)}px"><span style="color:${ink}">“</span>${esc(tx.phrase)}<span style="color:${ink}">”</span></div>
-      <div class="f"><span class="v">${verdict[en.verdict][lang === 'en' ? 0 : 1]}</span>${meter}</div></div>
-      <div class="brand">${logo}<span>Business Laws</span><small>${lang === 'en' ? 'HOW TRUE IS IT?' : 'それ、どこまで本当？'}</small></div></body></html>`;
+    const fig = figures[slug];
+    const img = fig?.file && existsSync(join(root, 'public/figures', `${slug}.webp`)) ? pathToFileURL(join(root, 'public/figures', `${slug}.webp`)).href : null;
+    const initial = [...tx.title.replace(/^(the|a)\s+/i, '')][0];
+    const figure = img
+      ? `<div class="fig ${fig.kind === 'logo' ? 'logo' : ''}"><img src="${img}" style="${fig.focus === 'top' ? 'object-position:50% 18%' : ''}"></div>`
+      : `<div class="fig"><span class="i">${esc(initial)}</span></div>`;
+    const bad = en.verdict === 'myth' || en.verdict === 'overstated';
+    const html = `${head(lang)}
+      <div class="main">${figure}
+        <div class="r"><div class="d"><i style="background:${colors[en.domain]}"></i>${domain[en.domain][L]}</div>
+        <div class="t" style="font-size:${titleSize(tx.title, lang)}px">${esc(tx.title)}</div>
+        ${tx.phrase === tx.title ? '' : `<div class="p" style="font-size:${phraseSize(tx.phrase, lang)}px">${lang === 'en' ? `“${esc(tx.phrase)}”` : `「${esc(tx.phrase)}」`}</div>`}</div>
+      </div>
+      <div class="f"><span class="v ${bad ? 'bad' : ''}">${verdict[en.verdict][L]}</span><span class="e">${meter}${evidence[en.evidence][L]}</span></div></body></html>`;
     await render(html, join(out, `${slug}.png`));
     n++;
   }
   if (!only) {
-    const html = `<!doctype html><html lang="${lang}"><meta charset="utf-8"><link rel="stylesheet" href="${font('@fontsource/zen-kaku-gothic-new/700.css')}"><style>${css}
-      body{flex-direction:column;align-items:flex-start;justify-content:center;gap:26px}
-      .h{font-weight:780;font-size:96px;line-height:.98;letter-spacing:-.03em}.ja .h{font-weight:700;font-size:84px;line-height:1.15;letter-spacing:0}.h span{color:#7a7265}
-      .s{font-size:28px;color:#4a443c;max-width:900px;line-height:1.4}</style><body class="${lang === 'ja' ? 'ja' : ''}">
-      <div class="k">${lang === 'en' ? 'Business Laws · How true is it?' : 'Business Laws · それ、どこまで本当？'}</div>
-      <div class="h">${lang === 'en' ? 'Business laws,<br><span>checked.</span>' : 'ビジネスの法則、<br><span>どこまで本当か。</span>'}</div>
-      <div class="s">${lang === 'en' ? 'Where each one came from, why it would happen, where it breaks, and how good the evidence is.' : '由来・仕組み・限界・証拠の強さを、法則ごとに並べて置く。'}</div>
-      <div class="brand">${logo}</div></body></html>`;
+    const html = `${head(lang)}
+      <div style="margin-top:70px;font-weight:560;font-size:${lang === 'en' ? 64 : 56}px;line-height:1.12;letter-spacing:-.015em;max-width:1000px;text-wrap:balance" class="${lang === 'ja' ? 'tj' : ''}">${lang === 'en' ? 'Gold-rush shovels, the 2&#8209;6&#8209;2 rule, the chasm: what each business law actually rests on.' : 'ツルハシ、2&#8209;6&#8209;2、キャズム。<br>ビジネスの法則が、実際には何に支えられているか。'}</div>
+      <style>.tj{font-family:'Zen Old Mincho',serif;font-weight:900!important;letter-spacing:.02em!important;line-height:1.45!important}</style>
+      <div class="f"><span>${lang === 'en' ? 'Origin · mechanism · where it breaks · evidence' : '由来・仕組み・限界・証拠の強さ'}</span></div></body></html>`;
     await render(html, join(out, 'site.png'));
     n++;
   }

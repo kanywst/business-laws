@@ -1,99 +1,89 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
 @import '@fontsource-variable/jetbrains-mono/index.css';
 @import '@fontsource/zen-kaku-gothic-new/400.css';
 @import '@fontsource/zen-kaku-gothic-new/700.css';
+@import '@fontsource/zen-old-mincho/600.css';
+@import '@fontsource/zen-old-mincho/900.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Bricolage Grotesque Variable', 'Zen Kaku Gothic New', ui-sans-serif, system-ui, sans-serif;
-  --font-ja: 'Zen Kaku Gothic New', 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', 'Zen Old Mincho', Georgia, serif;
+  --font-sans: 'Newsreader Variable', 'Zen Kaku Gothic New', Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
-  --color-card: var(--card);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
   --color-rule: var(--rule);
-  --color-signal: var(--signal);
+  --color-accent: var(--accent);
 }
 
 /* ---------- tokens ---------- */
 :root {
   color-scheme: light;
-  --paper: #f3efe6;
-  --paper-2: #ebe5d8;
-  --card: #fbf9f4;
-  --ink: #1a1714;
-  --ink-2: #4a443c;
-  --ink-3: #7a7265;
-  --rule: #d9d1c1;
-  --signal: #1a1714;
-  --meter-off: #d6cebd;
+  --paper: #f6f5f1;
+  --paper-2: #ecebe5;
+  --ink: #161615;
+  --ink-2: #4a4945;
+  --ink-3: #7c7a74;
+  --rule: #cfcdc5;
+  --accent: #b02a1c;
+  --meter-off: #d3d1c9;
 
-  /* domain pairs: --d-<name> is the ink, --t-<name> the tint */
-  --d-market: #c43d24;
-  --t-market: #f8dcd3;
-  --d-innovation: #a87300;
-  --t-innovation: #f8ebc6;
-  --d-organization: #3a7535;
-  --t-organization: #dcebd5;
-  --d-decision: #5539ad;
-  --t-decision: #e3ddf5;
-  --d-marketing: #ad2d72;
-  --t-marketing: #f5dae7;
-  --d-risk: #0d6f75;
-  --t-risk: #d0eaeb;
+  /* domain marks: only small squares, never fills */
+  --d-market: #b8452c;
+  --d-innovation: #a07408;
+  --d-organization: #3d7043;
+  --d-decision: #4b4a9e;
+  --d-marketing: #9e3768;
+  --d-risk: #1f6b70;
 }
 
 .dark {
   color-scheme: dark;
-  --paper: #14120f;
-  --paper-2: #1c1915;
-  --card: #1f1c18;
-  --ink: #ece6da;
-  --ink-2: #bdb5a7;
-  --ink-3: #8a8275;
-  --rule: #39332b;
-  --signal: #ece6da;
-  --meter-off: #3a342c;
+  --paper: #121211;
+  --paper-2: #1c1c1a;
+  --ink: #e8e6e0;
+  --ink-2: #b4b1a9;
+  --ink-3: #85827b;
+  --rule: #36352f;
+  --accent: #f07a64;
+  --meter-off: #393833;
 
-  --d-market: #ff9d86;
-  --t-market: #4a1e15;
-  --d-innovation: #f2c561;
-  --t-innovation: #3f2f08;
-  --d-organization: #9fd796;
-  --t-organization: #1d3a1a;
-  --d-decision: #bfb0ff;
-  --t-decision: #2c2252;
-  --d-marketing: #ff9cce;
-  --t-marketing: #47182f;
-  --d-risk: #82d6db;
-  --t-risk: #0f3638;
+  --d-market: #ef8f76;
+  --d-innovation: #e0b552;
+  --d-organization: #8fc48f;
+  --d-decision: #a9a6f0;
+  --d-marketing: #ec8fbd;
+  --d-risk: #78c3c7;
 }
 
-[data-domain='market'] { --d: var(--d-market); --t: var(--t-market); }
-[data-domain='innovation'] { --d: var(--d-innovation); --t: var(--t-innovation); }
-[data-domain='organization'] { --d: var(--d-organization); --t: var(--t-organization); }
-[data-domain='decision'] { --d: var(--d-decision); --t: var(--t-decision); }
-[data-domain='marketing'] { --d: var(--d-marketing); --t: var(--t-marketing); }
-[data-domain='risk'] { --d: var(--d-risk); --t: var(--t-risk); }
+[data-domain='market'] { --d: var(--d-market); }
+[data-domain='innovation'] { --d: var(--d-innovation); }
+[data-domain='organization'] { --d: var(--d-organization); }
+[data-domain='decision'] { --d: var(--d-decision); }
+[data-domain='marketing'] { --d: var(--d-marketing); }
+[data-domain='risk'] { --d: var(--d-risk); }
 
 /* ---------- base ---------- */
 html {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-optical-sizing: auto;
+  font-size: 17px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 html:lang(ja) {
-  font-family: var(--font-ja);
+  font-family: 'Zen Kaku Gothic New', 'Newsreader Variable', sans-serif;
+  font-size: 16px;
 }
 html:lang(ja) body {
   line-break: strict;
@@ -101,35 +91,71 @@ html:lang(ja) body {
 }
 body {
   min-height: 100dvh;
-  background-image: radial-gradient(color-mix(in oklab, var(--ink) 7%, transparent) 0.6px, transparent 0.6px);
-  background-size: 14px 14px;
 }
 ::selection {
-  background: color-mix(in oklab, var(--signal) 85%, transparent);
+  background: var(--ink);
   color: var(--paper);
 }
 :focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 a {
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.18em;
 }
-.display {
-  font-family: 'Bricolage Grotesque Variable', var(--font-ja);
-  font-variation-settings: 'wdth' 92;
-  letter-spacing: -0.02em;
+
+/* the wordmark */
+.masthead {
+  font-family: 'Newsreader Variable', Georgia, serif;
+  font-variation-settings: 'opsz' 72;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
-html:lang(ja) .display {
-  font-family: var(--font-ja);
-  letter-spacing: 0;
-  font-weight: 700;
+
+/* headings: Newsreader, Zen Old Mincho for Japanese */
+.head {
+  font-family: 'Newsreader Variable', 'Zen Old Mincho', Georgia, serif;
+  font-weight: 560;
+  letter-spacing: -0.012em;
+  line-height: 1.12;
 }
-.mono {
+html:lang(ja) .head {
+  font-family: 'Zen Old Mincho', serif;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+/* the saying itself, set like a pulled quote */
+.saying {
+  font-family: 'Newsreader Variable', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+html:lang(ja) .saying {
+  font-family: 'Zen Old Mincho', serif;
+  font-style: normal;
+  font-weight: 600;
+}
+/* small labels: small caps rather than shouting mono */
+.label {
+  font-family: 'Newsreader Variable', Georgia, serif;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  font-weight: 520;
+  color: var(--ink-3);
+}
+html:lang(ja) .label {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-variant-caps: normal;
+  letter-spacing: 0.04em;
+  font-size: 0.86em;
+}
+.num {
   font-family: var(--font-mono);
-  font-feature-settings: 'zero' 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 .balance {
   text-wrap: balance;
@@ -138,10 +164,68 @@ html:lang(ja) .display {
   text-wrap: pretty;
 }
 
+.rule-heavy {
+  border-top: 2px solid var(--ink);
+}
+.rule-double {
+  border-top: 3px double var(--ink);
+}
+
+.dmark {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--d);
+  flex: none;
+}
+
+/* ---------- figures (portrait, scene or company logo) ---------- */
+.figure {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: var(--paper-2);
+  outline: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  outline-offset: -1px;
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.04);
+}
+.dark .figure img {
+  filter: grayscale(1) brightness(0.9);
+}
+.figure[data-kind='logo'] {
+  background: #fff;
+}
+.figure[data-kind='logo'] img {
+  object-fit: contain;
+  padding: 14%;
+  filter: none;
+}
+.figure[data-fit='contain'] {
+  background: #fff;
+}
+.figure[data-fit='contain'] img {
+  object-fit: contain;
+}
+.figure .initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: 'Newsreader Variable', 'Zen Old Mincho', serif;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
 /* ---------- prose (law bodies) ---------- */
 .prose-law {
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  font-size: 1.06rem;
+  line-height: 1.62;
   color: var(--ink);
 }
 html:lang(ja) .prose-law {
@@ -149,12 +233,12 @@ html:lang(ja) .prose-law {
   line-height: 1.95;
 }
 .prose-law p + p {
-  margin-top: 0.9em;
+  margin-top: 0.85em;
 }
 .prose-law ul,
 .prose-law ol {
-  margin: 0.8em 0;
-  padding-left: 1.3em;
+  margin: 0.7em 0;
+  padding-left: 1.2em;
 }
 .prose-law ul {
   list-style: none;
@@ -163,27 +247,24 @@ html:lang(ja) .prose-law {
   position: relative;
 }
 .prose-law ul > li::before {
-  content: '';
+  content: '–';
   position: absolute;
-  left: -1em;
-  top: 0.78em;
-  width: 0.42em;
-  height: 0.42em;
-  background: var(--d, var(--ink-3));
+  left: -1.1em;
+  color: var(--ink-3);
 }
 .prose-law ol {
   list-style: decimal;
 }
 .prose-law li + li {
-  margin-top: 0.35em;
+  margin-top: 0.3em;
 }
 .prose-law a {
   color: inherit;
   text-decoration-line: underline;
-  text-decoration-color: color-mix(in oklab, var(--ink) 35%, transparent);
+  text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent);
 }
 .prose-law a:hover {
-  text-decoration-color: var(--ink);
+  text-decoration-color: var(--accent);
 }
 .prose-law strong {
   font-weight: 650;
@@ -196,72 +277,52 @@ html:lang(ja) .prose-law em {
   font-weight: 700;
 }
 .prose-law blockquote {
-  border-left: 3px solid var(--d, var(--ink));
+  border-left: 2px solid var(--ink);
   padding-left: 1em;
   color: var(--ink-2);
   margin: 1em 0;
 }
 .prose-law code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.86em;
 }
 
-/* numbered citations */
+/* numbered citations as plain superscript figures */
 .cites {
   font-family: var(--font-mono);
-  font-size: 0.68em;
+  font-size: 0.62em;
   line-height: 0;
-  margin-left: 0.15em;
+  vertical-align: 0.5em;
+  margin-left: 0.04em;
   white-space: nowrap;
 }
 .cite {
-  display: inline-block;
-  min-width: 1.45em;
-  padding: 0.15em 0.3em;
-  margin-left: 0.12em;
-  text-align: center;
-  border-radius: 3px;
-  background: color-mix(in oklab, var(--ink) 9%, transparent);
-  color: var(--ink-2);
+  color: var(--accent);
   text-decoration: none !important;
   font-weight: 600;
-  vertical-align: 0.35em;
+  padding: 0 0.06em;
+}
+.cite + .cite::before {
+  content: ',';
+  color: var(--ink-3);
+  margin-right: 0.06em;
 }
 .cite:hover,
 .cite:focus-visible {
-  background: var(--ink);
-  color: var(--paper);
+  text-decoration: underline !important;
 }
 :target.source-row {
   animation: flash 1.6s ease-out;
 }
 @keyframes flash {
   0% {
-    background: color-mix(in oklab, var(--signal) 22%, transparent);
+    background: color-mix(in oklab, var(--accent) 16%, transparent);
   }
   100% {
     background: transparent;
   }
 }
 
-/* ---------- emblem tile ---------- */
-.tile {
-  background: var(--t);
-  color: var(--d);
-  display: grid;
-  place-items: center;
-  position: relative;
-  overflow: hidden;
-}
-.tile svg {
-  width: 72%;
-  height: 72%;
-}
-.tile .hi {
-  fill: var(--card);
-}
-
-/* whole-card link */
 .card-link::after {
   content: '';
   position: absolute;
@@ -280,10 +341,10 @@ html:lang(ja) .prose-law em {
 }
 
 .measure {
-  max-width: 68ch;
+  max-width: 66ch;
 }
 html:lang(ja) .measure {
-  max-width: 40em;
+  max-width: 38em;
 }
 
 .compare-board {
@@ -291,6 +352,26 @@ html:lang(ja) .measure {
 }
 @media (min-width: 640px) {
   .compare-board {
-    grid-template-columns: 9rem repeat(var(--cols, 2), minmax(260px, 1fr));
+    grid-template-columns: 8rem repeat(var(--cols, 2), minmax(260px, 1fr));
   }
+}
+
+/* text toggles used by the filters */
+.toggle {
+  cursor: pointer;
+  color: var(--ink-2);
+  border-bottom: 1px solid transparent;
+}
+.toggle:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink-3);
+}
+.toggle[aria-pressed='true'] {
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.toggle:disabled {
+  opacity: 0.32;
+  cursor: default;
+  border-bottom-color: transparent;
 }

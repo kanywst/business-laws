@@ -1,49 +1,28 @@
 ---
-import Emblem from './Emblem.astro';
+import Figure from './Figure.astro';
 import EvidenceMeter from './EvidenceMeter.astro';
 import Verdict from './Verdict.astro';
-import { domainShort, kindLabel, type Lang } from '../i18n';
+import { domainShort, type Lang } from '../i18n';
 import { href } from '../lib/paths';
 import { shortYear, type Law } from '../lib/laws';
-interface Props { law: Law; lang: Lang; variant?: 'card' | 'row'; headingLevel?: 'h2' | 'h3' }
-const { law, lang, variant = 'card', headingLevel = 'h3' } = Astro.props;
+interface Props { law: Law; lang: Lang; headingLevel?: 'h2' | 'h3'; compact?: boolean; showDomain?: boolean }
+const { law, lang, headingLevel = 'h3', compact = false, showDomain = true } = Astro.props;
 const H = headingLevel;
 const url = href(lang, `/laws/${law.slug}/`);
+const year = shortYear(law, lang);
 ---
-{variant === 'card' ? (
-  <article
-    class="group relative flex flex-col overflow-hidden rounded-[14px] border border-rule bg-card transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-12px_color-mix(in_oklab,var(--ink)_35%,transparent)] focus-within:-translate-y-0.5"
-    data-domain={law.domain}
-    data-slug={law.slug}
-  >
-    <div class="relative">
-      <Emblem slug={law.slug} domain={law.domain} rounded={false} class="aspect-[5/3] [&_svg]:!h-[78%] [&_svg]:!w-auto" />
-      <span class="mono absolute left-3 top-3 rounded-full bg-card/85 px-2 py-0.5 text-[0.65rem] uppercase tracking-wider text-ink-2 backdrop-blur-sm">{domainShort[law.domain][lang]}</span>
-      <span class="mono absolute right-3 top-3 text-[0.65rem] text-[var(--d)] opacity-80">{shortYear(law, lang)}</span>
-    </div>
-    <div class="flex flex-1 flex-col gap-3 p-5">
-      <p class="display balance text-[1.28rem] leading-[1.22] font-[650] text-ink">
-        <span class="text-[var(--d)]" aria-hidden="true">“</span>{law.text.phrase}<span class="text-[var(--d)]" aria-hidden="true">”</span>
-      </p>
-      <H class="text-[0.95rem] font-semibold text-ink-2">
-        <a href={url} class="card-link no-underline outline-none">{law.text.title}</a>
-      </H>
-      <div class="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-dashed border-rule pt-3">
-        <EvidenceMeter level={law.evidence} lang={lang} size="sm" />
-        <span class="text-ink-2"><Verdict verdict={law.verdict} lang={lang} /></span>
-      </div>
-    </div>
-  </article>
-) : (
-  <article class="group relative flex items-center gap-4 rounded-[12px] border border-rule bg-card p-3 pr-4 transition-colors hover:border-ink-3" data-domain={law.domain} data-slug={law.slug}>
-    <Emblem slug={law.slug} domain={law.domain} class="size-14 shrink-0" />
-    <div class="min-w-0 flex-1">
-      <H class="truncate font-semibold"><a href={url} class="card-link no-underline outline-none">{law.text.title}</a></H>
-      <p class="truncate text-sm text-ink-2">{law.text.phrase}</p>
-    </div>
-    <div class="hidden shrink-0 flex-col items-end gap-1 sm:flex">
+<article class="group relative flex gap-4 py-4" data-domain={law.domain} data-slug={law.slug}>
+  <Figure slug={law.slug} title={law.text.title} lang={lang} class:list={[compact ? 'size-12' : 'size-16 sm:size-[4.5rem]', 'text-2xl']} />
+  <div class="min-w-0 flex-1">
+    <H class="head text-[1.14rem] group-hover:underline decoration-1 underline-offset-[0.2em]">
+      <a href={url} class="card-link no-underline outline-none">{law.text.title}</a>
+    </H>
+    {!compact && law.text.phrase !== law.text.title && <p class="saying pretty mt-1 text-[1rem] leading-snug text-ink-2">{law.text.phrase}</p>}
+    <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8rem] text-ink-3">
+      {showDomain && <span class="inline-flex items-center gap-1.5"><span class="dmark" />{domainShort[law.domain][lang]}</span>}
+      {year && <span class="num text-[0.74rem]">{year}</span>}
       <EvidenceMeter level={law.evidence} lang={lang} size="sm" label={false} />
-      <span class="mono text-[0.65rem] text-ink-3">{kindLabel[law.kind][lang]}</span>
-    </div>
-  </article>
-)}
+      <span class="text-ink-2"><Verdict verdict={law.verdict} lang={lang} /></span>
+    </p>
+  </div>
+</article>

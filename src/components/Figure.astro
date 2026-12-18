@@ -1,0 +1,17 @@
+---
+import { figureFor } from '../lib/figures';
+import type { Lang } from '../i18n';
+interface Props { slug: string; title: string; lang: Lang; class?: string; eager?: boolean }
+const { slug, title, lang, class: cls = '', eager = false } = Astro.props;
+const f = figureFor(slug);
+const alt = f ? (lang === 'ja' ? f.subject_ja : f.subject) : '';
+// Without a picture, show the law's first letter rather than an invented icon.
+const initial = [...title.replace(/^(the|a)\s+/i, '')][0] ?? '';
+---
+<div class:list={['figure', cls]} data-kind={f?.kind ?? 'none'} data-fit={f?.fit}>
+  {f ? (
+    <img src={f.src} alt={alt} width="320" height="320" loading={eager ? 'eager' : 'lazy'} decoding="async" style={f.focus === 'top' ? 'object-position:50% 18%' : undefined} />
+  ) : (
+    <span class="initial" aria-hidden="true">{initial}</span>
+  )}
+</div>

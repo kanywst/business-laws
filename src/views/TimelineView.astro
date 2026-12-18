@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Emblem from '../components/Emblem.astro';
-import EvidenceMeter from '../components/EvidenceMeter.astro';
+import Figure from '../components/Figure.astro';
+import Verdict from '../components/Verdict.astro';
 import { t, domainLabel, type Lang } from '../i18n';
 import { getLaws, yearLabel, domainOrder } from '../lib/laws';
 import { href } from '../lib/paths';
@@ -45,19 +45,19 @@ const decadeLabel = (d: number) => (d < 1950 ? (lang === 'en' ? `${d}–${d + 49
 const inDecade = (d: number) => dated.filter((l) => (l.first.year! < 1950 ? Math.floor(l.first.year! / 50) * 50 : Math.floor(l.first.year! / 10) * 10) === d);
 ---
 <Base lang={lang} title={t(lang, 'navTimeline')} path="/timeline/">
-  <div class="mx-auto max-w-[1240px] px-4 pt-12 sm:px-6">
-    <h1 class="display text-[clamp(2.2rem,5vw,3.6rem)] font-[740] leading-none">{t(lang, 'navTimeline')}</h1>
-    <p class="mt-3 max-w-[64ch] text-ink-2">{t(lang, 'timelineIntro')}</p>
+  <div class="mx-auto max-w-[1180px] px-4 pt-8 sm:px-6">
+    <h1 class="head text-[clamp(2rem,4.4vw,3rem)]">{t(lang, 'navTimeline')}</h1>
+    <p class="measure mt-2 text-ink-2">{t(lang, 'timelineIntro')}</p>
 
-    <figure class="mt-10 overflow-x-auto rounded-[16px] border border-rule bg-card p-4">
+    <figure class="rule-heavy mt-6 overflow-x-auto border-b border-rule pb-3 pt-3">
       <svg viewBox={`0 0 ${W} ${H}`} class="min-w-[880px]" role="img" aria-label={t(lang, 'navTimeline')}>
         <line x1={PAD} x2={W - PAD} y1={H - 34} y2={H - 34} stroke="var(--ink-3)" stroke-width="1" />
-        {compressed > 0 && <rect x={PAD} y={8} width={(W - 2 * PAD) * compressed} height={H - 42} fill="var(--paper-2)" opacity="0.6" />}
-        {compressed > 0 && <text x={PAD + 6} y={22} class="mono" font-size="10" fill="var(--ink-3)">{lang === 'en' ? 'compressed scale' : '縮尺を圧縮'}</text>}
+        {compressed > 0 && <rect x={PAD} y={8} width={(W - 2 * PAD) * compressed} height={H - 42} fill="var(--paper-2)" opacity="0.8" />}
+        {compressed > 0 && <text x={PAD + 6} y={22} class="num" font-size="10" fill="var(--ink-3)">{lang === 'en' ? 'compressed scale' : '縮尺を圧縮'}</text>}
         {ticks.map((y) => (
           <g>
             <line x1={x(y)} x2={x(y)} y1={H - 38} y2={H - 30} stroke="var(--ink-3)" />
-            <text x={x(y)} y={H - 14} text-anchor="middle" font-size="11" class="mono" fill="var(--ink-2)">{y}</text>
+            <text x={x(y)} y={H - 14} text-anchor="middle" font-size="11" class="num" fill="var(--ink-2)">{y}</text>
           </g>
         ))}
         {placed.map((p) => (
@@ -68,63 +68,58 @@ const inDecade = (d: number) => dated.filter((l) => (l.first.year! < 1950 ? Math
               y={H - 50 - p.row * 16}
               width="12"
               height="12"
-              rx="2.5"
-              fill={p.approx ? 'var(--card)' : 'var(--d)'}
+              rx="0"
+              fill={p.approx ? 'var(--paper)' : 'var(--d)'}
               stroke="var(--d)"
               stroke-width="2"
             />
           </a>
         ))}
       </svg>
-      <figcaption class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2">
+      <figcaption class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.82rem] text-ink-3">
         {domainOrder.map((d) => (
-          <span data-domain={d} class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-[2px]" style="background:var(--d)" />{domainLabel[d][lang]}</span>
+          <span data-domain={d} class="inline-flex items-center gap-1.5"><span class="dmark" />{domainLabel[d][lang]}</span>
         ))}
-        <span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-[2px] border-2 border-ink-3" />{lang === 'en' ? 'approximate' : '年は概算'}</span>
+        <span class="inline-flex items-center gap-1.5"><span class="size-[0.5em] border border-ink-3" />{lang === 'en' ? 'approximate' : '年は概算'}</span>
       </figcaption>
     </figure>
 
-    <ol class="relative mt-14 space-y-12 border-l border-rule pl-6 sm:pl-10">
+    <div class="mt-10">
       {decades.map((d) => (
-        <li>
-          <h2 class="display relative text-2xl font-[720]">
-            <span class="absolute -left-[31px] top-2 size-3 rounded-full border-2 border-ink bg-paper sm:-left-[47px]" aria-hidden="true" />
-            {decadeLabel(d)}
-          </h2>
-          <ul class="mt-4 grid grid-cols-1 [&>*]:min-w-0 gap-3 md:grid-cols-2">
+        <section class="grid grid-cols-1 gap-x-8 border-t border-ink sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
+          <h2 class="head pt-3 text-[1.6rem]">{decadeLabel(d)}</h2>
+          <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2 [&>*]:min-w-0">
             {inDecade(d).map((l) => (
-              <li data-domain={l.domain} class="relative flex gap-4 rounded-[12px] border border-rule bg-card p-3">
-                <Emblem slug={l.slug} domain={l.domain} class="size-16 shrink-0" />
+              <li data-domain={l.domain} class="relative flex gap-3 border-b border-rule py-3">
+                <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-12 text-xl" />
                 <div class="min-w-0">
-                  <p class="mono text-xs" style="color:var(--d)">{yearLabel(l, lang)}</p>
-                  <h3 class="font-semibold leading-snug"><a href={href(lang, `/laws/${l.slug}/`)} class="card-link no-underline">{l.text.title}</a></h3>
-                  <p class="mt-0.5 line-clamp-2 text-sm text-ink-2">{l.text.who}</p>
+                  <p class="num text-[0.74rem] text-ink-3">{yearLabel(l, lang)}</p>
+                  <h3 class="head text-[1.08rem]"><a href={href(lang, `/laws/${l.slug}/`)} class="card-link no-underline hover:underline">{l.text.title}</a></h3>
+                  <p class="mt-0.5 line-clamp-2 text-[0.88rem] text-ink-2">{l.text.who}</p>
+                  <p class="mt-1 text-ink-2"><Verdict verdict={l.verdict} lang={lang} /></p>
                 </div>
-                <span class="ml-auto shrink-0 self-start"><EvidenceMeter level={l.evidence} lang={lang} size="sm" label={false} /></span>
               </li>
             ))}
           </ul>
-        </li>
+        </section>
       ))}
       {undated.length > 0 && (
-        <li>
-          <h2 class="display relative text-2xl font-[720] text-ink-3">
-            <span class="absolute -left-[31px] top-2 size-3 rounded-full border-2 border-dashed border-ink-3 bg-paper sm:-left-[47px]" aria-hidden="true" />
-            {t(lang, 'undated')}
-          </h2>
-          <ul class="mt-4 grid grid-cols-1 [&>*]:min-w-0 gap-3 md:grid-cols-2">
+        <section class="grid grid-cols-1 gap-x-8 border-t border-ink sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
+          <h2 class="head pt-3 text-[1.25rem] italic text-ink-3">{t(lang, 'undated')}</h2>
+          <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2 [&>*]:min-w-0">
             {undated.map((l) => (
-              <li data-domain={l.domain} class="relative flex gap-4 rounded-[12px] border border-dashed border-rule bg-card p-3">
-                <Emblem slug={l.slug} domain={l.domain} class="size-16 shrink-0" />
+              <li data-domain={l.domain} class="relative flex gap-3 border-b border-rule py-3">
+                <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-12 text-xl" />
                 <div class="min-w-0">
-                  <h3 class="font-semibold"><a href={href(lang, `/laws/${l.slug}/`)} class="card-link no-underline">{l.text.title}</a></h3>
-                  <p class="mt-0.5 line-clamp-2 text-sm text-ink-2">{l.text.who}</p>
+                  <h3 class="head text-[1.08rem]"><a href={href(lang, `/laws/${l.slug}/`)} class="card-link no-underline hover:underline">{l.text.title}</a></h3>
+                  <p class="mt-0.5 line-clamp-2 text-[0.88rem] text-ink-2">{l.text.who}</p>
+                  <p class="mt-1 text-ink-2"><Verdict verdict={l.verdict} lang={lang} /></p>
                 </div>
               </li>
             ))}
           </ul>
-        </li>
+        </section>
       )}
-    </ol>
+    </div>
   </div>
 </Base>

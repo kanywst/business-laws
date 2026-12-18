@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="17" y="17" width="14" height="25" rx="1.5" fill="currentColor"/>
-<rect x="5" y="37" width="10" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="33" y="39" width="10" height="3" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.2"/>
-<path d="M16.5 12.5 18.5 5l3.5 4.2L24 4l2 5.2L29.5 5l2 7.5Z" fill="currentColor"/>
-<path d="M21 24h6" stroke="var(--card)" stroke-width="2.4" stroke-linecap="round"/></svg>

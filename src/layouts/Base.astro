@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import Logo from '../components/Logo.astro';
 import { t, type Lang } from '../i18n';
 import { href, pathWithoutLang, asset, REPO, HAMMURABI } from '../lib/paths';
 
@@ -54,13 +53,14 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       (() => {
         const s = localStorage.getItem('theme');
-        const dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        const dark = s === 'dark' || (s !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.dataset.theme = s === 'light' || s === 'dark' ? s : 'auto';
       })();
     </script>
     <slot name="head" />
@@ -68,90 +68,59 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
   <body class="flex min-h-dvh flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">{t(lang, 'skip')}</a>
 
-    <header class="sticky top-0 z-40 border-b border-rule bg-paper/88 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-4 sm:px-6">
-        <a href={href(lang, '/')} class="flex shrink-0 items-center gap-2.5 no-underline" aria-label={`${siteName} — ${t(lang, 'navMap')}`}>
-          <Logo size={30} class="text-ink" />
-          <span class="flex flex-col leading-none">
-            <span class="display text-[1.08rem] font-[750] tracking-tight" style="font-family:'Bricolage Grotesque Variable',sans-serif;letter-spacing:-0.02em">Business Laws</span>
-            <span class="mono mt-1 hidden text-[0.6rem] uppercase tracking-[0.14em] text-ink-3 sm:block">{t(lang, 'tagline')}</span>
-          </span>
+    <header class="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
+      <div class="flex items-center justify-between gap-3 pt-3 text-[0.82rem] text-ink-3">
+        <span class="hidden sm:inline">{t(lang, 'tagline')}</span>
+        <div class="ml-auto flex items-center gap-4">
+          <button type="button" id="search-open" class="inline-flex items-center gap-1.5 hover:text-ink" aria-haspopup="dialog">
+            <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m10.6 10.6 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
+            {t(lang, 'search')}<kbd class="num hidden text-[0.72rem] text-ink-3 md:inline">[/]</kbd>
+          </button>
+          <a href={href(other, path)} hreflang={other} lang={other} class="no-underline hover:text-ink" data-lang-switch>{t(lang, 'langSwitch')}</a>
+          <button type="button" id="theme-toggle" class="inline-flex min-w-[3.2rem] items-center justify-end gap-1.5 hover:text-ink" data-auto={t(lang, 'themeAuto')} data-light={t(lang, 'themeLight')} data-dark={t(lang, 'themeDark')} aria-label={t(lang, 'theme')}>
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13Z" fill="currentColor" /><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+            <span id="theme-state" class="text-[0.78rem]"></span>
+          </button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-2 pt-3">
+        <a href={href(lang, '/')} class="no-underline" aria-label={`${siteName} — ${t(lang, 'navMap')}`}>
+          <span class="masthead block text-[2.1rem] leading-none sm:text-[2.6rem]">Business Laws</span>
         </a>
-
-        <nav class="ml-4 hidden items-center gap-1 lg:flex" aria-label="Primary">
+        <nav class="-mx-1 flex max-w-full gap-x-4 overflow-x-auto px-1 pb-0.5 text-[0.95rem] sm:gap-x-5" aria-label="Primary">
           {nav.map((n) => (
             <a
               href={href(lang, n.path)}
-              class:list={[
-                'rounded-full px-3 py-1.5 text-[0.9rem] no-underline transition-colors',
-                isActive(n.path) ? 'bg-ink text-paper' : 'text-ink-2 hover:bg-paper-2 hover:text-ink',
-              ]}
+              class:list={['shrink-0 whitespace-nowrap no-underline', isActive(n.path) ? 'border-b-2 border-ink text-ink' : 'text-ink-2 hover:text-ink']}
               aria-current={isActive(n.path) ? 'page' : undefined}
             >{t(lang, n.key)}</a>
           ))}
         </nav>
-
-        <div class="ml-auto flex items-center gap-1.5">
-          <button
-            type="button"
-            id="search-open"
-            class="flex h-9 items-center gap-2 rounded-full border border-rule bg-card px-3 text-sm text-ink-2 hover:border-ink-3"
-            aria-haspopup="dialog"
-          >
-            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="m10.6 10.6 3.6 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
-            <span class="hidden sm:inline">{t(lang, 'search')}</span>
-            <kbd class="mono hidden rounded border border-rule px-1 text-[0.65rem] text-ink-3 md:inline">/</kbd>
-          </button>
-          <a
-            href={href(other, path)}
-            hreflang={other}
-            lang={other}
-            class="flex h-9 items-center rounded-full border border-rule bg-card px-3 text-sm no-underline text-ink-2 hover:border-ink-3"
-            data-lang-switch
-          >{t(lang, 'langSwitch')}</a>
-          <button type="button" id="theme-toggle" class="grid size-9 place-items-center rounded-full border border-rule bg-card text-ink-2 hover:border-ink-3" aria-label={t(lang, 'theme')}>
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13Z" fill="currentColor" /><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3" /></svg>
-          </button>
-          <button type="button" id="menu-toggle" class="grid size-9 place-items-center rounded-full border border-rule bg-card text-ink-2 lg:hidden" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
-          </button>
-        </div>
       </div>
-      <nav id="mobile-nav" class="hidden border-t border-rule px-4 pb-4 pt-2 lg:hidden" aria-label="Primary mobile">
-        <ul class="grid grid-cols-2 gap-1">
-          {nav.map((n) => (
-            <li><a href={href(lang, n.path)} class:list={['block rounded-lg px-3 py-2 no-underline', isActive(n.path) ? 'bg-ink text-paper' : 'text-ink-2 hover:bg-paper-2']}>{t(lang, n.key)}</a></li>
-          ))}
-        </ul>
-      </nav>
+      <div class="rule-double"></div>
     </header>
 
     <main id="main" class="flex-1">
       <slot />
     </main>
 
-    <footer class="mt-24 border-t border-rule bg-paper-2/60">
-      <div class="mx-auto grid max-w-[1240px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-[1fr_auto]">
-        <div class="flex gap-4">
-          <Logo size={40} class="shrink-0 text-ink" />
-          <div class="space-y-2 text-sm text-ink-2">
-            <p class="font-semibold text-ink">Business Laws <span class="mono ml-1 text-xs font-normal text-ink-3">{t(lang, 'tagline')}</span></p>
-            <p class="max-w-[60ch]">{t(lang, 'footer')}</p>
-          </div>
-        </div>
-        <div class="flex flex-col items-start gap-2 text-sm md:items-end">
-          <a href={REPO} class="text-ink-2 hover:text-ink">GitHub</a>
-          <a href={`${HAMMURABI}/${lang === 'ja' ? 'ja/' : ''}`} class="text-ink-2 hover:text-ink">{t(lang, 'sister')}</a>
-        </div>
+    <footer class="mx-auto mt-28 w-full max-w-[1180px] px-4 pb-10 sm:px-6">
+      <div class="rule-heavy flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 pt-4 text-[0.88rem] text-ink-2">
+        <p class="max-w-[62ch]"><span class="masthead mr-2 text-[1.1rem] text-ink">Business Laws</span>{t(lang, 'footer')}</p>
+        <p class="flex gap-5">
+          <a href={href(lang, '/about/#credits')} class="hover:text-ink">{t(lang, 'credits')}</a>
+          <a href={REPO} class="hover:text-ink">GitHub</a>
+          <a href={`${HAMMURABI}/${lang === 'ja' ? 'ja/' : ''}`} class="hover:text-ink">{t(lang, 'sister')}</a>
+        </p>
       </div>
     </footer>
 
-    <dialog id="search-dialog" class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[color-mix(in_oklab,var(--ink)_45%,transparent)] backdrop:backdrop-blur-[2px] sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-w-[640px]" aria-label={t(lang, 'search')} data-lang={lang} data-index={href(lang, '/search-index.json')} data-base={href(lang, '/')}>
-      <div class="flex h-full flex-col overflow-hidden border border-rule bg-card text-ink shadow-2xl sm:h-auto sm:max-h-[72vh] sm:rounded-2xl">
+    <dialog id="search-dialog" class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[color-mix(in_oklab,var(--paper)_70%,transparent)] sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-w-[640px]" aria-label={t(lang, 'search')} data-lang={lang} data-index={href(lang, '/search-index.json')} data-base={href(lang, '/')}>
+      <div class="flex h-full flex-col overflow-hidden border border-ink bg-paper text-ink shadow-[6px_6px_0_var(--ink)] sm:h-auto sm:max-h-[72vh]">
         <div class="flex items-center gap-3 border-b border-rule px-4">
           <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" class="shrink-0 text-ink-3"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="m10.6 10.6 3.6 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
           <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder={t(lang, 'searchPlaceholder')} class="h-14 w-full bg-transparent text-lg outline-none placeholder:text-ink-3" aria-controls="search-results" />
-          <button type="button" id="search-close" class="mono rounded border border-rule px-1.5 py-0.5 text-xs text-ink-3">esc</button>
+          <button type="button" id="search-close" class="num text-xs text-ink-3 hover:text-ink">[esc]</button>
         </div>
         <ul id="search-results" class="flex-1 overflow-y-auto p-2" role="listbox"></ul>
         <p id="search-empty" class="hidden px-5 pb-6 pt-2 text-ink-3">{t(lang, 'noResults')}</p>

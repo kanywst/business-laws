@@ -12,6 +12,8 @@ import {
   SECTIONS,
   type LawEn,
 } from '../src/schema';
+import figuresJson from '../data/figures.json' with { type: 'json' };
+const figures = figuresJson as Record<string, { file: string | null; page?: string; author?: string; license?: string; why?: string }>;
 
 const root = new URL('..', import.meta.url).pathname;
 const errors: string[] = [];
@@ -129,17 +131,16 @@ for (const slug of enSlugs) {
   }
 
   for (const l of ['en', 'ja']) if (!existsSync(join(root, `public/og/${l}/${slug}.png`))) fail(enPath, `missing share card public/og/${l}/${slug}.png (run npm run og -- ${slug})`);
-  const emblemPath = join(root, `src/emblems/${slug}.svg`);
-  if (!existsSync(emblemPath)) fail(enPath, `missing emblem src/emblems/${slug}.svg`);
-  else {
-    // GitHub renders the README map as strict XML, so a repeated attribute breaks it.
-    for (const m of readFileSync(emblemPath, 'utf8').matchAll(/<[a-z]+((?:\s+[a-zA-Z:-]+="[^"]*")*)\s*\/?>/g)) {
-      const names = [...m[1].matchAll(/([a-zA-Z:-]+)=/g)].map((x) => x[1]);
-      if (new Set(names).size !== names.length) fail(`src/emblems/${slug}.svg`, `repeated attribute in ${m[0].slice(0, 40)}…`);
-    }
-    if (!readFileSync(emblemPath, 'utf8').includes('viewBox="0 0 48 48"')) fail(`src/emblems/${slug}.svg`, 'viewBox must be 0 0 48 48');
-  }
+  // picture: every law needs an entry in data/figures.json; a chosen file must have been fetched
+  const fig = figures[slug];
+  if (!fig) fail(enPath, `no entry in data/figures.json (set file to null with a "why" if there is no free picture)`);
+  else if (fig.file) {
+    if (!existsSync(join(root, `public/figures/${slug}.webp`))) fail('data/figures.json', `${slug}: public/figures/${slug}.webp missing (run npm run figures)`);
+    for (const k of ['page', 'author', 'license'] as const) if (!fig[k]) fail('data/figures.json', `${slug}: "${k}" is required for credit`);
+  } else if (!fig.why) fail('data/figures.json', `${slug}: file is null, so "why" must say why there is no picture`);
 }
+
+for (const k of Object.keys(figures)) if (!laws.has(k)) fail('data/figures.json', `"${k}" is not a law`);
 
 // related links (after all laws are loaded)
 for (const [slug, law] of laws) {

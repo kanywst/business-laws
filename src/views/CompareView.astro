@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Emblem from '../components/Emblem.astro';
+import Figure from '../components/Figure.astro';
 import EvidenceMeter from '../components/EvidenceMeter.astro';
 import Verdict from '../components/Verdict.astro';
 import { t, domainLabel, kindLabel, attributionLabel, type Lang } from '../i18n';
@@ -26,6 +26,8 @@ for (const l of laws) {
 }
 const rowLabels = [
   t(lang, 'claim'),
+  t(lang, 'whatHolds'),
+  t(lang, 'whatFails'),
   t(lang, 'verdict'),
   t(lang, 'firstSeen'),
   ...laws[0].sections.map((s) => s.title),
@@ -33,15 +35,15 @@ const rowLabels = [
 const ROWS = 2 + rowLabels.length;
 ---
 <Base lang={lang} title={t(lang, 'navCompare')} path="/compare/">
-  <div class="mx-auto max-w-[1240px] px-4 pt-12 sm:px-6">
-    <h1 class="display text-[clamp(2.2rem,5vw,3.6rem)] font-[740] leading-none">{t(lang, 'navCompare')}</h1>
-    <p class="mt-3 max-w-[60ch] text-ink-2">{t(lang, 'compareIntro')}</p>
+  <div class="mx-auto max-w-[1180px] px-4 pt-8 sm:px-6">
+    <h1 class="head text-[clamp(2rem,4.4vw,3rem)]">{t(lang, 'navCompare')}</h1>
+    <p class="measure mt-2 text-ink-2">{t(lang, 'compareIntro')}</p>
 
-    <div class="mt-8 grid grid-cols-1 [&>*]:min-w-0 gap-3 sm:grid-cols-3" id="pickers">
+    <div class="rule-heavy mt-6 grid grid-cols-1 gap-x-6 gap-y-3 pt-3 sm:grid-cols-3 [&>*]:min-w-0" id="pickers">
       {[0, 1, 2].map((i) => (
         <label class="block">
-          <span class="mono mb-1 block text-[0.68rem] uppercase tracking-wider text-ink-3">{t(lang, 'compareSlot')} {i + 1}</span>
-          <select class="picker h-11 w-full rounded-xl border border-rule bg-card px-3" data-i={i}>
+          <span class="label block">{t(lang, 'compareSlot')} {i + 1}</span>
+          <select class="picker w-full border-b border-ink bg-transparent py-1.5 text-[1.02rem]" data-i={i}>
             <option value="">—</option>
             {laws.map((l) => <option value={l.slug}>{l.text.title}</option>)}
           </select>
@@ -51,14 +53,14 @@ const ROWS = 2 + rowLabels.length;
 
     {pairings.length > 0 && (
       <div class="mt-6">
-        <p class="mono mb-2 text-[0.68rem] uppercase tracking-wider text-ink-3">{t(lang, 'pairings')}</p>
-        <ul class="flex flex-wrap gap-2">
+        <p class="label">{t(lang, 'pairings')}</p>
+        <ul class="mt-1 flex flex-wrap gap-x-6 gap-y-1.5 text-[0.95rem]">
           {pairings.map(([a, b, rel]) => (
             <li>
-              <a href={`?l=${a},${b}`} data-pair={`${a},${b}`} class="inline-flex items-center gap-2 rounded-full border border-rule bg-card px-3 py-1.5 text-sm no-underline hover:border-ink-3">
-                <span data-domain={bySlug.get(a)!.domain} class="size-2 rounded-[2px]" style="background:var(--d)" />{bySlug.get(a)!.text.title}
-                <span class="text-ink-3">{rel === 'contradicts' ? '⇄' : '↔'}</span>
-                <span data-domain={bySlug.get(b)!.domain} class="size-2 rounded-[2px]" style="background:var(--d)" />{bySlug.get(b)!.text.title}
+              <a href={`?l=${a},${b}`} data-pair={`${a},${b}`} class="text-ink-2 hover:text-ink">
+                {bySlug.get(a)!.text.title}
+                <span class="mx-1 italic text-ink-3">{rel === 'contradicts' ? (lang === 'en' ? 'vs' : '対') : '&'}</span>
+                {bySlug.get(b)!.text.title}
               </a>
             </li>
           ))}
@@ -71,7 +73,7 @@ const ROWS = 2 + rowLabels.length;
         <div class="sticky left-0 z-10 hidden bg-paper sm:grid" style={`grid-row: span ${ROWS}; grid-template-rows: subgrid;`}>
           <div></div>
           <div></div>
-          {rowLabels.map((r) => <div class="mono border-t border-rule py-4 pr-3 text-[0.68rem] uppercase tracking-wider text-ink-3">{r}</div>)}
+          {rowLabels.map((r) => <div class="label border-t border-rule py-4 pr-3">{r}</div>)}
         </div>
       </div>
       <p id="compare-empty" class="py-16 text-center text-ink-3">{lang === 'en' ? 'Pick at least two laws.' : '法則を 2 つ以上選んでください。'}</p>
@@ -80,28 +82,30 @@ const ROWS = 2 + rowLabels.length;
     {laws.map((l) => (
       <template data-col={l.slug}>
         <div class="grid min-w-0" data-domain={l.domain} style={`grid-row: span ${ROWS}; grid-template-rows: subgrid;`}>
-          <div class="pb-4">
-            <Emblem slug={l.slug} domain={l.domain} class="aspect-[5/3] w-full rounded-[14px]" />
+          <div class="rule-heavy pt-4 pb-3">
+            <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-16 text-2xl" />
           </div>
           <div class="pb-5">
-            <p class="mono text-[0.68rem] uppercase tracking-wider" style="color:var(--d)">{domainLabel[l.domain][lang]}</p>
-            <h2 class="display mt-1 text-xl font-[720] leading-tight"><a href={href(lang, `/laws/${l.slug}/`)} class="no-underline hover:underline">{l.text.title}</a></h2>
-            <p class="mt-2 text-[1.05rem] font-semibold leading-snug" style="color:var(--d)">“{l.text.phrase}”</p>
+            <p class="inline-flex items-center gap-1.5 text-[0.82rem] text-ink-3"><span class="dmark" />{domainLabel[l.domain][lang]}</p>
+            <h2 class="head mt-1 text-[1.4rem]"><a href={href(lang, `/laws/${l.slug}/`)} class="no-underline hover:underline">{l.text.title}</a></h2>
+            {l.text.phrase !== l.text.title && <p class="saying mt-1.5 text-[1.05rem] leading-snug text-ink-2">{lang === 'en' ? `“${l.text.phrase}”` : `「${l.text.phrase}」`}</p>}
           </div>
           <div class="border-t border-rule py-4 text-[0.95rem] leading-relaxed">{l.text.summary}</div>
+          <div class="border-t border-rule py-4 text-[0.92rem] leading-relaxed"><p class="label mb-1 sm:hidden">{t(lang, 'whatHolds')}</p>{l.text.holds ?? '—'}</div>
+          <div class="border-t border-rule py-4 text-[0.92rem] leading-relaxed"><p class="label mb-1 sm:hidden">{t(lang, 'whatFails')}</p>{l.text.fails ?? '—'}</div>
           <div class="flex flex-col gap-2 border-t border-rule py-4">
             <Verdict verdict={l.verdict} lang={lang} />
             <EvidenceMeter level={l.evidence} lang={lang} size="sm" />
-            <span class="mono text-[0.68rem] text-ink-3">{kindLabel[l.kind][lang]}</span>
+            <span class="text-[0.82rem] italic text-ink-3">{kindLabel[l.kind][lang]}</span>
           </div>
           <div class="border-t border-rule py-4 text-sm">
-            <p class="font-semibold">{yearLabel(l, lang)}</p>
+            <p>{yearLabel(l, lang)}</p>
             <p class="text-ink-2">{l.text.who}</p>
-            <p class="mono mt-1 text-[0.66rem] uppercase text-ink-3">{attributionLabel[l.attribution.status][lang]}</p>
+            <p class="mt-1 text-[0.82rem] italic text-ink-3">{attributionLabel[l.attribution.status][lang]}</p>
           </div>
           {l.sections.map((s) => (
             <div class="prose-law border-t border-rule py-4 !text-[0.92rem] !leading-relaxed [&_sup]:hidden">
-              <p class="mono mb-2 text-[0.66rem] uppercase tracking-wider text-ink-3 sm:hidden">{s.title}</p>
+              <p class="label mb-1 sm:hidden">{s.title}</p>
               <Fragment set:html={s.html} />
             </div>
           ))}
