@@ -1,0 +1,110 @@
+---
+title: Network Effects
+aliases:
+  - Network externalities
+  - Demand-side economies of scale
+  - Bandwagon effect (economics)
+phrase: "Every new user makes the product more valuable for everyone else."
+summary: A product can gain value as more people use it, which is well documented in phones, software and payments. The popular corollary, that the biggest network wins and stays on top, fails where users multi-home, networks are local or extra users add little.
+domain: market
+kind: theory
+evidence: moderate
+verdict: partly
+era: late-20c
+field: economics
+first:
+  year: 1974
+  precision: exact
+attribution:
+  who: Jeffrey Rohlfs
+  where: "\"A Theory of Interdependent Demand for a Communications Service\", Bell Journal of Economics 5(1), 1974"
+  status: primary
+  note: Formalised for competition between firms by Katz and Shapiro (1985) and popularised for managers by Shapiro and Varian's Information Rules (1998).
+related:
+  - { slug: winner-take-all, rel: mechanism }
+  - { slug: lock-in, rel: mechanism }
+  - { slug: reeds-law, rel: refines }
+  - { slug: matthew-effect, rel: similar }
+hammurabi:
+  - { slug: metcalfes-law, note: "Metcalfe's law puts a number on it (value grows with the square of users); this entry is about the economic effect itself and whether it decides who wins a market, not the size formula." }
+sources:
+  - id: rohlfs-1974
+    title: A Theory of Interdependent Demand for a Communications Service
+    author: Jeffrey Rohlfs
+    year: 1974
+    publisher: Bell Journal of Economics
+    url: https://econpapers.repec.org/RePEc:rje:bellje:v:5:y:1974:i:spring:p:16-37
+    accessed: 2026-12-18
+    kind: primary
+  - id: katz-shapiro-1985
+    title: Network Externalities, Competition, and Compatibility
+    author: Michael L. Katz and Carl Shapiro
+    year: 1985
+    publisher: American Economic Review
+    url: https://ideas.repec.org/a/aea/aecrev/v75y1985i3p424-40.html
+    accessed: 2026-12-18
+    kind: primary
+  - id: shapiro-varian-slides
+    title: "Information Rules: Networks and Positive Feedback (authors' lecture slides)"
+    author: Carl Shapiro and Hal R. Varian
+    publisher: inforules.com
+    url: https://inforules.com/powerpt/network.pdf
+    accessed: 2026-12-18
+    kind: primary
+  - id: klemperer-palgrave
+    title: "Network Effects and Switching Costs: two short essays for the new New Palgrave"
+    author: Paul Klemperer
+    year: 2005
+    publisher: Nuffield College, Oxford
+    url: https://www.nuffield.ox.ac.uk/users/klemperer/NewPalgrave.pdf
+    accessed: 2026-12-18
+    kind: review
+  - id: liebowitz-margolis-1994
+    title: "Network Externality: An Uncommon Tragedy"
+    author: S. J. Liebowitz and Stephen E. Margolis
+    year: 1994
+    publisher: Journal of Economic Perspectives
+    url: https://ecs.utdallas.edu/~liebowit/jep.html
+    accessed: 2026-12-18
+    kind: critique
+  - id: zhu-iansiti-2019
+    title: Why Some Platforms Thrive and Others Don't
+    author: Feng Zhu and Marco Iansiti
+    year: 2019
+    publisher: Harvard Business Review
+    url: https://hbr.org/2019/01/why-some-platforms-thrive-and-others-dont
+    accessed: 2026-12-18
+    kind: critique
+  - id: uber-s1-2019
+    title: Uber Technologies, Inc. Form S-1 Registration Statement
+    year: 2019
+    publisher: U.S. SEC
+    url: https://www.sec.gov/Archives/edgar/data/1543151/000119312519103850/d647752ds1.htm
+    accessed: 2026-12-18
+    kind: primary
+reviewed: 2026-12-18
+---
+
+## Origin
+
+Jeffrey Rohlfs put it formally in 1974, with a new video communications service as his test case: "The utility that a subscriber derives from a communications service increases as others join the system." He also showed that such markets typically have several possible equilibria and a hard start-up problem {{rohlfs-1974}}. Katz and Shapiro (1985) carried the idea into competition between firms and their choices about compatibility {{katz-shapiro-1985}}. Shapiro and Varian then taught it to managers as positive feedback: "Strong get stronger, weak get weaker", which "Makes a market 'tippy'" {{shapiro-varian-slides}}.
+
+## Mechanism
+
+Direct network effects arise when users gain from each other's adoption, as with telephones or fax machines; indirect effects arise through a linked market, as when more hardware users attract more software {{klemperer-palgrave}}. Because buyers want to join the network they expect to win, expectations become self-fulfilling and early leads compound into "tipping" {{klemperer-palgrave}}. The same force makes launch hard: below a critical mass the product is worth little to anyone {{rohlfs-1974}}.
+
+## In practice
+
+- Uber's IPO filing names the effect directly, saying success in a city "significantly depends on our ability to maintain or increase our network scale and liquidity" and warning of losing "a critical mass of Drivers, consumers, restaurants" {{uber-s1-2019}}.
+- The textbook examples Shapiro and Varian give are VHS against Beta and Wintel against Apple {{shapiro-varian-slides}}.
+- Klemperer lists econometric and case evidence of network effects in telecoms, broadcasting, computer hardware and software, operating systems, exchanges including eBay, and credit cards {{klemperer-palgrave}}.
+
+## Where it breaks
+
+- Multi-homing: when users can cheaply use two networks at once, size stops locking them in. Zhu and Iansiti's point is that "In the digital economy, scale is no guarantee of continued success" {{zhu-iansiti-2019}}, and Uber's own filing concedes its network effects "may not result in competitive advantages or may be overcome by smaller competitors" {{uber-s1-2019}}.
+- Local networks: a ride-hailing network is valuable city by city, so a national lead does not carry over automatically {{uber-s1-2019}}.
+- Saturation: Liebowitz and Margolis argue there is "no impediment to the coexistence of multiple networks" once extra users stop adding much value, and that network externalities as market failures are "theoretically fragile and empirically undocumented" {{liebowitz-margolis-1994}}.
+
+## Evidence
+
+That network effects exist is well supported: Klemperer summarises case studies and econometric work across many industries {{klemperer-palgrave}}, and firms describe them in their own filings {{uber-s1-2019}}. What is weaker is the claim as usually repeated, that the largest network wins and stays: Liebowitz and Margolis found "scant evidence" of network externalities producing bad market outcomes {{liebowitz-margolis-1994}}, and multi-homing and local clustering break the link between size and dominance {{zhu-iansiti-2019}}. Graded moderate: a real effect with strong support, but its strength varies a lot by market and it does not by itself decide the winner.

@@ -1,0 +1,98 @@
+---
+title: Confirmation Bias
+aliases:
+  - Confirmatory bias
+  - Myside bias
+phrase: "People see what they want to see."
+summary: People seek, read and remember evidence in ways that favour what they already believe. The preference for congenial information is real and moderate, but much of what gets this label is a positive testing strategy that is often reasonable.
+domain: decision
+kind: empirical
+evidence: strong
+verdict: partly
+era: late-20c
+field: psychology
+first:
+  year: 1960
+  precision: exact
+  label: "Wason's 2-4-6 task; the term came later"
+attribution:
+  who: P. C. Wason (the experiment)
+  where: "\"On the failure to eliminate hypotheses in a conceptual task\", Quarterly Journal of Experimental Psychology 12(3), 129-140"
+  status: primary
+  note: "The 1960 paper does not use the phrase \"confirmation bias\"; it speaks of confirming versus disconfirming evidence. Who first used the phrase was not verified."
+related:
+  - { slug: groupthink, rel: mechanism }
+  - { slug: planning-fallacy, rel: similar }
+hammurabi: []
+sources:
+  - id: wason-1960
+    title: On the failure to eliminate hypotheses in a conceptual task
+    author: P. C. Wason
+    year: 1960
+    publisher: Quarterly Journal of Experimental Psychology
+    url: "https://web.mit.edu/curhan/www/docs/Articles/biases/12_Quarterly_J_Experimental_Psychology_129_(Wason).pdf"
+    accessed: 2026-12-18
+    kind: primary
+  - id: nickerson-1998
+    title: "Confirmation Bias: A Ubiquitous Phenomenon in Many Guises"
+    author: Raymond S. Nickerson
+    year: 1998
+    publisher: Review of General Psychology
+    url: https://pages.ucsd.edu/~cmckenzie/nickersonConfirmationBias.pdf
+    accessed: 2026-12-18
+    kind: review
+  - id: klayman-ha-1987
+    title: "Confirmation, Disconfirmation, and Information in Hypothesis Testing"
+    author: Joshua Klayman, Young-Won Ha
+    year: 1987
+    publisher: Psychological Review
+    url: https://pages.ucsd.edu/~mckenzie/KlaymanHaPsychReview1987.pdf
+    accessed: 2026-12-18
+    kind: critique
+  - id: hart-2009
+    title: "Feeling validated versus being correct: a meta-analysis of selective exposure to information"
+    author: William Hart, Dolores Albarracín, Alice H. Eagly, Inge Brechan, Matthew J. Lindberg, Lisa Merrill
+    year: 2009
+    publisher: Psychological Bulletin
+    url: https://pubmed.ncbi.nlm.nih.gov/19586162/
+    accessed: 2026-12-18
+    kind: review
+  - id: park-2013
+    title: "Information Valuation and Confirmation Bias in Virtual Communities: Evidence from Stock Message Boards"
+    author: JaeHong Park, Prabhudev Konana, Bin Gu, Alok Kumar, Rajagopal Raghunathan
+    year: 2013
+    publisher: Information Systems Research
+    url: https://ideas.repec.org/a/inm/orisre/v24y2013i4p1050-1067.html
+    accessed: 2026-12-18
+    kind: study
+  - id: kahneman-2011-hbr
+    title: "The Big Idea: Before You Make That Big Decision…"
+    author: Daniel Kahneman, Dan Lovallo, Olivier Sibony
+    year: 2011
+    publisher: Harvard Business Review
+    url: https://hbr.org/2011/06/the-big-idea-before-you-make-that-big-decision
+    accessed: 2026-12-18
+    kind: secondary
+reviewed: 2026-12-18
+---
+
+## Origin
+
+Peter Wason's 1960 experiment is the usual starting point: given the triple 2-4-6, people tried to find the rule behind it, and typically proposed only triples that fit their own guess rather than ones that could prove it wrong {{wason-1960,nickerson-1998}}. Wason wrote that subjects who reached two or more wrong conclusions "were unable, or unwilling to test their hypotheses" {{wason-1960}}. The 1960 paper talks about confirming and disconfirming evidence and does not use the phrase "confirmation bias"; who coined it is unverified here. The observation itself is much older: Nickerson quotes Francis Bacon in 1620 on how understanding, once it adopts an opinion, "draws all things else to support and agree with it" {{nickerson-1998}}.
+
+## Mechanism
+
+Nickerson defines the bias as "the seeking or interpreting of evidence in ways that are partial to existing beliefs, expectations, or a hypothesis in hand" {{nickerson-1998}}. It works at several stages: which information people look for, how they weigh ambiguous information and what they recall {{nickerson-1998}}. A meta-analysis finds that the pull toward congenial information grows with defence motivation (beliefs tied to values or held with conviction) and can reverse when the uncongenial information is useful for a current goal {{hart-2009}}.
+
+## In practice
+
+- In a field experiment with 502 investors on a large South Korean stock message board, investors favoured messages that supported their prior view; those who did were more overconfident, traded more and expected higher returns than was warranted {{park-2013}}.
+- Kahneman, Lovallo and Sibony open their HBR article on reviewing big proposals by noting that confirmation bias "leads people to ignore evidence that contradicts their preconceived notions", and that awareness of biases has done little to improve business decisions {{kahneman-2011-hbr}}. The article is about checking a team's proposal for such biases, since knowing about them is not enough.
+
+## Where it breaks
+
+Klayman and Ha showed that much of what is called confirmation bias is a "positive test strategy": testing cases that are expected to have the property in question {{klayman-ha-1987}}. That strategy "can be a very good heuristic for determining the truth or falsity of a hypothesis under realistic conditions", for example when the thing being predicted is rare, though it can also cause systematic errors {{klayman-ha-1987}}. So asking "what would we expect to see if this deal works?" is not by itself a bias; the error is in never asking what would show it fails. Selective exposure is also not universal: it weakens when information is low quality or confidence is high, and can flip when contrary information serves a goal {{hart-2009}}.
+
+## Evidence
+
+A meta-analysis of selective exposure studies found "a moderate preference for congenial over uncongenial information (d=0.36)" {{hart-2009}}. Nickerson's review documents the bias across lab tasks and practical settings such as medicine and policy {{nickerson-1998}}. The grade is strong because the effect is meta-analysed and widely replicated; the verdict is partly because the popular claim that people simply ignore contrary evidence overstates it, and some "confirming" search is a sensible strategy {{klayman-ha-1987,hart-2009}}.

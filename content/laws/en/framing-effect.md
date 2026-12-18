@@ -1,0 +1,92 @@
+---
+title: Framing Effect
+aliases:
+  - Framing
+  - Gain-loss framing
+  - Attribute framing
+phrase: "It's not what you say, it's how you say it."
+summary: Equivalent descriptions of the same choice (lives saved vs lost, 75% lean vs 25% fat, cash discount vs card surcharge) shift preferences. Reliable in a meta-analysis and large replications, but small to moderate and dependent on the kind of frame.
+domain: decision
+kind: empirical
+evidence: strong
+verdict: holds
+era: late-20c
+field: psychology
+first:
+  year: 1981
+  precision: exact
+  label: "Science, January 1981"
+attribution:
+  who: Amos Tversky and Daniel Kahneman
+  where: "\"The Framing of Decisions and the Psychology of Choice\", Science 211(4481), 453-458"
+  status: primary
+related:
+  - { slug: prospect-theory, rel: pair }
+  - { slug: anchoring, rel: similar }
+  - { slug: scarcity-principle, rel: similar }
+hammurabi: []
+sources:
+  - id: tk-1981
+    title: The framing of decisions and the psychology of choice
+    author: Amos Tversky, Daniel Kahneman
+    year: 1981
+    publisher: Science
+    url: https://pubmed.ncbi.nlm.nih.gov/7455683/
+    accessed: 2026-12-18
+    kind: primary
+  - id: levin-1998
+    title: "All Frames Are Not Created Equal: A Typology and Critical Analysis of Framing Effects"
+    author: Irwin P. Levin, Sandra L. Schneider, Gary J. Gaeth
+    year: 1998
+    publisher: Organizational Behavior and Human Decision Processes
+    url: https://worthylab.org/wp-content/uploads/2020/12/levinetal_1998_all_frames_are_not_created_equal.pdf
+    accessed: 2026-12-18
+    kind: review
+  - id: kuhberger-1998
+    title: "The Influence of Framing on Risky Decisions: A Meta-analysis"
+    author: Anton Kühberger
+    year: 1998
+    publisher: Organizational Behavior and Human Decision Processes
+    url: https://pubmed.ncbi.nlm.nih.gov/9719656/
+    accessed: 2026-12-18
+    kind: review
+  - id: many-labs-2014
+    title: "Investigating Variation in Replicability: A \"Many Labs\" Replication Project"
+    author: Richard A. Klein et al.
+    year: 2014
+    publisher: Social Psychology
+    url: https://stanford.edu/~knutson/jdm/klein14.pdf
+    accessed: 2026-12-18
+    kind: study
+  - id: thaler-1980
+    title: Toward a positive theory of consumer choice
+    author: Richard Thaler
+    year: 1980
+    publisher: Journal of Economic Behavior and Organization
+    url: http://bear.warrington.ufl.edu/brenner/mar7588/Papers/thaler-jebo1980.pdf
+    accessed: 2026-12-18
+    kind: study
+reviewed: 2026-12-18
+---
+
+## Origin
+
+Amos Tversky and Daniel Kahneman named the effect in Science in 1981, showing "predictable shifts of preference when the same problem is framed in different ways" for both money and human lives {{tk-1981}}. The best-known item is the disease problem: 600 people are expected to die, and the same two programmes are described either as people saved or as people who will die; people pick the sure option under the gain wording and the gamble under the loss wording {{many-labs-2014}}.
+
+## Mechanism
+
+Prospect theory supplies the main explanation: a description sets the reference point, gains invite caution and losses invite risk-taking {{tk-1981}}. Levin, Schneider and Gaeth argue that "framing" covers three different things that work differently: risky choice framing, attribute framing (one feature described positively or negatively) and goal framing (the gain from acting vs the loss from not acting) {{levin-1998}}.
+
+## In practice
+
+- When a U.S. bill was about to let stores charge card users more, the credit card lobby preferred that any price gap "take the form of a cash discount rather than a credit card surcharge", which Thaler reads as consumers treating a discount as a forgone gain and a surcharge as an out-of-pocket cost {{thaler-1980}}.
+- Ground beef labelled "75% lean" was rated better tasting and less greasy than the same beef labelled "25% fat" {{levin-1998}}.
+- Car insurance in New Jersey and Pennsylvania offered the same limited right to sue under opposite defaults, and far fewer New Jersey drivers kept the full right to sue {{levin-1998}}.
+
+## Where it breaks
+
+Kühberger's meta-analysis found the effect "of small to moderate size" with "profound differences" between research designs; whether the frame changes the reference point or only what is salient, and whether people choose or rate, both matter {{kuhberger-1998}}. In the beef study, tasting the product reduced but did not eliminate the framing effect, so a label matters most before people have direct experience {{levin-1998}}. Effects found for one frame type should not be assumed for another {{levin-1998}}.
+
+## Evidence
+
+A meta-analysis of 136 papers with nearly 30,000 participants and 230 effect sizes concluded that "framing is a reliable phenomenon" {{kuhberger-1998}}. The gain versus loss problem was one of the effects that replicated in the Many Labs project across 36 samples {{many-labs-2014}}. The grade is strong and the verdict holds, with the caveat that the size of the effect depends on how the frame is built {{kuhberger-1998,levin-1998}}.

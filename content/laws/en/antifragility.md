@@ -1,0 +1,88 @@
+---
+title: Antifragility
+aliases:
+  - Antifragile
+phrase: "Some things don't just survive shocks, they get stronger from them."
+summary: Some systems gain from volatility, not just survive it, so organizations should be built to benefit from stress. The convexity idea is precise, but firm-level evidence is case studies and simulations; the edge can vanish in fast-changing conditions.
+domain: risk
+kind: theory
+evidence: weak
+verdict: partly
+era: contemporary
+field: other
+first:
+  year: 2012
+  precision: exact
+attribution:
+  who: Nassim Nicholas Taleb
+  where: "Antifragile: Things That Gain from Disorder (Random House, 2012)"
+  status: primary
+  note: "Formalised with Raphael Douady as positive sensitivity to volatility in a paper first posted in 2012 and published in Quantitative Finance in 2013."
+related:
+  - { slug: black-swan, rel: pair }
+hammurabi:
+  - { slug: chaos-engineering, note: "Chaos engineering injects failures on purpose to make a software system more robust; antifragility is the broader claim that a system can come out better than before the stress." }
+sources:
+  - id: taleb-2012
+    title: Antifragile
+    author: Nassim Nicholas Taleb
+    year: 2012
+    publisher: Random House
+    url: https://www.penguinrandomhouse.com/books/176227/antifragile-by-nassim-nicholas-taleb/
+    accessed: 2026-12-18
+    kind: primary
+  - id: taleb-douady-2013
+    title: "Mathematical definition, mapping, and detection of (anti)fragility"
+    author: Nassim N. Taleb, Raphael Douady
+    year: 2013
+    publisher: Quantitative Finance 13(11), 1677-1689
+    url: https://arxiv.org/abs/1208.1189
+    accessed: 2026-12-18
+    kind: primary
+  - id: aven-2015
+    title: The Concept of Antifragility and its Implications for the Practice of Risk Analysis
+    author: Terje Aven
+    year: 2015
+    publisher: Risk Analysis 35(3), 476-483
+    url: https://doi.org/10.1111/risa.12279
+    accessed: 2026-12-18
+    kind: review
+  - id: corvello-2022
+    title: "Thrive during a crisis: the role of digital technologies in fostering antifragility in small and medium-sized enterprises"
+    author: Vincenzo Corvello, Saverino Verteramo, Isabella Nocella, Salvatore Ammirato
+    year: 2022
+    publisher: Journal of Ambient Intelligence and Humanized Computing
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8938723/
+    accessed: 2026-12-18
+    kind: study
+  - id: grossler-2020
+    title: A managerial operationalization of antifragility and its consequences in supply chains
+    author: Andreas Größler
+    year: 2020
+    publisher: Systems Research and Behavioral Science 37(6), 896-905
+    url: https://doi.org/10.1002/sres.2759
+    accessed: 2026-12-18
+    kind: critique
+reviewed: 2026-12-18
+---
+
+## Origin
+
+Nassim Nicholas Taleb introduced the word in Antifragile (2012), which the publisher describes with the line "The antifragile is beyond the resilient or robust" {{taleb-2012}}. A paper with Raphael Douady, first posted in August 2012, gave it a mathematical form: fragility and antifragility are negative or positive sensitivity to volatility and dispersion {{taleb-douady-2013}}.
+
+## Mechanism
+
+The core is convexity. If a system's payoff curves upward with respect to some stress, more variation raises its average outcome; if it curves downward, variation hurts, even when the average stress stays the same {{taleb-douady-2013}}. Applied to organizations, the claim is that small, frequent shocks with limited downside let a system learn and improve, while suppressing all variation hides fragility until a large shock arrives {{aven-2015}}.
+
+## In practice
+
+- A multiple case study of six Italian SMEs during the COVID-19 crisis found three antecedents of antifragility: slack financial resources, strategic agility and ties to research institutions, and argued that digital technologies favour its development {{corvello-2022}}.
+- Größler modelled antifragility in a supply chain as recovering from a shock to a higher performance level than before, and used system dynamics simulation to see what that does to supply chain behaviour {{grossler-2020}}.
+
+## Where it breaks
+
+In Größler's simulations, antifragility can lose its unambiguous advantage in highly dynamic situations, so "build for antifragility" is not a safe default {{grossler-2020}}. The firm-level studies are small and qualitative; the SME study itself notes that research on antifragility is still limited {{corvello-2022}}. Used loosely to mean "resilient" or "learns from mistakes", the word loses the convexity test that the formal definition rests on {{taleb-douady-2013}}.
+
+## Evidence
+
+The mathematical definition is sound as a definition and comes with a heuristic for detecting fragility {{taleb-douady-2013}}. A review in Risk Analysis judged the concept a useful addition to risk analysis because of its focus on variation and learning, but it is a conceptual analysis, not a test {{aven-2015}}. Business evidence is case studies {{corvello-2022}} and simulation {{grossler-2020}}. Graded "weak".

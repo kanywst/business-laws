@@ -1,0 +1,108 @@
+---
+title: Planning Fallacy
+aliases:
+  - Optimism bias in planning
+  - Inside view
+phrase: "It always takes longer and costs more than planned."
+summary: People forecasting their own projects underestimate time and cost even when similar projects ran late. Well documented in experiments and project cost data; how much is self-deception rather than strategic lowballing or scope change is disputed.
+domain: decision
+kind: empirical
+evidence: moderate
+verdict: holds
+era: late-20c
+field: psychology
+first:
+  year: 1977
+  precision: exact
+  label: "June 1977 technical report; published 1979"
+attribution:
+  who: Daniel Kahneman and Amos Tversky
+  where: "\"Intuitive Prediction: Biases and Corrective Procedures\", Decision Research technical report PTR-1042-77-6 (DTIC ADA047747)"
+  status: primary
+related:
+  - { slug: black-swan, rel: similar }
+  - { slug: confirmation-bias, rel: similar }
+hammurabi:
+  - { slug: hofstadters-law, note: "Hofstadter's law is a self-referential joke about software schedules; the planning fallacy is the tested finding about why forecasters ignore the record of similar projects." }
+  - { slug: pre-mortem, note: "The pre-mortem is a team practice for surfacing failure stories before a decision; reference class forecasting attacks the same optimism with base rates instead." }
+sources:
+  - id: kt-1977
+    title: "Intuitive Prediction: Biases and Corrective Procedures (DTIC ADA047747, full text)"
+    author: Daniel Kahneman, Amos Tversky
+    year: 1977
+    publisher: Decision Research / Defense Technical Information Center
+    url: https://archive.org/stream/DTIC_ADA047747/DTIC_ADA047747_djvu.txt
+    accessed: 2026-12-18
+    kind: primary
+  - id: buehler-1994
+    title: "Exploring the \"Planning Fallacy\": Why People Underestimate Their Task Completion Times"
+    author: Roger Buehler, Dale Griffin, Michael Ross
+    year: 1994
+    publisher: Journal of Personality and Social Psychology
+    url: "https://web.mit.edu/curhan/www/docs/Articles/biases/67_J_Personality_and_Social_Psychology_366,_1994.pdf"
+    accessed: 2026-12-18
+    kind: study
+  - id: roy-2005
+    title: "Underestimating the duration of future events: memory incorrectly used or memory bias?"
+    author: Michael M. Roy, Nicholas J. S. Christenfeld, Craig R. M. McKenzie
+    year: 2005
+    publisher: Psychological Bulletin
+    url: https://pubmed.ncbi.nlm.nih.gov/16187856/
+    accessed: 2026-12-18
+    kind: review
+  - id: flyvbjerg-2006
+    title: "From Nobel Prize to Project Management: Getting Risks Right"
+    author: Bent Flyvbjerg
+    year: 2006
+    publisher: Project Management Journal
+    url: https://arxiv.org/pdf/1302.3642
+    accessed: 2026-12-18
+    kind: study
+  - id: flyvbjerg-2014
+    title: "What You Should Know About Megaprojects, and Why: An Overview"
+    author: Bent Flyvbjerg
+    year: 2014
+    publisher: Project Management Journal
+    url: https://arxiv.org/pdf/1409.0003
+    accessed: 2026-12-18
+    kind: review
+  - id: love-2018
+    title: "Debunking fake news in a post-truth era: The plausible untruths of cost underestimation in transport infrastructure projects"
+    author: Peter E. D. Love, Dominic D. Ahiaga-Dagbui
+    year: 2018
+    publisher: "Transportation Research Part A: Policy and Practice"
+    url: https://ideas.repec.org/a/eee/transa/v113y2018icp357-368.html
+    accessed: 2026-12-18
+    kind: critique
+  - id: flyvbjerg-2018
+    title: Five Things You Should Know about Cost Overrun
+    author: Bent Flyvbjerg et al.
+    year: 2018
+    publisher: "Transportation Research Part A: Policy and Practice"
+    url: https://ora.ox.ac.uk/objects/uuid:1995349e-a5c7-4d85-98f4-d0c00cce2d75/files/mc585fe9f557b210e51b0014842bbea6b
+    accessed: 2026-12-18
+    kind: secondary
+reviewed: 2026-12-18
+---
+
+## Origin
+
+Daniel Kahneman and Amos Tversky used the term in a June 1977 technical report, later published in 1979: "Scientists and writers, for example, are notoriously prone to underestimate the time required to complete a project, even when they have considerable experience of past failures to live up to planned schedules" {{kt-1977}}. They called this the "planning fallacy" and noted it "frequently occurs even when underestimation of duration or cost is actually penalized" {{kt-1977}}.
+
+## Mechanism
+
+Kahneman and Tversky traced it to neglect of distributional data and an "internal approach" that focuses on the specific plan instead of how similar cases turned out {{kt-1977}}. Buehler, Griffin and Ross found that people predicting their own tasks think about future scenarios rather than past experience, and explain away past overruns as external and one-off {{buehler-1994}}. Roy and colleagues propose a further cause: people also misremember how long past tasks took, so even honest use of memory gives estimates that are too short {{roy-2005}}.
+
+## In practice
+
+- Flyvbjerg reports that nine out of ten megaprojects have cost overruns, with examples such as the Channel Tunnel at 80% and Boston's Big Dig at 220% in real terms {{flyvbjerg-2014}}.
+- In 2004 the UK Department for Transport and HM Treasury decided to use reference class forecasting in appraising large transport projects: a road business case accepting a 50% risk of overrun adds a 15% uplift, while rail at the same risk adds 40% {{flyvbjerg-2006}}.
+- The 1977 report already proposed the fix: pick a reference class, look at its distribution of outcomes, then adjust the intuitive estimate {{kt-1977}}.
+
+## Where it breaks
+
+The bias is about one's own plans: in Buehler's studies, observers overestimated other people's completion times, and the bias disappeared when people were made to connect past experience to the new prediction {{buehler-1994}}. For large projects, psychology is not the only explanation. Love and Ahiaga-Dagbui argue that splitting cost underestimation into "error or lie" is a false dichotomy and that the data behind it are flawed {{love-2018}}; Flyvbjerg and coauthors reply that critics have offered no valid data against the finding that 86% of large transport projects overrun {{flyvbjerg-2018}}. The underestimate is clear; how much comes from optimism, deliberate lowballing or scope change is still argued.
+
+## Evidence
+
+Buehler and colleagues ran five studies; in one, students predicted a thesis would take 33.9 days on average and it took 55.5 {{buehler-1994}}. Cost data on hundreds of infrastructure projects show overruns as the norm {{flyvbjerg-2006,flyvbjerg-2014}}. The grade is moderate rather than strong because there is no large preregistered replication or meta-analysis among the sources here, and the field data are contested on causes {{love-2018,flyvbjerg-2018}}. The verdict holds for the claim people make: own-project forecasts run short.

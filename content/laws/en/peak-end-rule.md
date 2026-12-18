@@ -1,0 +1,96 @@
+---
+title: Peak-End Rule
+aliases:
+  - Peak-end effect
+  - Duration neglect
+phrase: "People remember an experience by its best or worst moment and how it ended."
+summary: "Looking back, people judge an episode mostly by its most intense and final moments and largely ignore its length. The effect is large for single episodes, but the plain average predicts about as well, and it fades for whole days."
+domain: marketing
+kind: empirical
+evidence: moderate
+verdict: partly
+era: late-20c
+field: psychology
+first:
+  year: 1993
+  precision: exact
+attribution:
+  who: Daniel Kahneman, Barbara L. Fredrickson, Charles A. Schreiber, Donald A. Redelmeier
+  where: "\"When More Pain Is Preferred to Less: Adding a Better End\", Psychological Science 4(6), 1993"
+  status: primary
+  note: "The abstract describes evaluations dominated by the worst and final moments. Which paper first used the label \"peak-end rule\" is unverified."
+related:
+  - { slug: prospect-theory, rel: similar }
+sources:
+  - id: kahneman-1993
+    title: "When More Pain Is Preferred to Less: Adding a Better End"
+    author: Daniel Kahneman, Barbara L. Fredrickson, Charles A. Schreiber, Donald A. Redelmeier
+    year: 1993
+    publisher: Psychological Science
+    url: https://doi.org/10.1111/j.1467-9280.1993.tb00589.x
+    accessed: 2026-12-18
+    kind: primary
+  - id: redelmeier-kahneman-1996
+    title: "Patients' memories of painful medical treatments: real-time and retrospective evaluations of two minimally invasive procedures"
+    author: Donald A. Redelmeier, Daniel Kahneman
+    year: 1996
+    publisher: Pain
+    url: https://doi.org/10.1016/0304-3959(96)02994-6
+    accessed: 2026-12-18
+    kind: study
+  - id: redelmeier-2003
+    title: "Memories of colonoscopy: a randomized trial"
+    author: Redelmeier, Katz, Kahneman
+    year: 2003
+    publisher: Pain
+    url: https://doi.org/10.1016/S0304-3959(03)00003-4
+    accessed: 2026-12-18
+    kind: study
+  - id: alaybek-2022
+    title: "All's well that ends (and peaks) well? A meta-analysis of the peak-end rule and duration neglect"
+    author: Balca Alaybek, Reeshad S. Dalal, Shea Fyffe, John A. Aitken, You Zhou, Xiao Qu, Alexis Roman, Julia I. Baines
+    year: 2022
+    publisher: Organizational Behavior and Human Decision Processes
+    url: https://colab.ws/articles/10.1016/j.obhdp.2022.104149
+    accessed: 2026-12-18
+    kind: review
+  - id: miron-shatz-2009
+    title: "Evaluating multiepisode events: Boundary conditions for the peak-end rule"
+    author: Talya Miron-Shatz
+    year: 2009
+    publisher: Emotion
+    url: https://doi.org/10.1037/a0015295
+    accessed: 2026-12-18
+    kind: critique
+  - id: verhoef-2004
+    title: "Service Encounters as a Sequence of Events: The Importance of Peak Experiences"
+    author: Peter C. Verhoef, Gerrit Antonides, Arnoud N. de Hoog
+    year: 2004
+    publisher: Journal of Service Research
+    url: https://repub.eur.nl/pub/93644
+    accessed: 2026-12-18
+    kind: study
+reviewed: 2026-12-18
+---
+
+## Origin
+
+In a 1993 experiment by Kahneman, Fredrickson, Schreiber and Redelmeier, people held one hand in 14 °C water for 60 seconds, and the other hand for 60 seconds plus 30 more while the water warmed slightly to 15 °C {{kahneman-1993}}. Asked which trial to repeat, a significant majority chose the longer one, which contained strictly more pain {{kahneman-1993}}. The authors concluded that such evaluations "are often dominated by the discomfort at the worst and at the final moments" {{kahneman-1993}}.
+
+## Mechanism
+
+Memory does not add up an experience moment by moment. It keeps a few representative moments, mainly the most intense and the last, and lets length drop out ("duration neglect"). In a 1996 study of 154 colonoscopy and 133 lithotripsy patients, remembered total pain tracked peak pain and pain in the last three minutes, and longer procedures were not remembered as worse {{redelmeier-kahneman-1996}}.
+
+## In practice
+
+- Medical service design: in a randomized trial with 682 colonoscopy patients, adding a short, milder interval at the end lowered rated unpleasantness (4.4 vs 4.9) and slightly raised the rate of returning for a repeat colonoscopy (odds ratio 1.41) {{redelmeier-2003}}.
+- Call centres: a study of service encounters found that average performance matters, but that peak moments also shape customer satisfaction significantly {{verhoef-2004}}.
+- For customer experience teams the usable version is: fix the worst moment and the ending first, rather than shaving minutes off the middle {{redelmeier-2003,verhoef-2004}}.
+
+## Where it breaks
+
+When people rate a whole day made of many episodes, the duration-weighted average of their feelings was the best predictor, and endings were ignored, in samples of about 800 people each from the US, France and Denmark {{miron-shatz-2009}}. A 2022 meta-analysis confirmed the peak-end effect but found the simple average of the experience predicted evaluations about as well {{alaybek-2022}}. So "only the peak and the end matter" overstates it: the average still counts.
+
+## Evidence
+
+The effect has controlled experiments {{kahneman-1993}}, clinical field data {{redelmeier-kahneman-1996}}, a large randomized trial {{redelmeier-2003}}, and a meta-analysis of 174 effect sizes reporting a large peak-end association (r = 0.581) and an essentially nil effect of duration {{alaybek-2022}}. The grade is moderate, not strong, because the business reading that ignores the average is not supported {{alaybek-2022,miron-shatz-2009}}, and evidence from commercial settings is thinner than from medicine {{verhoef-2004}}.

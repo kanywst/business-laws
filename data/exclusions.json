@@ -1,0 +1,406 @@
+{
+ "reviewed": "2026-12-18",
+ "candidates": [
+  {
+   "en": "Parkinson's law",
+   "ja": "パーキンソンの法則",
+   "reason": "hammurabi",
+   "hammurabi": "parkinsons-law"
+  },
+  {
+   "en": "Peter principle",
+   "ja": "ピーターの法則",
+   "reason": "hammurabi",
+   "hammurabi": "peter-principle"
+  },
+  {
+   "en": "Murphy's law",
+   "ja": "マーフィーの法則",
+   "reason": "hammurabi",
+   "hammurabi": "murphys-law"
+  },
+  {
+   "en": "Hanlon's razor",
+   "ja": "ハンロンの剃刀",
+   "reason": "hammurabi",
+   "hammurabi": "hanlons-razor"
+  },
+  {
+   "en": "Occam's razor",
+   "ja": "オッカムの剃刀",
+   "reason": "hammurabi",
+   "hammurabi": "occams-razor"
+  },
+  {
+   "en": "Chesterton's fence",
+   "ja": "チェスタトンの柵",
+   "reason": "hammurabi",
+   "hammurabi": "chestertons-fence"
+  },
+  {
+   "en": "Sunk cost effect",
+   "ja": "サンクコスト効果",
+   "reason": "hammurabi",
+   "hammurabi": "sunk-cost-fallacy"
+  },
+  {
+   "en": "Dunning–Kruger effect",
+   "ja": "ダニング＝クルーガー効果",
+   "reason": "hammurabi",
+   "hammurabi": "dunning-kruger-effect"
+  },
+  {
+   "en": "Metcalfe's law",
+   "ja": "メトカーフの法則",
+   "reason": "hammurabi",
+   "hammurabi": "metcalfes-law"
+  },
+  {
+   "en": "80/20 rule (Pareto principle)",
+   "ja": "80対20の法則（パレートの法則）",
+   "reason": "hammurabi",
+   "hammurabi": "pareto-principle"
+  },
+  {
+   "en": "Lindy effect",
+   "ja": "リンディ効果",
+   "reason": "hammurabi",
+   "hammurabi": "lindy-effect"
+  },
+  {
+   "en": "Normalcy bias",
+   "ja": "正常性バイアス",
+   "reason": "hammurabi",
+   "hammurabi": "normalcy-bias"
+  },
+  {
+   "en": "Survivorship bias",
+   "ja": "生存者バイアス",
+   "reason": "hammurabi",
+   "hammurabi": "survivorship-bias"
+  },
+  {
+   "en": "Diffusion of responsibility (bystander effect)",
+   "ja": "責任の分散（傍観者効果）",
+   "reason": "hammurabi",
+   "hammurabi": "bystander-effect"
+  },
+  {
+   "en": "Social loafing (Ringelmann effect)",
+   "ja": "社会的手抜き（リンゲルマン効果）",
+   "reason": "hammurabi",
+   "hammurabi": "ringelmann-effect"
+  },
+  {
+   "en": "Psychological safety",
+   "ja": "心理的安全性",
+   "reason": "hammurabi",
+   "hammurabi": "psychological-safety"
+  },
+  {
+   "en": "Brooks's law",
+   "ja": "ブルックスの法則",
+   "reason": "hammurabi",
+   "hammurabi": "brooks-law"
+  },
+  {
+   "en": "Conway's law",
+   "ja": "コンウェイの法則",
+   "reason": "hammurabi",
+   "hammurabi": "conways-law"
+  },
+  {
+   "en": "Goodhart's law",
+   "ja": "グッドハートの法則",
+   "reason": "hammurabi",
+   "hammurabi": "goodharts-law"
+  },
+  {
+   "en": "Cobra effect",
+   "ja": "コブラ効果",
+   "reason": "hammurabi",
+   "hammurabi": "cobra-effect"
+  },
+  {
+   "en": "Shirky principle",
+   "ja": "シャーキー原則",
+   "reason": "hammurabi",
+   "hammurabi": "shirky-principle"
+  },
+  {
+   "en": "Parkinson's law of triviality (bikeshedding)",
+   "ja": "パーキンソンの凡俗法則（自転車置き場の議論）",
+   "reason": "hammurabi",
+   "hammurabi": "law-of-triviality"
+  },
+  {
+   "en": "Hick's law",
+   "ja": "ヒックの法則",
+   "reason": "hammurabi",
+   "hammurabi": "hicks-law"
+  },
+  {
+   "en": "Fitts's law",
+   "ja": "フィッツの法則",
+   "reason": "hammurabi",
+   "hammurabi": "fitts-law"
+  },
+  {
+   "en": "Miller's law (magical number seven)",
+   "ja": "ミラーの法則（マジカルナンバー7）",
+   "reason": "hammurabi",
+   "hammurabi": "millers-law"
+  },
+  {
+   "en": "Postel's law / robustness principle",
+   "ja": "ポステルの法則／ロバストネス原則",
+   "reason": "hammurabi",
+   "hammurabi": "postels-law"
+  },
+  {
+   "en": "Principle of least astonishment",
+   "ja": "最小驚きの原則",
+   "reason": "hammurabi",
+   "hammurabi": "principle-of-least-astonishment"
+  },
+  {
+   "en": "KISS",
+   "ja": "KISS原則",
+   "reason": "hammurabi",
+   "hammurabi": "kiss-principle"
+  },
+  {
+   "en": "YAGNI",
+   "ja": "YAGNI",
+   "reason": "hammurabi",
+   "hammurabi": "yagni"
+  },
+  {
+   "en": "DRY",
+   "ja": "DRY原則",
+   "reason": "hammurabi",
+   "hammurabi": "dry-principle"
+  },
+  {
+   "en": "Single responsibility principle",
+   "ja": "単一責任原則",
+   "reason": "hammurabi",
+   "hammurabi": "single-responsibility-principle"
+  },
+  {
+   "en": "Wadler's law",
+   "ja": "ワドラーの法則",
+   "reason": "engineering"
+  },
+  {
+   "en": "Zawinski's law",
+   "ja": "ザヴィンスキーの法則",
+   "reason": "engineering"
+  },
+  {
+   "en": "Atwood's law",
+   "ja": "アトウッドの法則",
+   "reason": "engineering"
+  },
+  {
+   "en": "Greenspun's tenth rule",
+   "ja": "グリーンスパンの10番目の法則",
+   "reason": "engineering"
+  },
+  {
+   "en": "Open–closed principle",
+   "ja": "開放閉鎖原則",
+   "reason": "engineering"
+  },
+  {
+   "en": "Liskov substitution principle",
+   "ja": "リスコフの置換原則",
+   "reason": "engineering"
+  },
+  {
+   "en": "Dependency inversion principle",
+   "ja": "依存性逆転原則",
+   "reason": "engineering"
+  },
+  {
+   "en": "Interface segregation principle",
+   "ja": "インターフェース分離原則",
+   "reason": "engineering"
+  },
+  {
+   "en": "Gestalt principles",
+   "ja": "ゲシュタルト原則",
+   "reason": "out-of-scope",
+   "note": {
+    "en": "Perception and visual design, with no business claim of its own.",
+    "ja": "知覚と視覚デザインの原則で、ビジネス上の主張を持たない。"
+   }
+  },
+  {
+   "en": "Placebo effect",
+   "ja": "プラセボ効果",
+   "reason": "out-of-scope",
+   "note": {
+    "en": "A medical effect; the business uses of the word are metaphors.",
+    "ja": "医学の効果で、ビジネスでの使い方は比喩にとどまる。"
+   }
+  },
+  {
+   "en": "Nocebo effect",
+   "ja": "ノセボ効果",
+   "reason": "out-of-scope",
+   "note": {
+    "en": "A medical effect; the business uses of the word are metaphors.",
+    "ja": "医学の効果で、ビジネスでの使い方は比喩にとどまる。"
+   }
+  },
+  {
+   "en": "Project Aristotle",
+   "ja": "アリストテレス・プロジェクト",
+   "reason": "out-of-scope",
+   "note": {
+    "en": "Google's internal study whose headline finding is psychological safety, which Hammurabi covers. Mentioned there, not given its own entry.",
+    "ja": "Google の社内調査で、主な結論は心理的安全性（Hammurabi に収録済み）。独立した項目にはしない。"
+   }
+  },
+  {
+   "en": "Innovator's dilemma",
+   "ja": "イノベーターのジレンマ",
+   "reason": "merged",
+   "into": "disruptive-innovation"
+  },
+  {
+   "en": "Switching costs",
+   "ja": "スイッチングコスト",
+   "reason": "merged",
+   "into": "lock-in"
+  },
+  {
+   "en": "Golem effect",
+   "ja": "ゴーレム効果",
+   "reason": "merged",
+   "into": "pygmalion-effect"
+  },
+  {
+   "en": "Loss aversion",
+   "ja": "損失回避",
+   "reason": "merged",
+   "into": "prospect-theory"
+  },
+  {
+   "en": "Bandwagon effect",
+   "ja": "バンドワゴン効果",
+   "reason": "merged",
+   "into": "social-proof"
+  },
+  {
+   "en": "Diminishing returns",
+   "ja": "収穫逓減の法則",
+   "reason": "deferred"
+  },
+  {
+   "en": "Diminishing marginal utility",
+   "ja": "限界効用逓減",
+   "reason": "deferred"
+  },
+  {
+   "en": "Commoditization",
+   "ja": "コモディティ化",
+   "reason": "deferred"
+  },
+  {
+   "en": "Halo effect",
+   "ja": "ハロー効果",
+   "reason": "deferred"
+  },
+  {
+   "en": "Hindsight bias",
+   "ja": "後知恵バイアス",
+   "reason": "deferred"
+  },
+  {
+   "en": "Optimism bias",
+   "ja": "楽観バイアス",
+   "reason": "deferred"
+  },
+  {
+   "en": "Self-serving bias",
+   "ja": "自己奉仕バイアス",
+   "reason": "deferred"
+  },
+  {
+   "en": "Fundamental attribution error",
+   "ja": "基本的帰属錯誤",
+   "reason": "deferred"
+  },
+  {
+   "en": "Base-rate neglect",
+   "ja": "基準率の無視",
+   "reason": "deferred"
+  },
+  {
+   "en": "Representativeness heuristic",
+   "ja": "代表性ヒューリスティック",
+   "reason": "deferred"
+  },
+  {
+   "en": "Availability heuristic",
+   "ja": "利用可能性ヒューリスティック",
+   "reason": "deferred"
+  },
+  {
+   "en": "Impostor phenomenon",
+   "ja": "インポスター症候群",
+   "reason": "deferred"
+  },
+  {
+   "en": "Labeling effect",
+   "ja": "ラベリング効果",
+   "reason": "deferred"
+  },
+  {
+   "en": "Zeigarnik effect",
+   "ja": "ツァイガルニク効果",
+   "reason": "deferred"
+  },
+  {
+   "en": "Commitment and consistency",
+   "ja": "コミットメントと一貫性",
+   "reason": "deferred"
+  },
+  {
+   "en": "Obedience to authority",
+   "ja": "権威への服従",
+   "reason": "deferred"
+  },
+  {
+   "en": "Liking",
+   "ja": "好意の原理",
+   "reason": "deferred"
+  },
+  {
+   "en": "Conformity pressure",
+   "ja": "同調圧力",
+   "reason": "deferred"
+  },
+  {
+   "en": "Authority gradient",
+   "ja": "権威勾配",
+   "reason": "deferred"
+  },
+  {
+   "en": "Campbell's law",
+   "ja": "キャンベルの法則",
+   "reason": "deferred"
+  },
+  {
+   "en": "Sashimi rule (3-4-3)",
+   "ja": "刺身の法則（3-4-3の法則）",
+   "reason": "no-source",
+   "note": {
+    "en": "No primary source: the earliest pages (2009 onward) name no researcher. It reads as a variant of the 2-6-2 worker ant rule with a different ratio.",
+    "ja": "一次情報がない。確認できた最古のページ（2009年以降）も研究者名を挙げていない。比率を変えた働き蟻の法則（2-6-2）の変形と読める。"
+   }
+  }
+ ]
+}

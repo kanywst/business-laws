@@ -1,0 +1,85 @@
+---
+title: Reed's Law
+aliases:
+  - Group-forming network law
+  - Law of the pack
+phrase: "The value of a group-forming network grows exponentially with its size (2^N)."
+summary: Networks that let users form groups gain value faster than ones that only connect pairs. That core insight is reasonable, but the exponential formula assumes every possible group is worth the same, and the data we found fit far slower growth.
+domain: market
+kind: theory
+evidence: weak
+verdict: overstated
+era: late-20c
+field: other
+first:
+  year: 1999
+  precision: exact
+  label: "Spring 1999, Context magazine"
+attribution:
+  who: David P. Reed
+  where: "\"That Sneaky Exponential: Beyond Metcalfe's Law to the Power of Community Building\", Context magazine, Spring 1999; restated in \"The Law of the Pack\", Harvard Business Review, February 2001"
+  status: primary
+related:
+  - { slug: network-effects, rel: refines }
+  - { slug: winner-take-all, rel: mechanism }
+hammurabi:
+  - { slug: metcalfes-law, note: "Metcalfe counts possible pairs (N squared); Reed counts possible groups (2^N) and claims group-forming networks out-compete pair-based ones. The same critique paper attacks both." }
+  - { slug: dunbars-number, note: "Dunbar's number is about how many relationships a person can keep up; it is one reason the 2^N count of possible groups vastly overstates the groups that ever form." }
+sources:
+  - id: reed-1999
+    title: "That Sneaky Exponential: Beyond Metcalfe's Law to the Power of Community Building"
+    author: David P. Reed
+    year: 1999
+    publisher: Context magazine (author's online version)
+    url: https://deepplum.com/gfn/reedslaw.html
+    accessed: 2026-12-18
+    kind: primary
+  - id: reed-2001-hbr
+    title: The Law of the Pack
+    author: David P. Reed
+    year: 2001
+    publisher: Harvard Business Review
+    url: https://hbr.org/2001/02/the-law-of-the-pack
+    accessed: 2026-12-18
+    kind: primary
+  - id: briscoe-2006
+    title: "Metcalfe's Law is Wrong"
+    author: Bob Briscoe, Andrew Odlyzko and Benjamin Tilly
+    year: 2006
+    publisher: IEEE Spectrum
+    url: https://spectrum.ieee.org/metcalfes-law-is-wrong
+    accessed: 2026-12-18
+    kind: critique
+  - id: zhang-2015
+    title: "Tencent and Facebook Data Validate Metcalfe's Law"
+    author: Xing-Zhou Zhang, Jing-Jie Liu and Zhi-Wei Xu
+    year: 2015
+    publisher: Journal of Computer Science and Technology
+    url: https://xingzhou.ac.cn/pdf/zhang-JCST15-Tencent_update.pdf
+    accessed: 2026-12-18
+    kind: study
+reviewed: 2026-12-18
+---
+
+## Origin
+
+David P. Reed set it out in an essay published as an online supplement to Context magazine in Spring 1999 {{reed-1999}}. His argument: the number of non-trivial subsets that can be formed from N members is 2^N − N − 1, which grows as 2^N, so networks that let users form groups create value that grows exponentially {{reed-1999}}. He restated the idea for managers in "The Law of the Pack" in Harvard Business Review in February 2001 {{reed-2001-hbr}}.
+
+## Mechanism
+
+Reed sorts network value into three kinds: linear value from broadcasting to individual users (Sarnoff), square value from letting any two users transact (Metcalfe), and exponential value from "facilitating group affiliations" {{reed-1999}}. Because the count of possible groups outgrows the count of pairs, he argues that as a network gets large, value from group-forming "will out-compete both of the other categories" {{reed-1999}}.
+
+## In practice
+
+- Reed's own 1999 examples of group-forming networks were eBay and chat rooms, and he predicted that value would shift toward tools for ad hoc team collaboration such as eRoom and Excite Communities {{reed-1999}}.
+- Critics place it among the formulas used to justify growth-first internet businesses: Briscoe, Odlyzko and Tilly write that Metcalfe's law "gave an air of credibility to the mad rush for growth and the neglect of profitability", and in the same article they judge Reed's law to overstate value even more {{briscoe-2006}}.
+
+## Where it breaks
+
+- Not all groups are equal. Briscoe, Odlyzko and Tilly put the flaw in "the assignment of equal value to all connections or all groups" {{briscoe-2006}}.
+- The arithmetic gives absurd results: by Reed's law "every new person on a network doubles its value", so "a network with 50 010 people can't possibly be worth a thousand times as much as a network with 50 000 people" {{briscoe-2006}}.
+- They keep the core idea, saying "its core insight—that there is value in group formation—is true", but propose value growing roughly as n log(n) instead {{briscoe-2006}}.
+
+## Evidence
+
+We found no data that support 2^N growth. Zhang, Liu and Xu fitted Sarnoff's, Odlyzko's, Metcalfe's and Reed's functions to Tencent and Facebook user and value data and report that "Metcalfe's law by far fits the actual data the best" {{zhang-2015}}. The main published critique rejects the exponential form on logical grounds while accepting that groups add value {{briscoe-2006}}. Graded weak and overstated: the qualitative point stands, the formula does not.

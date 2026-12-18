@@ -1,0 +1,672 @@
+{
+ "source": "https://github.com/kanywst/hammurabi/blob/main/data/laws.yaml",
+ "snapshot": "2026-12-18",
+ "commit": "502714b",
+ "laws": [
+  {
+   "slug": "type-1-vs-type-2-decisions",
+   "en": "Type 1 vs Type 2 Decisions",
+   "ja": "タイプ 1／タイプ 2 の意思決定"
+  },
+  {
+   "slug": "normalization-of-deviance",
+   "en": "Normalization of Deviance",
+   "ja": "逸脱の常態化"
+  },
+  {
+   "slug": "chestertons-fence",
+   "en": "Chesterton's Fence",
+   "ja": "チェスタトンの柵"
+  },
+  {
+   "slug": "normalcy-bias",
+   "en": "Normalcy Bias",
+   "ja": "正常性バイアス"
+  },
+  {
+   "slug": "law-of-triviality",
+   "en": "Law of Triviality",
+   "ja": "パーキンソンの凡俗法則"
+  },
+  {
+   "slug": "galls-law",
+   "en": "Gall's Law",
+   "ja": "ガルの法則"
+  },
+  {
+   "slug": "conways-law",
+   "en": "Conway's Law",
+   "ja": "コンウェイの法則"
+  },
+  {
+   "slug": "hyrums-law",
+   "en": "Hyrum's Law",
+   "ja": "ハイラムの法則"
+  },
+  {
+   "slug": "brooks-law",
+   "en": "Brooks' Law",
+   "ja": "ブルックスの法則"
+  },
+  {
+   "slug": "xy-problem",
+   "en": "XY Problem",
+   "ja": "XY問題"
+  },
+  {
+   "slug": "postels-law",
+   "en": "Postel's Law",
+   "ja": "ポステルの法則"
+  },
+  {
+   "slug": "hanlons-razor",
+   "en": "Hanlon's Razor",
+   "ja": "ハンロンの剃刀"
+  },
+  {
+   "slug": "hofstadters-law",
+   "en": "Hofstadter's Law",
+   "ja": "ホフスタッターの法則"
+  },
+  {
+   "slug": "goodharts-law",
+   "en": "Goodhart's Law",
+   "ja": "グッドハートの法則"
+  },
+  {
+   "slug": "lindy-effect",
+   "en": "Lindy Effect",
+   "ja": "リンディ効果"
+  },
+  {
+   "slug": "sunk-cost-fallacy",
+   "en": "Sunk Cost Fallacy",
+   "ja": "サンクコストの誤謬"
+  },
+  {
+   "slug": "cargo-cult-engineering",
+   "en": "Cargo Cult Engineering",
+   "ja": "カーゴ・カルト・エンジニアリング"
+  },
+  {
+   "slug": "amdahls-law",
+   "en": "Amdahl's Law",
+   "ja": "アムダールの法則"
+  },
+  {
+   "slug": "leaky-abstractions",
+   "en": "Law of Leaky Abstractions",
+   "ja": "リーキー・アブストラクション"
+  },
+  {
+   "slug": "pareto-principle",
+   "en": "Pareto Principle",
+   "ja": "パレートの法則"
+  },
+  {
+   "slug": "survivorship-bias",
+   "en": "Survivorship Bias",
+   "ja": "生存者バイアス"
+  },
+  {
+   "slug": "kernighans-law",
+   "en": "Kernighan's Law",
+   "ja": "カーニハンの法則"
+  },
+  {
+   "slug": "cobra-effect",
+   "en": "Cobra Effect",
+   "ja": "コブラ効果"
+  },
+  {
+   "slug": "dunbars-number",
+   "en": "Dunbar's Number",
+   "ja": "ダンバー数"
+  },
+  {
+   "slug": "worse-is-better",
+   "en": "Worse is Better",
+   "ja": "劣っている方が勝つ"
+  },
+  {
+   "slug": "cunninghams-law",
+   "en": "Cunningham's Law",
+   "ja": "カニンガムの法則"
+  },
+  {
+   "slug": "bystander-effect",
+   "en": "Bystander Effect",
+   "ja": "傍観者効果"
+  },
+  {
+   "slug": "murphys-law",
+   "en": "Murphy's Law",
+   "ja": "マーフィーの法則"
+  },
+  {
+   "slug": "boy-scout-rule",
+   "en": "Boy Scout Rule",
+   "ja": "ボーイスカウトの規則"
+  },
+  {
+   "slug": "teslers-law",
+   "en": "Tesler's Law",
+   "ja": "テスラーの複雑性保存則"
+  },
+  {
+   "slug": "dunning-kruger-effect",
+   "en": "Dunning-Kruger Effect",
+   "ja": "ダニング・クルーガー効果"
+  },
+  {
+   "slug": "curse-of-knowledge",
+   "en": "Curse of Knowledge",
+   "ja": "知識の呪い"
+  },
+  {
+   "slug": "swiss-cheese-model",
+   "en": "Swiss Cheese Model",
+   "ja": "スイスチーズモデル"
+  },
+  {
+   "slug": "premature-optimization",
+   "en": "Premature Optimization",
+   "ja": "早すぎる最適化"
+  },
+  {
+   "slug": "linus-law",
+   "en": "Linus's Law",
+   "ja": "リーナスの法則"
+  },
+  {
+   "slug": "cap-theorem",
+   "en": "CAP Theorem",
+   "ja": "CAP定理"
+  },
+  {
+   "slug": "littles-law",
+   "en": "Little's Law",
+   "ja": "リトルの法則"
+  },
+  {
+   "slug": "two-generals-problem",
+   "en": "Two Generals Problem",
+   "ja": "二人の将軍問題"
+  },
+  {
+   "slug": "peter-principle",
+   "en": "Peter Principle",
+   "ja": "ピーターの法則"
+  },
+  {
+   "slug": "parkinsons-law",
+   "en": "Parkinson's Law",
+   "ja": "パーキンソンの法則"
+  },
+  {
+   "slug": "wirths-law",
+   "en": "Wirth's Law",
+   "ja": "ヴィルトの法則"
+  },
+  {
+   "slug": "ninety-ninety-rule",
+   "en": "Ninety-Ninety Rule",
+   "ja": "90対90の法則"
+  },
+  {
+   "slug": "eaglesons-law",
+   "en": "Eagleson's Law",
+   "ja": "イーグルソンの法則"
+  },
+  {
+   "slug": "hicks-law",
+   "en": "Hick's Law",
+   "ja": "ヒックの法則"
+  },
+  {
+   "slug": "fitts-law",
+   "en": "Fitts's Law",
+   "ja": "フィッツの法則"
+  },
+  {
+   "slug": "millers-law",
+   "en": "Miller's Law",
+   "ja": "ミラーの法則"
+  },
+  {
+   "slug": "fallacies-of-distributed-computing",
+   "en": "Fallacies of Distributed Computing",
+   "ja": "分散コンピューティングの誤謬"
+  },
+  {
+   "slug": "ironies-of-automation",
+   "en": "Ironies of Automation",
+   "ja": "自動化の皮肉"
+  },
+  {
+   "slug": "principle-of-least-privilege",
+   "en": "Principle of Least Privilege",
+   "ja": "最小権限の原則"
+  },
+  {
+   "slug": "kerckhoffs-principle",
+   "en": "Kerckhoffs's Principle",
+   "ja": "ケルクホフスの原理"
+  },
+  {
+   "slug": "gustafsons-law",
+   "en": "Gustafson's Law",
+   "ja": "グスタフソンの法則"
+  },
+  {
+   "slug": "tail-at-scale",
+   "en": "The Tail at Scale",
+   "ja": "スケールの裾野"
+  },
+  {
+   "slug": "ashbys-law",
+   "en": "Ashby's Law of Requisite Variety",
+   "ja": "アシュビーの必要多様性の法則"
+  },
+  {
+   "slug": "law-of-demeter",
+   "en": "Law of Demeter",
+   "ja": "デメテルの法則"
+  },
+  {
+   "slug": "jevons-paradox",
+   "en": "Jevons Paradox",
+   "ja": "ジェヴォンズのパラドックス"
+  },
+  {
+   "slug": "normal-accident-theory",
+   "en": "Normal Accident Theory",
+   "ja": "通常事故理論"
+  },
+  {
+   "slug": "broken-windows-theory",
+   "en": "Broken Windows Theory",
+   "ja": "割れ窓理論"
+  },
+  {
+   "slug": "yagni",
+   "en": "YAGNI",
+   "ja": "YAGNI"
+  },
+  {
+   "slug": "kiss-principle",
+   "en": "KISS Principle",
+   "ja": "KISS の原則"
+  },
+  {
+   "slug": "dry-principle",
+   "en": "DRY Principle",
+   "ja": "DRY 原則"
+  },
+  {
+   "slug": "theory-of-constraints",
+   "en": "Theory of Constraints",
+   "ja": "制約理論"
+  },
+  {
+   "slug": "occams-razor",
+   "en": "Occam's Razor",
+   "ja": "オッカムの剃刀"
+  },
+  {
+   "slug": "single-responsibility-principle",
+   "en": "Single Responsibility Principle",
+   "ja": "単一責任の原則"
+  },
+  {
+   "slug": "principle-of-least-astonishment",
+   "en": "Principle of Least Astonishment",
+   "ja": "驚き最小の原則"
+  },
+  {
+   "slug": "second-system-effect",
+   "en": "Second-System Effect",
+   "ja": "セカンドシステム症候群"
+  },
+  {
+   "slug": "moores-law",
+   "en": "Moore's Law",
+   "ja": "ムーアの法則"
+  },
+  {
+   "slug": "amaras-law",
+   "en": "Amara's Law",
+   "ja": "アマラの法則"
+  },
+  {
+   "slug": "the-bitter-lesson",
+   "en": "The Bitter Lesson",
+   "ja": "苦い教訓"
+  },
+  {
+   "slug": "metcalfes-law",
+   "en": "Metcalfe's Law",
+   "ja": "メトカーフの法則"
+  },
+  {
+   "slug": "ringelmann-effect",
+   "en": "Ringelmann Effect",
+   "ja": "リンゲルマン効果"
+  },
+  {
+   "slug": "shirky-principle",
+   "en": "Shirky Principle",
+   "ja": "シャーキーの原理"
+  },
+  {
+   "slug": "error-budget",
+   "en": "Error Budget",
+   "ja": "エラーバジェット"
+  },
+  {
+   "slug": "toil",
+   "en": "Toil",
+   "ja": "トイル"
+  },
+  {
+   "slug": "blameless-postmortem",
+   "en": "Blameless Postmortem",
+   "ja": "非難なきポストモーテム"
+  },
+  {
+   "slug": "working-backwards",
+   "en": "Working Backwards",
+   "ja": "ワーキング・バックワーズ"
+  },
+  {
+   "slug": "disagree-and-commit",
+   "en": "Disagree and Commit",
+   "ja": "反対してもコミットする"
+  },
+  {
+   "slug": "you-build-it-you-run-it",
+   "en": "You Build It, You Run It",
+   "ja": "作った者が運用する"
+  },
+  {
+   "slug": "static-stability",
+   "en": "Static Stability",
+   "ja": "静的安定性"
+  },
+  {
+   "slug": "avoid-fallback",
+   "en": "Avoid Fallback",
+   "ja": "フォールバックを避ける"
+  },
+  {
+   "slug": "constant-work",
+   "en": "Constant Work",
+   "ja": "一定の作業量"
+  },
+  {
+   "slug": "mechanisms-not-good-intentions",
+   "en": "Mechanisms, Not Good Intentions",
+   "ja": "善意ではなく仕組み"
+  },
+  {
+   "slug": "andon",
+   "en": "Andon (Stop the Line)",
+   "ja": "アンドン（ラインを止める）"
+  },
+  {
+   "slug": "five-whys",
+   "en": "Five Whys",
+   "ja": "なぜなぜ分析"
+  },
+  {
+   "slug": "chaos-engineering",
+   "en": "Chaos Engineering",
+   "ja": "カオスエンジニアリング"
+  },
+  {
+   "slug": "context-not-control",
+   "en": "Context, Not Control",
+   "ja": "統制ではなく文脈を"
+  },
+  {
+   "slug": "code-health-standard",
+   "en": "Approve What Improves Code Health",
+   "ja": "コードの健全性を上げるなら承認する"
+  },
+  {
+   "slug": "beyonce-rule",
+   "en": "Beyoncé Rule",
+   "ja": "ビヨンセ・ルール"
+  },
+  {
+   "slug": "churn-rule",
+   "en": "Churn Rule",
+   "ja": "チャーンルール"
+  },
+  {
+   "slug": "fixed-time-variable-scope",
+   "en": "Fixed Time, Variable Scope",
+   "ja": "時間を固定し、スコープを変える"
+  },
+  {
+   "slug": "strangler-fig",
+   "en": "Strangler Fig",
+   "ja": "ストラングラーフィグ"
+  },
+  {
+   "slug": "choose-boring-technology",
+   "en": "Choose Boring Technology",
+   "ja": "退屈な技術を選べ"
+  },
+  {
+   "slug": "technical-debt",
+   "en": "Technical Debt",
+   "ja": "技術的負債"
+  },
+  {
+   "slug": "lehmans-laws",
+   "en": "Lehman's Laws of Software Evolution",
+   "ja": "レーマンのソフトウェア進化の法則"
+  },
+  {
+   "slug": "bus-factor",
+   "en": "Bus Factor",
+   "ja": "バス係数"
+  },
+  {
+   "slug": "pesticide-paradox",
+   "en": "Pesticide Paradox",
+   "ja": "殺虫剤のパラドックス"
+  },
+  {
+   "slug": "narratives-not-slides",
+   "en": "Narratives, Not Slides",
+   "ja": "スライドではなく文章で"
+  },
+  {
+   "slug": "one-version-rule",
+   "en": "One-Version Rule",
+   "ja": "ワン・バージョン・ルール"
+  },
+  {
+   "slug": "genchi-genbutsu",
+   "en": "Genchi Genbutsu (Go and See)",
+   "ja": "現地現物"
+  },
+  {
+   "slug": "believability-weighted-decisions",
+   "en": "Believability-Weighted Decisions",
+   "ja": "信頼度で重みづけする意思決定"
+  },
+  {
+   "slug": "braintrust",
+   "en": "Braintrust (Notes Without Authority)",
+   "ja": "ブレイントラスト (権限を持たない助言)"
+  },
+  {
+   "slug": "brandolinis-law",
+   "en": "Brandolini's Law",
+   "ja": "ブランドリーニの法則"
+  },
+  {
+   "slug": "automation-bias",
+   "en": "Automation Bias",
+   "ja": "自動化バイアス"
+  },
+  {
+   "slug": "small-changes",
+   "en": "Small Changes",
+   "ja": "小さな変更"
+  },
+  {
+   "slug": "programming-as-theory-building",
+   "en": "Programming as Theory Building",
+   "ja": "プログラミングは理論の構築である"
+  },
+  {
+   "slug": "test-oracle-problem",
+   "en": "Test Oracle Problem",
+   "ja": "テストオラクル問題"
+  },
+  {
+   "slug": "lethal-trifecta",
+   "en": "The Lethal Trifecta",
+   "ja": "致命的な三点セット"
+  },
+  {
+   "slug": "cost-of-delay",
+   "en": "Cost of Delay",
+   "ja": "遅延コスト"
+  },
+  {
+   "slug": "last-responsible-moment",
+   "en": "The Last Responsible Moment",
+   "ja": "最終責任時点"
+  },
+  {
+   "slug": "pre-mortem",
+   "en": "Pre-Mortem",
+   "ja": "プレモーテム"
+  },
+  {
+   "slug": "wicked-problems",
+   "en": "Wicked Problems",
+   "ja": "厄介な問題"
+  },
+  {
+   "slug": "most-ideas-fail",
+   "en": "Most Ideas Fail",
+   "ja": "大半のアイデアは失敗する"
+  },
+  {
+   "slug": "kingmans-formula",
+   "en": "Kingman's Formula",
+   "ja": "キングマンの公式"
+  },
+  {
+   "slug": "makers-schedule",
+   "en": "Maker's Schedule, Manager's Schedule",
+   "ja": "メイカーの時間割、マネージャーの時間割"
+  },
+  {
+   "slug": "mcnamara-fallacy",
+   "en": "McNamara Fallacy",
+   "ja": "マクナマラの誤謬"
+  },
+  {
+   "slug": "twymans-law",
+   "en": "Twyman's Law",
+   "ja": "トワイマンの法則"
+  },
+  {
+   "slug": "psychological-safety",
+   "en": "Psychological Safety",
+   "ja": "心理的安全性"
+  },
+  {
+   "slug": "end-to-end-arguments",
+   "en": "End-to-End Arguments",
+   "ja": "エンドツーエンド原理"
+  },
+  {
+   "slug": "rule-of-least-power",
+   "en": "Rule of Least Power",
+   "ja": "最小パワーの原則"
+  },
+  {
+   "slug": "wheel-of-reincarnation",
+   "en": "Wheel of Reincarnation",
+   "ja": "輪廻の輪"
+  },
+  {
+   "slug": "zero-one-infinity-rule",
+   "en": "Zero-One-Infinity Rule",
+   "ja": "ゼロ・ワン・無限の法則"
+  },
+  {
+   "slug": "heisenbug-hypothesis",
+   "en": "Heisenbug Hypothesis",
+   "ja": "ハイゼンバグ仮説"
+  },
+  {
+   "slug": "synchronization-of-periodic-messages",
+   "en": "Synchronization of Periodic Messages",
+   "ja": "周期メッセージの同期"
+  },
+  {
+   "slug": "no-silver-bullet",
+   "en": "No Silver Bullet",
+   "ja": "銀の弾丸はない"
+  },
+  {
+   "slug": "dogfooding",
+   "en": "Dogfooding",
+   "ja": "ドッグフーディング"
+  },
+  {
+   "slug": "bad-fix-injection",
+   "en": "Bad Fix Injection",
+   "ja": "バグ修正が持ち込むバグ"
+  },
+  {
+   "slug": "mum-effect",
+   "en": "Mum Effect",
+   "ja": "マム効果"
+  },
+  {
+   "slug": "infant-mortality-of-change",
+   "en": "Infant Mortality of Change",
+   "ja": "変更の初期故障"
+  },
+  {
+   "slug": "eliza-effect",
+   "en": "ELIZA Effect",
+   "ja": "ELIZA 効果"
+  },
+  {
+   "slug": "eternal-september",
+   "en": "Eternal September",
+   "ja": "終わらない九月"
+  },
+  {
+   "slug": "incentive-compatibility",
+   "en": "Incentive Compatibility",
+   "ja": "インセンティブ両立性"
+  },
+  {
+   "slug": "tragedy-of-the-commons",
+   "en": "Tragedy of the Commons",
+   "ja": "共有地の悲劇"
+  },
+  {
+   "slug": "optimizers-curse",
+   "en": "Optimizer's Curse",
+   "ja": "最適化者の呪い"
+  },
+  {
+   "slug": "metastable-failures",
+   "en": "Metastable Failures",
+   "ja": "メタステーブル障害"
+  }
+ ]
+}

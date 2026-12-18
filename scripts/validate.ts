@@ -1,0 +1,191 @@
+// Structural gate for content/. Runs in CI before the build.
+// Checks the frontmatter against src/schema.ts and the cross-file rules the
+// schema cannot express (en/ja parity, citations, links, Hammurabi overlap).
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, basename } from 'node:path';
+import { parse } from 'yaml';
+import {
+  lawEnSchema,
+  lawJaSchema,
+  glossaryEnSchema,
+  glossaryJaSchema,
+  SECTIONS,
+  type LawEn,
+} from '../src/schema';
+
+const root = new URL('..', import.meta.url).pathname;
+const errors: string[] = [];
+const fail = (where: string, msg: string) => errors.push(`${where}: ${msg}`);
+
+function read(path: string) {
+  const raw = readFileSync(path, 'utf8');
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!m) throw new Error(`${path}: missing frontmatter`);
+  return { data: parse(m[1]) as unknown, body: m[2] };
+}
+
+function list(dir: string) {
+  const p = join(root, dir);
+  return existsSync(p) ? readdirSync(p).filter((f) => f.endsWith('.md')).map((f) => basename(f, '.md')).sort() : [];
+}
+
+const BANNED = /\b(TODO|TBD|FIXME|lorem ipsum|placeholder)\b|example\.(org|com)|Name of the law|The saying itself/i;
+const CITE = /\{\{([a-z0-9,\s-]+)\}\}/g;
+
+function citations(body: string) {
+  const ids = new Set<string>();
+  for (const m of body.matchAll(CITE)) m[1].split(',').map((s) => s.trim()).filter(Boolean).forEach((s) => ids.add(s));
+  return ids;
+}
+
+function headings(body: string) {
+  return [...body.matchAll(/^(#{1,6}) (.+)$/gm)].map((m) => ({ level: m[1].length, text: m[2].trim() }));
+}
+
+const hammurabi = JSON.parse(readFileSync(join(root, 'data/hammurabi.json'), 'utf8')) as { laws: { slug: string }[] };
+const hammurabiSlugs = new Set(hammurabi.laws.map((l) => l.slug));
+
+// ---- laws ----
+const enSlugs = list('content/laws/en');
+const jaSlugs = list('content/laws/ja');
+const allSlugs = new Set(enSlugs);
+
+for (const s of jaSlugs) if (!allSlugs.has(s)) fail(`content/laws/ja/${s}.md`, 'no English counterpart');
+if (enSlugs.length === 0) fail('content/laws/en', 'no laws found');
+
+const laws = new Map<string, LawEn>();
+
+for (const slug of enSlugs) {
+  const enPath = `content/laws/en/${slug}.md`;
+  const jaPath = `content/laws/ja/${slug}.md`;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(enPath, 'slug must be lowercase-hyphenated');
+  if (hammurabiSlugs.has(slug)) fail(enPath, `slug exists in Hammurabi (data/hammurabi.json); see docs/criteria.md`);
+
+  const en = read(join(root, enPath));
+  const parsedEn = lawEnSchema.safeParse(en.data);
+  if (!parsedEn.success) {
+    for (const i of parsedEn.error.issues) fail(enPath, `${i.path.join('.')}: ${i.message}`);
+    continue;
+  }
+  const law = parsedEn.data;
+  laws.set(slug, law);
+
+  if (!existsSync(join(root, jaPath))) {
+    fail(jaPath, 'missing Japanese file');
+    continue;
+  }
+  const ja = read(join(root, jaPath));
+  const parsedJa = lawJaSchema.safeParse(ja.data);
+  if (!parsedJa.success) {
+    for (const i of parsedJa.error.issues) fail(jaPath, `${i.path.join('.')}: ${i.message}`);
+    continue;
+  }
+
+  if (Boolean(law.first.label) !== Boolean(parsedJa.data.first_label)) fail(jaPath, 'first_label must be set exactly when the English file has first.label');
+
+  // body sections
+  for (const [lang, body, path] of [['en', en.body, enPath], ['ja', ja.body, jaPath]] as const) {
+    const hs = headings(body);
+    const want = SECTIONS[lang];
+    const got = hs.map((h) => (h.level === 2 ? h.text : `${'#'.repeat(h.level)} ${h.text}`));
+    if (JSON.stringify(got) !== JSON.stringify(want)) fail(path, `sections must be exactly [${want.join(', ')}], got [${got.join(', ')}]`);
+    const parts = body.split(/^## .+$/m).slice(1);
+    parts.forEach((p, i) => {
+      if (p.trim().length < 40) fail(path, `section "${want[i] ?? i}" is empty or too short`);
+    });
+    if (BANNED.test(body) || BANNED.test(JSON.stringify(lang === 'en' ? en.data : ja.data))) fail(path, 'contains placeholder text');
+    const cited = citations(body);
+    const ids = new Set(law.sources.map((s) => s.id));
+    for (const c of cited) if (!ids.has(c)) fail(path, `cites unknown source {{${c}}}`);
+    for (const id of ids) if (!cited.has(id)) fail(path, `source "${id}" is never cited in the body`);
+  }
+
+  // sources
+  const seenIds = new Set<string>();
+  const seenUrls = new Set<string>();
+  for (const s of law.sources) {
+    if (seenIds.has(s.id)) fail(enPath, `duplicate source id "${s.id}"`);
+    if (seenUrls.has(s.url)) fail(enPath, `duplicate source url ${s.url}`);
+    seenIds.add(s.id);
+    seenUrls.add(s.url);
+    if (s.accessed > law.reviewed) fail(enPath, `source "${s.id}" accessed after reviewed date`);
+  }
+  if (law.evidence !== 'unverified' && !law.sources.some((s) => ['primary', 'study', 'review', 'critique'].includes(s.kind))) {
+    fail(enPath, 'graded evidence needs at least one primary, study, review or critique source');
+  }
+  if (law.first.year === null && law.first.precision !== 'unknown') fail(enPath, 'first.year is null but precision is not "unknown"');
+  if (law.first.year !== null) {
+    const y = law.first.year;
+    const era = y < 1950 ? 'classic' : y < 2000 ? 'late-20c' : 'contemporary';
+    if (era !== law.era) fail(enPath, `era "${law.era}" does not match first.year ${y} (expected "${era}")`);
+  }
+
+  // Hammurabi links and their Japanese notes
+  const hSlugs = law.hammurabi.map((h) => h.slug);
+  for (const h of hSlugs) if (!hammurabiSlugs.has(h)) fail(enPath, `hammurabi slug "${h}" not in data/hammurabi.json`);
+  const notes = Object.keys(parsedJa.data.hammurabi_notes);
+  if (JSON.stringify([...hSlugs].sort()) !== JSON.stringify([...notes].sort())) {
+    fail(jaPath, `hammurabi_notes keys [${notes.join(', ')}] must match English hammurabi slugs [${hSlugs.join(', ')}]`);
+  }
+
+  for (const l of ['en', 'ja']) if (!existsSync(join(root, `public/og/${l}/${slug}.png`))) fail(enPath, `missing share card public/og/${l}/${slug}.png (run npm run og -- ${slug})`);
+  const emblemPath = join(root, `src/emblems/${slug}.svg`);
+  if (!existsSync(emblemPath)) fail(enPath, `missing emblem src/emblems/${slug}.svg`);
+  else {
+    // GitHub renders the README map as strict XML, so a repeated attribute breaks it.
+    for (const m of readFileSync(emblemPath, 'utf8').matchAll(/<[a-z]+((?:\s+[a-zA-Z:-]+="[^"]*")*)\s*\/?>/g)) {
+      const names = [...m[1].matchAll(/([a-zA-Z:-]+)=/g)].map((x) => x[1]);
+      if (new Set(names).size !== names.length) fail(`src/emblems/${slug}.svg`, `repeated attribute in ${m[0].slice(0, 40)}…`);
+    }
+    if (!readFileSync(emblemPath, 'utf8').includes('viewBox="0 0 48 48"')) fail(`src/emblems/${slug}.svg`, 'viewBox must be 0 0 48 48');
+  }
+}
+
+// related links (after all laws are loaded)
+for (const [slug, law] of laws) {
+  const seen = new Set<string>();
+  for (const r of law.related) {
+    if (r.slug === slug) fail(`content/laws/en/${slug}.md`, 'relates to itself');
+    if (!allSlugs.has(r.slug)) fail(`content/laws/en/${slug}.md`, `related slug "${r.slug}" does not exist`);
+    if (seen.has(r.slug)) fail(`content/laws/en/${slug}.md`, `related slug "${r.slug}" listed twice`);
+    seen.add(r.slug);
+  }
+}
+
+// ---- glossary ----
+const gEn = list('content/glossary/en');
+const gJa = new Set(list('content/glossary/ja'));
+for (const s of gJa) if (!gEn.includes(s)) fail(`content/glossary/ja/${s}.md`, 'no English counterpart');
+for (const slug of gEn) {
+  const enPath = `content/glossary/en/${slug}.md`;
+  const jaPath = `content/glossary/ja/${slug}.md`;
+  const en = read(join(root, enPath));
+  const p = glossaryEnSchema.safeParse(en.data);
+  if (!p.success) {
+    for (const i of p.error.issues) fail(enPath, `${i.path.join('.')}: ${i.message}`);
+    continue;
+  }
+  for (const l of p.data.laws) if (!allSlugs.has(l)) fail(enPath, `law "${l}" does not exist`);
+  if (!gJa.has(slug)) {
+    fail(jaPath, 'missing Japanese file');
+    continue;
+  }
+  const ja = read(join(root, jaPath));
+  const pj = glossaryJaSchema.safeParse(ja.data);
+  if (!pj.success) for (const i of pj.error.issues) fail(jaPath, `${i.path.join('.')}: ${i.message}`);
+  const ids = new Set(p.data.sources.map((s) => s.id));
+  for (const [body, path] of [[en.body, enPath], [ja.body, jaPath]] as const) {
+    if (body.trim().length < 80) fail(path, 'body too short');
+    if (BANNED.test(body)) fail(path, 'contains placeholder text');
+    const cited = citations(body);
+    for (const c of cited) if (!ids.has(c)) fail(path, `cites unknown source {{${c}}}`);
+    for (const id of ids) if (!cited.has(id)) fail(path, `source "${id}" is never cited`);
+  }
+}
+
+if (errors.length) {
+  console.error(errors.map((e) => `✗ ${e}`).join('\n'));
+  console.error(`\n${errors.length} problem(s).`);
+  process.exit(1);
+}
+console.log(`✓ ${laws.size} laws, ${gEn.length} glossary entries: all checks passed.`);
