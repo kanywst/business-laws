@@ -3,8 +3,14 @@
 //   npm run build && npx astro preview --port 4322 &   then   npm run e2e
 // Point it at another copy with B=https://kanywst.github.io/business-laws
 import { chromium } from 'playwright';
+import { readdirSync, readFileSync } from 'node:fs';
 
 const B = process.env.B ?? 'http://localhost:4322/business-laws';
+// expected counts come from the entries, so adding a law does not break the checks
+const lawDir = new URL('../content/laws/en/', import.meta.url);
+const verdicts = readdirSync(lawDir).filter((f) => f.endsWith('.md')).map((f) => readFileSync(new URL(f, lawDir), 'utf8').match(/^verdict: (\w+)/m)?.[1]);
+const total = verdicts.length;
+const overstated = verdicts.filter((v) => v === 'overstated').length;
 const ok = (c, m) => { console.log(`${c ? '✓' : '✗'} ${m}`); if (!c) process.exitCode = 1; };
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
@@ -27,9 +33,9 @@ await page.waitForURL(/\/laws\/[a-z]/);
 ok(true, `search Enter -> ${page.url().replace(B, '')}`);
 
 await page.goto(`${B}/laws/?verdict=overstated`);
-ok((await page.locator('#rows tr:not([hidden])').count()) === 8, 'filter from URL: overstated = 8');
+ok((await page.locator('#rows tr:not([hidden])').count()) === overstated, `filter from URL: overstated = ${overstated}`);
 await page.click('#reset');
-ok((await page.locator('#rows tr:not([hidden])').count()) === 30, 'reset shows 30');
+ok((await page.locator('#rows tr:not([hidden])').count()) === total, `reset shows ${total}`);
 await page.click('th[data-sort="evidence"] button');
 ok((await page.getAttribute('th[data-sort="evidence"]', 'aria-sort')) === 'descending', 'sort by evidence: aria-sort descending');
 ok((await page.locator('#rows tr').first().getAttribute('data-evidence')) === 'strong', 'strongest evidence first');
