@@ -13,9 +13,17 @@ import {
   type LawEn,
 } from '../src/schema';
 import figuresJson from '../data/figures.json' with { type: 'json' };
-const figures = figuresJson as Record<string, { file: string | null; page?: string; author?: string; license?: string; why?: string }>;
+import exclusions from '../data/exclusions.json' with { type: 'json' };
+import { exclusionReason } from '../src/i18n';
+import { cardKey } from './card-inputs.mjs';
+import { figureKey } from './figure-key.mjs';
+type Fig = { file: string | null; page?: string; author?: string; license?: string; why?: string; subject?: string; subject_ja?: string };
+const figures = figuresJson as Record<string, Fig>;
 
 const root = new URL('..', import.meta.url).pathname;
+const readJson = (p: string) => (existsSync(join(root, p)) ? (JSON.parse(readFileSync(join(root, p), 'utf8')) as Record<string, string>) : {});
+const ogManifest = readJson('public/og/manifest.json');
+const figureManifest = readJson('public/figures/manifest.json');
 const errors: string[] = [];
 const fail = (where: string, msg: string) => errors.push(`${where}: ${msg}`);
 
@@ -33,6 +41,17 @@ function list(dir: string) {
 
 const BANNED = /\b(TODO|TBD|FIXME|lorem ipsum|placeholder)\b|example\.(org|com)|Name of the law|The saying itself/i;
 const CITE = /\{\{([a-z0-9,\s-]+)\}\}/g;
+
+// every {{...}} must be a comma-separated list of lowercase source ids; anything else
+// would be rendered as raw text or as an empty citation
+const TOKEN = /\{\{([^{}]*)\}\}/g;
+const ID_LIST = /^\s*[a-z0-9-]+(\s*,\s*[a-z0-9-]+)*\s*$/;
+function badTokens(body: string) {
+  const bad = [...body.matchAll(TOKEN)].map((m) => m[0]).filter((t) => !ID_LIST.test(t.slice(2, -2)));
+  const stray = body.replace(TOKEN, '');
+  if (/\{\{|\}\}/.test(stray)) bad.push('unmatched {{ or }}');
+  return bad;
+}
 
 function citations(body: string) {
   const ids = new Set<string>();
@@ -96,6 +115,7 @@ for (const slug of enSlugs) {
       if (p.trim().length < 40) fail(path, `section "${want[i] ?? i}" is empty or too short`);
     });
     if (BANNED.test(body) || BANNED.test(JSON.stringify(lang === 'en' ? en.data : ja.data))) fail(path, 'contains placeholder text');
+    for (const t of badTokens(body)) fail(path, `malformed citation ${t} (use {{source-id}} or {{id-a,id-b}})`);
     const cited = citations(body);
     const ids = new Set(law.sources.map((s) => s.id));
     for (const c of cited) if (!ids.has(c)) fail(path, `cites unknown source {{${c}}}`);
@@ -130,13 +150,20 @@ for (const slug of enSlugs) {
     fail(jaPath, `hammurabi_notes keys [${notes.join(', ')}] must match English hammurabi slugs [${hSlugs.join(', ')}]`);
   }
 
-  for (const l of ['en', 'ja']) if (!existsSync(join(root, `public/og/${l}/${slug}.png`))) fail(enPath, `missing share card public/og/${l}/${slug}.png (run npm run og -- ${slug})`);
+  for (const l of ['en', 'ja'] as const) {
+    if (!existsSync(join(root, `public/og/${l}/${slug}.png`))) fail(enPath, `missing share card public/og/${l}/${slug}.png (run npm run og -- ${slug})`);
+    else if (ogManifest[`${l}/${slug}`] !== cardKey(l, en.data, l === 'en' ? en.data : ja.data, figures[slug])) {
+      fail(enPath, `share card public/og/${l}/${slug}.png is out of date (run npm run og -- ${slug})`);
+    }
+  }
   // picture: every law needs an entry in data/figures.json; a chosen file must have been fetched
   const fig = figures[slug];
   if (!fig) fail(enPath, `no entry in data/figures.json (set file to null with a "why" if there is no free picture)`);
   else if (fig.file) {
     if (!existsSync(join(root, `public/figures/${slug}.webp`))) fail('data/figures.json', `${slug}: public/figures/${slug}.webp missing (run npm run figures)`);
     for (const k of ['page', 'author', 'license'] as const) if (!fig[k]) fail('data/figures.json', `${slug}: "${k}" is required for credit`);
+    for (const k of ['subject', 'subject_ja'] as const) if (!fig[k]) fail('data/figures.json', `${slug}: "${k}" is required (it is the picture's alt text)`);
+    if (figureManifest[slug] !== figureKey(fig)) fail('data/figures.json', `${slug}: public/figures/${slug}.webp was cut from a different entry (run npm run figures -- ${slug})`);
   } else if (!fig.why) fail('data/figures.json', `${slug}: file is null, so "why" must say why there is no picture`);
 }
 
@@ -178,10 +205,21 @@ for (const slug of gEn) {
   for (const [body, path] of [[en.body, enPath], [ja.body, jaPath]] as const) {
     if (body.trim().length < 80) fail(path, 'body too short');
     if (BANNED.test(body)) fail(path, 'contains placeholder text');
+    for (const t of badTokens(body)) fail(path, `malformed citation ${t} (use {{source-id}} or {{id-a,id-b}})`);
     const cited = citations(body);
     for (const c of cited) if (!ids.has(c)) fail(path, `cites unknown source {{${c}}}`);
     for (const id of ids) if (!cited.has(id)) fail(path, `source "${id}" is never cited`);
   }
+}
+
+// ---- exclusions (About page) ----
+for (const c of exclusions.candidates as { en: string; reason: string; hammurabi?: string; into?: string }[]) {
+  const where = `data/exclusions.json: ${c.en}`;
+  if (!(c.reason in exclusionReason)) fail(where, `unknown reason "${c.reason}" (one of ${Object.keys(exclusionReason).join(', ')})`);
+  if (c.hammurabi && !hammurabiSlugs.has(c.hammurabi)) fail(where, `hammurabi slug "${c.hammurabi}" not in data/hammurabi.json`);
+  if (c.into && !allSlugs.has(c.into)) fail(where, `"into" law "${c.into}" does not exist`);
+  if (c.reason === 'hammurabi' && !c.hammurabi) fail(where, 'reason is hammurabi but no hammurabi slug is given');
+  if (c.reason === 'merged' && !c.into) fail(where, 'reason is merged but "into" is missing');
 }
 
 if (errors.length) {

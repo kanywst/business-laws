@@ -35,10 +35,37 @@ const themes = {
     d: { market: '#ef8f76', innovation: '#e0b552', organization: '#8fc48f', decision: '#a9a6f0', marketing: '#ec8fbd', risk: '#78c3c7' } as Record<string, string>,
   },
 };
-const GLYPH: Record<string, string> = { holds: '●', partly: '◐', overstated: '◔', myth: '○', untested: '◌' };
+// the same five marks as src/components/VerdictGlyph.astro, drawn on a 16-unit grid
+const GLYPH: Record<string, string> = {
+  holds: '<circle cx="8" cy="8" r="6.5" fill="C"/>',
+  partly: '<circle cx="8" cy="8" r="6" fill="none" stroke="C" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13Z" fill="C"/>',
+  overstated: '<circle cx="8" cy="8" r="6" fill="none" stroke="C" stroke-width="1.5"/><path d="M8 8V1.5A6.5 6.5 0 0 1 14.5 8Z" fill="C"/>',
+  myth: '<circle cx="8" cy="8" r="6" fill="none" stroke="C" stroke-width="1.5"/>',
+  untested: '<circle cx="8" cy="8" r="6" fill="none" stroke="C" stroke-width="1.5" stroke-dasharray="2.2 2"/>',
+};
+/** a verdict mark of the given size whose left edge is at x and centre at y */
+const glyph = (v: string, x: number, y: number, size: number, color: string) =>
+  `<g transform="translate(${x} ${y - size / 2}) scale(${size / 16})">${GLYPH[v].replaceAll('"C"', `"${color}"`)}</g>`;
+const VERDICT_ORDER = ['holds', 'partly', 'overstated', 'myth', 'untested'];
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const SERIF = "Georgia, 'Times New Roman', serif";
+
+const LEGEND: Record<string, string> = { holds: 'holds up', partly: 'partly true', overstated: 'overstated', myth: 'mostly myth', untested: 'untested' };
+/** right-aligned legend ending at x: the bars, then each verdict mark */
+function legend(T: (typeof themes)[keyof typeof themes], right: number) {
+  const charW = 5.9;
+  const items = VERDICT_ORDER.map((v) => ({ v, w: 14 + LEGEND[v].length * charW + 16 }));
+  let x = right - items.reduce((a, i) => a + i.w, 0);
+  let out = `<text x="${x - 12}" y="98" text-anchor="end" font-family="${SERIF}" font-size="13" font-style="italic" fill="${T.ink3}">bars: strength of evidence</text>`;
+  for (const { v, w } of items) {
+    const bad = v === 'myth' || v === 'overstated';
+    out += glyph(v, x, 94, 10, bad ? T.accent : T.ink2);
+    out += `<text x="${x + 14}" y="98" font-family="${SERIF}" font-size="13" font-style="italic" fill="${T.ink3}">${LEGEND[v]}</text>`;
+    x += w;
+  }
+  return out;
+}
 
 function draw(theme: keyof typeof themes) {
   const T = themes[theme];
@@ -66,13 +93,13 @@ function draw(theme: keyof typeof themes) {
         body += `<text x="${x0}" y="${ly - 10}" font-family="${SERIF}" font-size="15" fill="${T.ink}">${esc(title)}</text>`;
         const filled = RANK[l.evidence];
         for (let s = 0; s < 3; s++) {
-          const sx = x0 + colW - 40 + s * 5;
+          const sx = x0 + colW - 36 + s * 5;
           body += l.evidence === 'unverified'
             ? `<rect x="${sx + 0.5}" y="${ly - 20.5}" width="2.5" height="10" fill="none" stroke="${T.ink3}" stroke-width="0.8"/>`
             : `<rect x="${sx}" y="${ly - 21}" width="3" height="11" fill="${s < filled ? T.ink : T.off}"/>`;
         }
         const bad = l.verdict === 'myth' || l.verdict === 'overstated';
-        body += `<text x="${x0 + colW}" y="${ly - 10}" text-anchor="end" font-family="${SERIF}" font-size="12" fill="${bad ? T.accent : T.ink2}">${GLYPH[l.verdict]}</text>`;
+        body += glyph(l.verdict, x0 + colW - 11, ly - 15, 11, bad ? T.accent : T.ink2);
         body += `<rect x="${x0}" y="${ly}" width="${colW}" height="0.8" fill="${T.rule}"/>`;
       });
     });
@@ -83,7 +110,7 @@ function draw(theme: keyof typeof themes) {
 <rect width="${W}" height="${H}" fill="${T.paper}"/>
 <text x="${PAD}" y="70" font-family="${SERIF}" font-size="38" font-weight="700" letter-spacing="-0.5" fill="${T.ink}">Business Laws</text>
 <text x="${PAD}" y="98" font-family="${SERIF}" font-size="15" font-style="italic" fill="${T.ink3}">How true is it? ${laws.length} laws</text>
-<text x="${W - PAD}" y="98" text-anchor="end" font-family="${SERIF}" font-size="13" font-style="italic" fill="${T.ink3}">bars: strength of evidence   ● holds  ◐ partly  ◔ overstated  ○ myth  ◌ untested</text>
+${legend(T, W - PAD)}
 <rect x="${PAD}" y="110" width="${W - PAD * 2}" height="1" fill="${T.ink}"/><rect x="${PAD}" y="113" width="${W - PAD * 2}" height="1" fill="${T.ink}"/>
 ${body}
 </svg>

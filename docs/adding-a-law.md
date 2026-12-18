@@ -3,7 +3,7 @@
 Every law is two Markdown files with the same name:
 
 - `content/laws/en/<slug>.md` holds all structured fields (classification, dates, sources) and the English text.
-- `content/laws/ja/<slug>.md` holds the Japanese text only: title, aliases, phrase, summary, the first-seen label, attribution wording, notes on Hammurabi links, and the body.
+- `content/laws/ja/<slug>.md` holds the Japanese text only: title, its reading (`yomi`, hiragana, used for name order), aliases, phrase, summary, the first-seen label, attribution wording, notes on Hammurabi links, and the body.
 
 Start from `templates/law.en.md` and `templates/law.ja.md`. Check `docs/criteria.md` first: if the law is in Hammurabi or is engineering-specific, it does not go here.
 
@@ -14,7 +14,7 @@ Start from `templates/law.en.md` and `templates/law.ja.md`. Check `docs/criteria
 3. Find the strongest evidence for and against it: original studies, meta-analyses, failed replications, critiques.
 4. Write the five body sections in both languages. Both files must have the same five `##` headings in the same order (`Origin, Mechanism, In practice, Where it breaks, Evidence` / `由来, 仕組み, 適用例, 反例・限界, 証拠`).
 5. Choose the picture (see [Pictures](#pictures)), add it to `data/figures.json` and run `npm run figures`.
-6. Run `npm run og -- <slug>` (share cards), `npm run validate`, `npm run map` (the README image) and `npm run build`. Commit the regenerated `docs/map-*.svg`, `public/og/` and `public/figures/` files with the entry; CI fails if they are stale or missing.
+6. Run `npm run og -- <slug>` (share cards), `npm run validate`, `npm run map` (the README image) and `npm run build`. Commit the regenerated `docs/map-*.svg`, `public/og/` and `public/figures/` files with the entry, manifests included. CI fails if any of them is missing or was made from older inputs: `public/og/manifest.json` and `public/figures/manifest.json` record what each card and picture was made from, and `npm run validate` compares them with the current entry.
 
 ## Fields
 
@@ -33,7 +33,7 @@ Start from `templates/law.en.md` and `templates/law.ja.md`. Check `docs/criteria
 | `attribution` | Who, where, and `status`: `primary` (we read the original), `secondhand` (only reported by others), `misattributed` (commonly credited to the wrong person), `unverified`. |
 | `related` | Other laws in this repo. `pair` (two sides of one coin), `similar`, `contradicts`, `refines` (a sharper version), `mechanism` (explains why the other happens). |
 | `hammurabi` | Laws in [Hammurabi](https://kanywst.github.io/hammurabi/) worth reading alongside, with a note on how they differ. Slugs are checked against `data/hammurabi.json`. |
-| `sources` | Every claim in the body is backed by one of these. Cite in the text with `{{id}}` (several: `{{a,b}}`). `accessed` is the date you opened the page. |
+| `sources` | Every claim in the body is backed by one of these. Cite in the text with `{{id}}` (several: `{{a,b}}`); ids are lowercase letters, digits and hyphens, and the validator rejects any other `{{...}}`. `accessed` is the date you opened the page. |
 
 ## Evidence grading
 
