@@ -1,12 +1,13 @@
 ---
-import VerdictGlyph from './VerdictGlyph.astro';
-import { verdictLabel, type Lang } from '../i18n';
+// The verdict as a coloured band with the word on it.
+import { verdictLabel, verdictHint, type Lang } from '../i18n';
 import type { VERDICTS } from '../schema';
 interface Props { verdict: (typeof VERDICTS)[number]; lang: Lang; size?: 'sm' | 'lg'; tone?: boolean }
 const { verdict, lang, size = 'sm', tone = true } = Astro.props;
-const bad = tone && (verdict === 'myth' || verdict === 'overstated');
 ---
 <span
-  class:list={['inline-flex items-center gap-1.5 whitespace-nowrap', size === 'lg' ? 'head text-[2rem]' : 'text-[0.85rem]', bad && 'text-accent']}
+  class:list={['vtag', size === 'lg' ? 'text-[1.35rem] px-3 py-1' : 'text-[0.8rem]', !tone && 'opacity-50']}
+  data-v={verdict}
   data-verdict={verdict}
-><VerdictGlyph verdict={verdict} class={size === 'lg' ? 'text-[0.62em]' : 'text-[0.78em]'} />{verdictLabel[verdict][lang]}</span>
+  title={verdictHint[verdict][lang]}
+>{verdictLabel[verdict][lang]}</span>

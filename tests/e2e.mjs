@@ -1,5 +1,5 @@
 // End-to-end checks against a built site: search, filters and sorting,
-// compare, language switch, citations, theme, fonts, links and phone layout.
+// compare, language switch, citations, theme, no web fonts, links and phone layout.
 //   npm run build && npx astro preview --port 4322 &   then   npm run e2e
 // Point it at another copy with B=https://kanywst.github.io/business-laws
 import { chromium } from 'playwright';
@@ -51,7 +51,7 @@ await page.keyboard.press('Escape');
 ok(!(await page.locator('#cite-pop').isVisible()), 'Esc hides popover');
 const back = await page.locator('.source-row a[href^="#ref-"]').first().getAttribute('href');
 ok((await page.locator(back).count()) === 1, `back-link target exists (${back})`);
-ok((await page.locator('header .figure img').count()) === 1, 'law picture rendered');
+ok((await page.locator('aside .figure img').count()) === 1, 'law picture rendered');
 
 await page.emulateMedia({ colorScheme: 'light' });
 await page.evaluate(() => localStorage.removeItem('theme'));
@@ -67,12 +67,12 @@ ok(JSON.stringify(await t()) === '["dark",true]', 'theme persists');
 await page.click('#theme-toggle');
 ok(JSON.stringify(await t()) === '["auto",false]', 'theme back to auto');
 
-// a Japanese page fetches only the site's own subset fonts
+// the site uses system fonts only: a page fetches no web fonts
 const fontReqs = [];
 const fp = await browser.newPage();
 fp.on('request', (r) => r.resourceType() === 'font' && fontReqs.push(r.url()));
 await fp.goto(`${B}/ja/laws/peak-end-rule/`, { waitUntil: 'networkidle' });
-ok(fontReqs.every((u) => /\/fonts\/(literata(-italic)?|public-sans|shippori-mincho-(600|800))\.woff2$/.test(u)) && fontReqs.length <= 5, `ja font requests: ${fontReqs.length} (${fontReqs.map((u) => u.split('/').pop()).join(', ')})`);
+ok(fontReqs.length === 0, `ja font requests: ${fontReqs.length} (${fontReqs.map((u) => u.split('/').pop()).join(', ')})`);
 await fp.close();
 
 // internal links

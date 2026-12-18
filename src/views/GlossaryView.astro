@@ -11,12 +11,12 @@ const laws = new Map((await getLaws(lang)).map((l) => [l.slug, l]));
 ---
 <Base lang={lang} title={t(lang, 'navGlossary')} path="/glossary/">
   <div class="mx-auto max-w-[1180px] px-4 pt-8 sm:px-6">
-    <h1 class="head text-[clamp(2rem,4.4vw,3rem)]">{t(lang, 'navGlossary')}</h1>
+    <h1 class="head text-[1.75rem]">{t(lang, 'navGlossary')}</h1>
     <p class="measure mt-2 text-ink-2">{t(lang, 'glossaryIntro')}</p>
 
     <div class="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] [&>*]:min-w-0">
     <nav class="lg:sticky lg:top-6 lg:self-start" aria-label={t(lang, 'navGlossary')}>
-      <ol class="rule-heavy text-[0.92rem]">
+      <ol class="border-t border-rule text-[0.92rem]">
         {entries.map((g) => (
           <li class="border-b border-rule"><a href={`#${g.slug}`} class="block py-1.5 no-underline text-ink-2 hover:text-ink">{g.terms.join(lang === 'en' ? ' / ' : '／')}</a></li>
         ))}
@@ -25,7 +25,7 @@ const laws = new Map((await getLaws(lang)).map((l) => [l.slug, l]));
 
     <div>
       {entries.map((g) => (
-        <article id={g.slug} class="rule-heavy mb-12 scroll-mt-6 pt-3">
+        <article id={g.slug} class="border-t border-rule mb-12 scroll-mt-6 pt-3">
           <h2 class="flex flex-wrap items-center gap-x-3 gap-y-1">
             {g.terms.map((term, i) => (
               <>
@@ -47,12 +47,12 @@ const laws = new Map((await getLaws(lang)).map((l) => [l.slug, l]));
             <ol class="measure mt-4 border-t border-rule text-[0.9rem]" aria-label={t(lang, 'sources')}>
               {g.sources.map((s) => (
                 <li id={`g-${g.slug}-${s.id}`} class="source-row grid grid-cols-[2rem_1fr] gap-2 border-b border-rule py-2">
-                  <span class="num text-accent">{s.n}</span>
+                  <span class="num text-ink-3">{s.n}</span>
                   <div class="min-w-0">
                     <a href={s.url} class="break-words">{s.title}</a>
                     <p class="mt-0.5 text-[0.82rem] text-ink-3">
                       {[s.author, s.year].filter(Boolean).join(', ')}
-                      <span class="ml-2 italic">{sourceKindLabel[s.kind][lang]}</span>
+                      <span class="ml-2">{sourceKindLabel[s.kind][lang]}</span>
                       <span class="ml-2 whitespace-nowrap">{t(lang, 'accessed')} <span class="num">{s.accessed}</span></span>
                     </p>
                   </div>

@@ -49,11 +49,11 @@ const cols = [
 <Base lang={lang} title={t(lang, 'navLaws')} path="/laws/">
   <div class="mx-auto max-w-[1180px] px-4 pt-8 sm:px-6">
     <header class="flex flex-wrap items-baseline justify-between gap-4">
-      <h1 class="head text-[clamp(2rem,4.4vw,3rem)]">{t(lang, 'navLaws')}</h1>
+      <h1 class="head text-[1.75rem]">{t(lang, 'navLaws')}</h1>
       <p class="text-ink-2" role="status" aria-live="polite" aria-atomic="true"><span id="shown" class="num text-ink">{laws.length}</span> / {laws.length} {t(lang, 'showing')}</p>
     </header>
 
-    <details id="filter-box" class="disclosure rule-heavy mt-4 text-[0.95rem]" open>
+    <details id="filter-box" class="disclosure border-t border-rule mt-4 text-[0.95rem]" open>
       <summary class="tap cursor-pointer py-2 text-ink-2 hover:text-ink sm:hidden">{t(lang, 'filters')} <span id="active-n" class="num"></span></summary>
       {groups.map((g) => (
         <fieldset class:list={['grid grid-cols-1 gap-x-4 gap-y-1 border-b border-rule py-2 sm:grid-cols-[7.5rem_1fr]', g.more && 'more hidden']}>
@@ -61,7 +61,6 @@ const cols = [
           <div class="flex flex-wrap gap-x-4 gap-y-1.5">
             {g.values.map(([v, label]) => (
               <button type="button" class="chip toggle inline-flex items-baseline gap-1" data-key={g.key} data-value={v} data-domain={g.key === 'domain' ? v : undefined} aria-pressed="false">
-                {g.key === 'domain' && <span class="dmark self-center" />}
                 {label}<sup class="num text-[0.7rem] text-ink-3" data-count aria-hidden="true">{count(g.key, v)}</sup><span class="sr-only" data-count-sr>({count(g.key, v)})</span>
               </button>
             ))}
@@ -76,7 +75,7 @@ const cols = [
 
     <p class="flex items-center gap-3 border-b border-rule py-2 text-[0.9rem] sm:hidden">
       <label for="sort-m" class="label">{t(lang, 'sort')}</label>
-      <select id="sort-m" class="border-b border-ink bg-transparent py-0.5 pr-1">
+      <select id="sort-m" class="rounded-[4px] border border-rule px-1 bg-transparent py-0.5 pr-1">
         <option value="name">{t(lang, 'sortName')}</option>
         <option value="evidence:desc">{t(lang, 'byEvidence')}</option>
         <option value="verdict:desc">{en ? 'Holds up first' : '本当に近い順'}</option>
@@ -87,9 +86,9 @@ const cols = [
     <table class="laws-table mt-1 w-full border-collapse">
       <caption class="sr-only">{t(lang, 'navLaws')}</caption>
       <thead>
-        <tr class="hidden border-b border-ink text-[0.88rem] sm:table-row">
+        <tr class="hidden border-b-2 border-rule bg-paper-2 text-[0.85rem] sm:table-row">
           {cols.map((c) => (
-            <th scope="col" class:list={['label py-1.5 pr-3 text-left font-normal', c.cls]} aria-sort={c.key === 'name' ? 'ascending' : 'none'} data-sort={c.key}>
+            <th scope="col" class:list={['px-2 py-2 text-left font-semibold text-ink-2', c.cls]} aria-sort={c.key === 'name' ? 'ascending' : 'none'} data-sort={c.key}>
               <button type="button" class="tap hover:text-ink">{c.label}</button>
             </th>
           ))}
@@ -111,14 +110,14 @@ const cols = [
             data-domain={l.domain}
             class="group relative border-b border-rule align-top"
           >
-            <td class="py-3 pr-3">
-              <div class="flex gap-3.5">
-                <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-14 shrink-0 text-2xl sm:size-16" />
+            <td class="px-2 py-2">
+              <div class="flex gap-3">
+                <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-10 shrink-0 text-lg" />
                 <div class="min-w-0">
-                  <a href={href(lang, `/laws/${l.slug}/`)} class="head card-link text-[1.2rem] no-underline group-hover:underline sm:text-[1.3rem]">{l.text.title}</a>
-                  {l.text.phrase !== l.text.title && <p class="saying mt-0.5 text-[0.98rem] leading-snug text-ink-2">{l.text.phrase}</p>}
-                  <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.82rem] text-ink-3">
-                    <span class="inline-flex items-center gap-1.5"><span class="dmark" />{domainShort[l.domain][lang]}</span>
+                  <a href={href(lang, `/laws/${l.slug}/`)} class="card-link font-semibold">{l.text.title}</a>
+                  {l.text.phrase !== l.text.title && <p class="text-[0.92rem] leading-snug text-ink-2">{l.text.phrase}</p>}
+                  <p class="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8rem] text-ink-3">
+                    <span>{domainShort[l.domain][lang]}</span>
                     <span class="num md:hidden">{shortYear(l, lang)}</span>
                     <span class="sm:hidden"><EvidenceMeter level={l.evidence} lang={lang} size="sm" /></span>
                     <span class="sm:hidden"><Verdict verdict={l.verdict} lang={lang} /></span>
@@ -126,9 +125,9 @@ const cols = [
                 </div>
               </div>
             </td>
-            <td class="num hidden py-3 pr-3 pt-4 text-ink-2 md:table-cell">{shortYear(l, lang)}</td>
-            <td class="hidden py-3 pr-3 pt-4 sm:table-cell"><EvidenceMeter level={l.evidence} lang={lang} size="sm" /></td>
-            <td class="hidden py-3 pt-4 sm:table-cell"><Verdict verdict={l.verdict} lang={lang} /></td>
+            <td class="num hidden px-2 py-2 text-ink-2 md:table-cell">{shortYear(l, lang)}</td>
+            <td class="hidden px-2 py-2 sm:table-cell"><EvidenceMeter level={l.evidence} lang={lang} size="sm" /></td>
+            <td class="hidden px-2 py-2 sm:table-cell"><Verdict verdict={l.verdict} lang={lang} /></td>
           </tr>
         ))}
       </tbody>

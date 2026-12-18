@@ -36,14 +36,14 @@ const ROWS = 2 + rowLabels.length;
 ---
 <Base lang={lang} title={t(lang, 'navCompare')} path="/compare/">
   <div class="mx-auto max-w-[1180px] px-4 pt-8 sm:px-6">
-    <h1 class="head text-[clamp(2rem,4.4vw,3rem)]">{t(lang, 'navCompare')}</h1>
+    <h1 class="head text-[1.75rem]">{t(lang, 'navCompare')}</h1>
     <p class="measure mt-2 text-ink-2">{t(lang, 'compareIntro')}</p>
 
-    <div class="rule-heavy mt-6 grid grid-cols-1 gap-x-6 gap-y-3 pt-3 sm:grid-cols-3 [&>*]:min-w-0" id="pickers">
+    <div class="border-t border-rule mt-6 grid grid-cols-1 gap-x-6 gap-y-3 pt-3 sm:grid-cols-3 [&>*]:min-w-0" id="pickers">
       {[0, 1, 2].map((i) => (
         <label class="block">
           <span class="label block">{t(lang, 'compareSlots').split('|')[i]}</span>
-          <select class="picker w-full border-b border-ink bg-transparent py-1.5 text-[1.02rem]" data-i={i}>
+          <select class="picker w-full rounded-[4px] border border-rule px-2 bg-transparent py-1.5 text-[1.02rem]" data-i={i}>
             <option value="">—</option>
             {laws.map((l) => <option value={l.slug}>{l.text.title}</option>)}
           </select>
@@ -53,19 +53,19 @@ const ROWS = 2 + rowLabels.length;
 
     {pairings.length > 0 && (
       <section class="mt-8" aria-labelledby="pairings-h">
-        <h2 id="pairings-h" class="label text-[0.95rem]">{t(lang, 'pairings')}</h2>
+        <h2 id="pairings-h" class="head text-[1.2rem]">{t(lang, 'pairings')}</h2>
         <div class="mt-1 grid grid-cols-1 gap-x-10 sm:grid-cols-2 [&>*]:min-w-0">
           {(['pair', 'contradicts'] as const).map((rel) => (
             <div>
-              <p class="border-b border-ink py-1.5 text-[0.88rem] italic text-ink-3">{relationLabel[rel][lang]}</p>
+              <p class="border-b border-rule py-1.5 text-[0.88rem] font-semibold text-ink-2">{relationLabel[rel][lang]}</p>
               <ul class="text-[0.98rem]">
                 {pairings.filter((p) => p[2] === rel).map(([a, b]) => (
                   <li class="border-b border-rule">
-                    <a href={`?l=${a},${b}`} data-pair={`${a},${b}`} class="tap flex items-baseline gap-2 py-2 text-ink-2 no-underline hover:text-ink">
-                      <span class="head text-[1.05rem]">{bySlug.get(a)!.text.title}</span>
-                      <span class="text-ink-3" aria-hidden="true">{rel === 'contradicts' ? '↔' : '&'}</span>
+                    <a href={`?l=${a},${b}`} data-pair={`${a},${b}`} class="tap flex items-baseline gap-2 py-1.5">
+                      <span>{bySlug.get(a)!.text.title}</span>
+                      <span class="text-ink-3 no-underline" aria-hidden="true">{rel === 'contradicts' ? 'vs' : '&'}</span>
                       <span class="sr-only">{lang === 'en' ? 'and' : 'と'}</span>
-                      <span class="head text-[1.05rem]">{bySlug.get(b)!.text.title}</span>
+                      <span>{bySlug.get(b)!.text.title}</span>
                     </a>
                   </li>
                 ))}
@@ -92,19 +92,19 @@ const ROWS = 2 + rowLabels.length;
     {laws.map((l) => (
       <template data-col={l.slug}>
         <div class="compare-col grid min-w-0" data-domain={l.domain} style={`grid-row: span ${ROWS}; grid-template-rows: subgrid;`}>
-          <div class="rule-heavy pt-4 pb-3">
+          <div class="border-t border-rule pt-4 pb-3">
             <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-16 text-2xl" />
           </div>
           <div class="pb-5">
-            <p class="inline-flex items-center gap-1.5 text-[0.82rem] text-ink-3"><span class="dmark" />{domainLabel[l.domain][lang]}</p>
-            <h2 class="head mt-1 text-[1.4rem]"><a href={href(lang, `/laws/${l.slug}/`)} class="no-underline hover:underline">{l.text.title}</a></h2>
+            <p class="text-[0.82rem] text-ink-3">{domainLabel[l.domain][lang]}</p>
+            <h2 class="head mt-1 text-[1.25rem]"><a href={href(lang, `/laws/${l.slug}/`)}>{l.text.title}</a></h2>
             {l.text.phrase !== l.text.title && <p class="saying mt-1.5 text-[1.05rem] leading-snug text-ink-2">{lang === 'en' ? `“${l.text.phrase}”` : `「${l.text.phrase}」`}</p>}
           </div>
-          <div class="flex flex-col gap-2 border-t border-rule py-4">
+          <div class="flex flex-col items-start gap-2 border-t border-rule py-4">
             <p class="label sm:sr-only">{t(lang, 'verdict')}</p>
             <Verdict verdict={l.verdict} lang={lang} />
             <EvidenceMeter level={l.evidence} lang={lang} size="sm" />
-            <span class="text-[0.82rem] italic text-ink-3">{kindLabel[l.kind][lang]}</span>
+            <span class="text-[0.82rem] text-ink-3">{kindLabel[l.kind][lang]}</span>
           </div>
           <div class="border-t border-rule py-4 text-[0.95rem] leading-relaxed"><p class="label mb-1 sm:sr-only">{t(lang, 'claim')}</p>{l.text.summary}</div>
           <div class="border-t border-rule py-4 text-[0.92rem] leading-relaxed"><p class="label mb-1 sm:sr-only">{t(lang, 'whatHolds')}</p>{l.text.holds ?? '—'}</div>
@@ -113,7 +113,7 @@ const ROWS = 2 + rowLabels.length;
             <p class="label mb-1 sm:sr-only">{t(lang, 'firstSeen')}</p>
             <p>{yearLabel(l, lang)}</p>
             <p class="text-ink-2">{l.text.who}</p>
-            <p class="mt-1 text-[0.82rem] italic text-ink-3">{attributionLabel[l.attribution.status][lang]}</p>
+            <p class="mt-1 text-[0.82rem] text-ink-3">{attributionLabel[l.attribution.status][lang]}</p>
           </div>
           {l.sections.map((s) => (
             <div class="prose-law border-t border-rule py-4 !text-[0.92rem] !leading-relaxed">

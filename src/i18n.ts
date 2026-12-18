@@ -143,7 +143,7 @@ const ui = {
   compareSlots: { en: 'First law|Second law|Third law (optional)', ja: '1つ目|2つ目|3つ目（任意）' },
   close: { en: 'Close', ja: '閉じる' },
   themeShort: { en: 'Auto|Light|Dark', ja: '自動|ライト|ダーク' },
-  swipe: { en: 'Swipe to see the other laws →', ja: '横にスワイプで他の法則 →' },
+  swipe: { en: 'Swipe sideways to see the other laws', ja: '横にスワイプで他の法則' },
   byEvidence: { en: 'strongest evidence first', ja: '証拠の強い順' },
   moreFilters: { en: 'More filters', ja: 'その他の条件' },
   filters: { en: 'Filters', ja: '絞り込み' },

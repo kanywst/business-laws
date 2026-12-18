@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/map-dark.svg">
-  <img alt="Map of every law, grouped by domain, with its evidence strength" src="docs/map-light.svg">
+  <img alt="Every law, grouped by domain, with its verdict" src="docs/map-light.svg">
 </picture>
 
 Sell shovels in a gold rush. The 2-6-2 rule. Cross the chasm. Business writing is full of laws like these, and they get quoted the same way whether they come from a replicated experiment or from nowhere at all.
@@ -46,9 +46,9 @@ npm run validate   # schema, en/ja parity, citations, Hammurabi overlap
 npm run map        # redraw the image above
 npm run figures    # fetch pictures listed in data/figures.json
 npm run og         # render share cards
-npm run build      # fonts, the site into dist/, then the Japanese heading font cut to the characters used
+npm run build      # the site into dist/
 npm run e2e        # browser checks against a running preview (npx astro preview --port 4322)
-npm run dev        # Japanese headings use the system Mincho here; their subset exists only after a build
+npm run dev
 ```
 
 ## License

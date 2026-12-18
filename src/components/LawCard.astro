@@ -12,14 +12,14 @@ const url = href(lang, `/laws/${law.slug}/`);
 const year = shortYear(law, lang);
 ---
 <article class="group relative flex gap-4 py-4" data-domain={law.domain} data-slug={law.slug}>
-  <Figure slug={law.slug} title={law.text.title} lang={lang} class:list={[compact ? 'size-12' : 'size-16 sm:size-[4.5rem]', 'text-2xl']} />
+  <Figure slug={law.slug} title={law.text.title} lang={lang} class:list={[compact ? 'size-12' : 'size-14', 'text-2xl']} />
   <div class="min-w-0 flex-1">
-    <H class="head text-[1.14rem] group-hover:underline decoration-1 underline-offset-[0.2em]">
-      <a href={url} class="card-link no-underline outline-none">{law.text.title}</a>
+    <H class="text-[1.05rem] font-semibold">
+      <a href={url} class="card-link">{law.text.title}</a>
     </H>
-    {!compact && law.text.phrase !== law.text.title && <p class="saying pretty mt-1 text-[1rem] leading-snug text-ink-2">{law.text.phrase}</p>}
+    {!compact && law.text.phrase !== law.text.title && <p class="pretty mt-0.5 text-[0.95rem] leading-snug text-ink-2">{law.text.phrase}</p>}
     <p class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8rem] text-ink-3">
-      {showDomain && <span class="inline-flex items-center gap-1.5"><span class="dmark" />{domainShort[law.domain][lang]}</span>}
+      {showDomain && <span>{domainShort[law.domain][lang]}</span>}
       {year && <span class="num text-[0.74rem]">{year}</span>}
       <EvidenceMeter level={law.evidence} lang={lang} size="sm" label={false} />
       <span class="text-ink-2"><Verdict verdict={law.verdict} lang={lang} /></span>

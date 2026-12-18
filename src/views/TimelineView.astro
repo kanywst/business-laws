@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
 import Verdict from '../components/Verdict.astro';
-import { t, domainLabel, type Lang } from '../i18n';
-import { getLaws, yearLabel, domainOrder, byName } from '../lib/laws';
+import { t, type Lang } from '../i18n';
+import { VERDICTS } from '../schema';
+import { getLaws, yearLabel, byName } from '../lib/laws';
 import { href } from '../lib/paths';
 
 interface Props { lang: Lang }
@@ -33,12 +34,12 @@ const ticks = [
   ...Array.from({ length: (maxYear - split) / 10 + 1 }, (_, i) => split + i * 10),
 ];
 // stack dots that would overlap
-const placed: { slug: string; cx: number; row: number; domain: string; title: string; year: number; approx: boolean }[] = [];
+const placed: { slug: string; cx: number; row: number; verdict: string; title: string; year: number; approx: boolean }[] = [];
 for (const l of dated) {
   const cx = x(l.first.year!);
   let row = 0;
   while (placed.some((p) => p.row === row && Math.abs(p.cx - cx) < 15)) row++;
-  placed.push({ slug: l.slug, cx, row, domain: l.domain, title: l.text.title, year: l.first.year!, approx: l.first.precision !== 'exact' });
+  placed.push({ slug: l.slug, cx, row, verdict: l.verdict, title: l.text.title, year: l.first.year!, approx: l.first.precision !== 'exact' });
 }
 const rows = Math.max(1, ...placed.map((p) => p.row + 1));
 const H = 70 + rows * 16;
@@ -48,11 +49,11 @@ const inDecade = (d: number) => dated.filter((l) => (l.first.year! < 1950 ? Math
 ---
 <Base lang={lang} title={t(lang, 'navTimeline')} path="/timeline/">
   <div class="mx-auto max-w-[1180px] px-4 pt-8 sm:px-6">
-    <h1 class="head text-[clamp(2rem,4.4vw,3rem)]">{t(lang, 'navTimeline')}</h1>
+    <h1 class="head text-[1.75rem]">{t(lang, 'navTimeline')}</h1>
     <p class="measure mt-2 text-ink-2">{t(lang, 'timelineIntro')}</p>
 
-    <p class="mt-6 text-[0.85rem] text-ink-3 sm:hidden" aria-hidden="true">{lang === 'en' ? 'Swipe the chart sideways →' : '図は横にスワイプ →'}</p>
-    <figure class="rule-heavy mt-2 overflow-x-auto border-b border-rule pb-3 pt-3 sm:mt-6">
+    <p class="mt-6 text-[0.85rem] text-ink-3 sm:hidden" aria-hidden="true">{lang === 'en' ? 'Swipe the chart sideways.' : '図は横にスワイプできる。'}</p>
+    <figure class="border-t border-rule mt-2 overflow-x-auto border-b border-rule pb-3 pt-3 sm:mt-6">
       <svg viewBox={`0 0 ${W} ${H}`} class="min-w-[880px]" role="img" focusable="false" aria-label={lang === 'en' ? 'Chart of when each law first appeared; every law is listed by decade below.' : '各法則の初出年の図。下に年代別の一覧がある。'}>
         <line x1={PAD} x2={W - PAD} y1={H - 34} y2={H - 34} stroke="var(--ink-3)" stroke-width="1" />
         {compressed > 0 && <rect x={PAD} y={8} width={(W - 2 * PAD) * compressed} height={H - 42} fill="var(--paper-2)" opacity="0.8" />}
@@ -64,40 +65,38 @@ const inDecade = (d: number) => dated.filter((l) => (l.first.year! < 1950 ? Math
           </g>
         ))}
         {placed.map((p) => (
-          <a href={href(lang, `/laws/${p.slug}/`)} data-domain={p.domain} tabindex="-1">
+          <a href={href(lang, `/laws/${p.slug}/`)} data-v={p.verdict} tabindex="-1">
             <title>{`${p.title} (${p.year})`}</title>
             <rect
               x={p.cx - 6}
               y={H - 50 - p.row * 16}
               width="12"
               height="12"
-              rx="0"
-              fill={p.approx ? 'var(--paper)' : 'var(--d)'}
-              stroke="var(--d)"
-              stroke-width="2"
+              rx="2"
+              fill={p.approx ? 'var(--paper)' : 'var(--vb)'}
+              stroke="var(--ink-2)"
+              stroke-width="1"
             />
           </a>
         ))}
       </svg>
       <figcaption class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.82rem] text-ink-3">
-        {domainOrder.map((d) => (
-          <span data-domain={d} class="inline-flex items-center gap-1.5"><span class="dmark" />{domainLabel[d][lang]}</span>
-        ))}
+        {VERDICTS.map((v) => <Verdict verdict={v} lang={lang} />)}
         {placed.some((p) => p.approx) && <span class="inline-flex items-center gap-1.5"><span class="size-[0.5em] border border-ink-3" />{lang === 'en' ? 'approximate' : '年は概算'}</span>}
       </figcaption>
     </figure>
 
     <div class="mt-10">
       {decades.map((d) => (
-        <section class="grid grid-cols-1 gap-x-8 border-t border-ink sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
-          <h2 class="head pt-3 text-[1.6rem]">{decadeLabel(d)}</h2>
+        <section class="grid grid-cols-1 gap-x-8 border-t border-rule sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
+          <h2 class="head pt-3 text-[1.2rem]">{decadeLabel(d)}</h2>
           <ul class="max-w-[46rem]">
             {inDecade(d).map((l) => (
               <li data-domain={l.domain} class="relative flex gap-4 border-b border-rule py-3.5 last:border-b-0">
                 <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-14 shrink-0 text-2xl" />
                 <div class="min-w-0">
                   <p class="num text-[0.85rem] text-ink-3">{yearLabel(l, lang)}</p>
-                  <h3 class="head text-[1.2rem]"><a href={href(lang, `/laws/${l.slug}/`)} class="card-link no-underline hover:underline">{l.text.title}</a></h3>
+                  <h3 class="text-[1.05rem] font-semibold"><a href={href(lang, `/laws/${l.slug}/`)} class="card-link no-underline hover:underline">{l.text.title}</a></h3>
                   <p class="mt-0.5 text-[0.9rem] text-ink-2">{l.text.who}</p>
                   <p class="mt-1 text-ink-2"><Verdict verdict={l.verdict} lang={lang} /></p>
                 </div>
@@ -107,14 +106,14 @@ const inDecade = (d: number) => dated.filter((l) => (l.first.year! < 1950 ? Math
         </section>
       ))}
       {undated.length > 0 && (
-        <section class="grid grid-cols-1 gap-x-8 border-t border-ink sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
-          <h2 class="head pt-3 text-[1.25rem] italic text-ink-3">{t(lang, 'undated')}</h2>
+        <section class="grid grid-cols-1 gap-x-8 border-t border-rule sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
+          <h2 class="head pt-3 text-[1.2rem] text-ink-3">{t(lang, 'undated')}</h2>
           <ul class="max-w-[46rem]">
             {undated.map((l) => (
               <li data-domain={l.domain} class="relative flex gap-4 border-b border-rule py-3.5 last:border-b-0">
                 <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-14 shrink-0 text-2xl" />
                 <div class="min-w-0">
-                  <h3 class="head text-[1.2rem]"><a href={href(lang, `/laws/${l.slug}/`)} class="card-link no-underline hover:underline">{l.text.title}</a></h3>
+                  <h3 class="text-[1.05rem] font-semibold"><a href={href(lang, `/laws/${l.slug}/`)} class="card-link no-underline hover:underline">{l.text.title}</a></h3>
                   <p class="mt-0.5 text-[0.9rem] text-ink-2">{l.text.who}</p>
                   <p class="mt-1 text-ink-2"><Verdict verdict={l.verdict} lang={lang} /></p>
                 </div>

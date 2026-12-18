@@ -28,16 +28,6 @@ const nav = [
   { path: '/glossary/', key: 'navGlossary' as const },
   { path: '/about/', key: 'navAbout' as const },
 ];
-// web fonts: Latin built by scripts/latin-fonts.mjs, the Japanese subset by
-// scripts/subset-fonts.mjs after the build
-const face = (family: string, file: string, weight: string, style = 'normal') =>
-  `@font-face{font-family:'${family}';font-style:${style};font-weight:${weight};font-display:swap;src:url(${asset(`/fonts/${file}`)}) format('woff2')}`;
-const latinFaces = [
-  face('Literata', 'literata.woff2', '400 700'),
-  face('Literata', 'literata-italic.woff2', '400 600', 'italic'),
-  face('Public Sans', 'public-sans.woff2', '400 700'),
-].join('');
-const minchoFaces = [600, 800].map((w) => face('BL Mincho', `shippori-mincho-${w}.woff2`, String(w))).join('');
 const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWith(p));
 ---
 <!doctype html>
@@ -53,15 +43,6 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
     <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), Astro.site).toString()} />
     <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={asset('/sitemap-index.xml')} />
-    <link rel="preload" href={asset('/fonts/literata.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={asset('/fonts/public-sans.woff2')} as="font" type="font/woff2" crossorigin />
-    <style is:inline set:html={latinFaces} />
-    {lang === 'ja' && (
-      <>
-        <link rel="preload" href={asset('/fonts/shippori-mincho-800.woff2')} as="font" type="font/woff2" crossorigin />
-        <style is:inline set:html={minchoFaces} />
-      </>
-    )}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
@@ -72,8 +53,8 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       (() => {
         let s = null;
@@ -90,58 +71,51 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
   <body class="flex min-h-dvh flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">{t(lang, 'skip')}</a>
 
-    <header class="mx-auto w-full max-w-[1180px] px-4 sm:px-6">
-      <div class="flex items-center justify-between gap-3 pt-3 text-[0.82rem] text-ink-3">
-        <span class="hidden sm:inline">{t(lang, 'tagline')}</span>
-        <div class="ml-auto flex items-center gap-4">
-          <button type="button" id="search-open" class="tap inline-flex items-center gap-1.5 hover:text-ink" aria-haspopup="dialog">
-            <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m10.6 10.6 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
-            {t(lang, 'search')}<kbd class="hidden min-w-[1.3em] border border-rule px-1 text-center text-[0.72rem] leading-[1.3] text-ink-3 md:inline-block">/</kbd>
-          </button>
-          <a href={href(other, path)} hreflang={other} lang={other} class="tap no-underline hover:text-ink" data-lang-switch>{t(lang, 'langSwitch')}</a>
-          <button type="button" id="theme-toggle" class="tap inline-flex min-w-[3.2rem] items-center justify-end gap-1.5 hover:text-ink" data-auto={t(lang, 'themeAuto')} data-light={t(lang, 'themeLight')} data-dark={t(lang, 'themeDark')}>
-            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13Z" fill="currentColor" /><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-            <span id="theme-state" class="text-[0.78rem]" data-labels={t(lang, 'themeShort')}></span>
-          </button>
-        </div>
-      </div>
-      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-2 pt-3">
-        <a href={href(lang, '/')} class="no-underline" lang="en" aria-current={current === '/' ? 'page' : undefined}>
-          <span class="masthead block text-[2.1rem] leading-none sm:text-[2.6rem]">Business Laws</span>
+    <header class="border-b border-rule">
+      <div class="mx-auto flex w-full max-w-[1180px] flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2.5 sm:px-6">
+        <a href={href(lang, '/')} class="masthead tap inline-flex items-center text-[1.15rem] text-ink no-underline" lang="en" aria-current={current === '/' ? 'page' : undefined}>
+          Business Laws
         </a>
-        <nav class="ui -mx-1 flex max-w-full gap-x-4 overflow-x-auto px-1 pb-0.5 text-[0.95rem] sm:gap-x-5" aria-label={en ? 'Sections' : 'セクション'}>
+        <nav class="-mx-1 order-3 flex w-full max-w-full gap-x-5 overflow-x-auto px-1 text-[0.95rem] sm:order-none sm:w-auto" aria-label={en ? 'Sections' : 'セクション'}>
           {nav.map((n) => (
             <a
               href={href(lang, n.path)}
-              class:list={['tap shrink-0 whitespace-nowrap no-underline', isActive(n.path) ? 'border-b-2 border-ink text-ink' : 'text-ink-2 hover:text-ink']}
+              class:list={['tap shrink-0 whitespace-nowrap no-underline', isActive(n.path) ? 'font-semibold text-ink' : 'text-ink-2 hover:text-ink']}
               aria-current={isActive(n.path) ? 'page' : undefined}
             >{t(lang, n.key)}</a>
           ))}
         </nav>
+        <div class="ml-auto flex items-center gap-3 text-[0.88rem] text-ink-2">
+          <button type="button" id="search-open" class="tap inline-flex h-9 items-center gap-2 rounded-[4px] border border-rule bg-paper px-2.5 text-ink-3 hover:border-ink-3 sm:w-56" aria-haspopup="dialog">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m10.6 10.6 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
+            <span class="hidden sm:inline">{t(lang, 'search')}</span><kbd class="ml-auto hidden min-w-[1.3em] rounded-[3px] border border-rule px-1 text-center text-[0.72rem] leading-[1.3] text-ink-3 md:inline-block">/</kbd>
+          </button>
+          <a href={href(other, path)} hreflang={other} lang={other} class="tap text-ink-2 no-underline hover:text-ink" data-lang-switch>{t(lang, 'langSwitch')}</a>
+          <button type="button" id="theme-toggle" class="tap inline-flex items-center gap-1.5 hover:text-ink" data-auto={t(lang, 'themeAuto')} data-light={t(lang, 'themeLight')} data-dark={t(lang, 'themeDark')}>
+            <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13Z" fill="currentColor" /><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
+            <span id="theme-state" class="sr-only" data-labels={t(lang, 'themeShort')}></span>
+          </button>
+        </div>
       </div>
-      <div class="rule-double"></div>
     </header>
 
     <main id="main" class="flex-1">
       <slot />
     </main>
 
-    <footer class="mx-auto mt-28 w-full max-w-[1180px] px-4 pb-10 sm:px-6">
-      <div class="rule-heavy grid grid-cols-1 gap-x-10 gap-y-4 pt-4 text-[0.88rem] text-ink-2 md:grid-cols-[minmax(0,1fr)_auto]">
-        <div>
-          <p class="masthead text-[1.25rem] text-ink" lang="en">Business Laws</p>
-          <p class="mt-1 max-w-[62ch]">{t(lang, 'footer')}</p>
-        </div>
-        <p class="flex flex-wrap gap-x-5 gap-y-1 md:justify-end md:self-end">
-          <a href={href(lang, '/about/#credits')} class="tap whitespace-nowrap hover:text-ink">{t(lang, 'credits')}</a>
-          <a href={REPO} class="tap whitespace-nowrap hover:text-ink">GitHub</a>
-          <a href={`${HAMMURABI}/${lang === 'ja' ? 'ja/' : ''}`} class="tap whitespace-nowrap hover:text-ink">{t(lang, 'sister')}</a>
+    <footer class="mt-24 border-t border-rule bg-paper-2">
+      <div class="mx-auto grid w-full max-w-[1180px] grid-cols-1 gap-x-10 gap-y-3 px-4 py-8 text-[0.88rem] text-ink-2 sm:px-6 md:grid-cols-[minmax(0,1fr)_auto]">
+        <p class="max-w-[62ch]"><span class="font-bold text-ink" lang="en">Business Laws</span> — {t(lang, 'footer')}</p>
+        <p class="flex flex-wrap gap-x-5 gap-y-1 md:justify-end">
+          <a href={href(lang, '/about/#credits')} class="tap whitespace-nowrap">{t(lang, 'credits')}</a>
+          <a href={REPO} class="tap whitespace-nowrap">GitHub</a>
+          <a href={`${HAMMURABI}/${lang === 'ja' ? 'ja/' : ''}`} class="tap whitespace-nowrap">{t(lang, 'sister')}</a>
         </p>
       </div>
     </footer>
 
-    <dialog id="search-dialog" class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[color-mix(in_oklab,var(--paper)_70%,transparent)] sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-w-[640px] sm:overflow-visible" aria-label={t(lang, 'search')} data-lang={lang} data-index={href(lang, '/search-index.json')} data-base={href(lang, '/')} data-intext={t(lang, 'inText')}>
-      <div class="flex h-full flex-col overflow-hidden border border-ink bg-paper text-ink shadow-[0_18px_40px_-16px_rgb(0_0_0/0.25)] sm:h-auto sm:max-h-[72vh]">
+    <dialog id="search-dialog" class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[rgb(0_0_0/0.35)] sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-w-[640px] sm:overflow-visible" aria-label={t(lang, 'search')} data-lang={lang} data-index={href(lang, '/search-index.json')} data-base={href(lang, '/')} data-intext={t(lang, 'inText')}>
+      <div class="flex h-full flex-col overflow-hidden rounded-[6px] border border-rule bg-paper text-ink shadow-[0_18px_40px_-16px_rgb(0_0_0/0.25)] sm:h-auto sm:max-h-[72vh]">
         <div class="flex items-center gap-3 border-b border-rule px-4">
           <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" class="shrink-0 text-ink-3"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="m10.6 10.6 3.6 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
           <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder={t(lang, 'searchPlaceholder')} class="h-14 w-full bg-transparent text-lg outline-none placeholder:text-ink-3" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-results" aria-label={t(lang, 'search')} />

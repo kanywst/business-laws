@@ -1,71 +1,95 @@
 ---
 import Base from '../layouts/Base.astro';
-import LawCard from '../components/LawCard.astro';
-import EvidenceMeter from '../components/EvidenceMeter.astro';
 import Verdict from '../components/Verdict.astro';
-import { t, domainLabel, verdictHint, type Lang } from '../i18n';
-import { getLaws, domainOrder, evidenceRank, byName } from '../lib/laws';
+import { t, domainLabel, evidenceLabel, verdictHint, type Lang } from '../i18n';
+import { getLaws, domainOrder, byName } from '../lib/laws';
 import { href } from '../lib/paths';
 import { VERDICTS, EVIDENCE } from '../schema';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const laws = await getLaws(lang);
-const byDomain = domainOrder.map((d) => ({
-  domain: d,
-  laws: laws.filter((l) => l.domain === d).sort((a, b) => evidenceRank[b.evidence] - evidenceRank[a.evidence] || byName(a, b)),
-}));
-const counts = Object.fromEntries(VERDICTS.map((v) => [v, laws.filter((l) => l.verdict === v).length]));
+const laws = (await getLaws(lang)).sort(byName);
+const cell = (v: string, e: string) => laws.filter((l) => l.verdict === v && l.evidence === e);
+const rowCount = (v: string) => laws.filter((l) => l.verdict === v).length;
 const latest = laws.map((l) => l.reviewed).sort().at(-1)!;
 const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(en ? 'en-GB' : 'ja-JP', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <Base lang={lang} path="/">
   <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
-    <section class="grid grid-cols-1 gap-x-12 gap-y-8 pt-8 lg:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
-      <div>
-        <h1 class:list={['head balance', en ? 'text-[clamp(1.9rem,4.2vw,3rem)]' : 'text-[clamp(1.6rem,3.3vw,2.35rem)]']}>
-          {en ? 'Sell the shovels, cross the chasm, anchor first: how much of each business law the evidence supports.' : 'ツルハシを売れ、キャズムを越えろ、先に数字を出せ。ビジネスの法則を、証拠がどこまで支えているか。'}
-        </h1>
-        <p class="pretty measure mt-5 text-[1.12rem] leading-relaxed text-ink-2">{t(lang, 'intro')}</p>
-        <p class="mt-4 text-[0.88rem] text-ink-3">{laws.length} {t(lang, 'lawsCount')} · {en ? 'last reviewed' : '最終確認'} {fmt(latest)}</p>
-      </div>
-      <aside aria-labelledby="tally-h" class="self-start lg:pt-2">
-        <h2 id="tally-h" class="label rule-heavy pt-2 text-[0.95rem]">{en ? 'How the popular versions fare' : '広まっている形は通用するか'}</h2>
-        <table class="mt-1 w-full text-[0.95rem]">
-          <tbody>
-            {VERDICTS.map((v) => (
-              <tr class="border-b border-rule" title={verdictHint[v][lang]}>
-                <td class="py-1.5">{counts[v] > 0 ? <a href={href(lang, `/laws/?verdict=${v}`)} class="tap no-underline hover:underline"><Verdict verdict={v} lang={lang} /></a> : <span class="text-ink-3"><Verdict verdict={v} lang={lang} tone={false} /></span>}</td>
-                <td class:list={['num py-1.5 text-right', counts[v] === 0 && 'text-ink-3']}>{counts[v]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </aside>
+    <section class="pt-8">
+      <h1 class="head text-[1.75rem]">{en ? 'Business laws and the evidence behind them' : 'ビジネスの法則と、その証拠'}</h1>
+      <p class="pretty measure mt-2 text-ink-2">
+        {en
+          ? `${laws.length} laws that get repeated about markets, organisations and decisions, each checked against the studies behind it. Last reviewed ${fmt(latest)}.`
+          : `市場・組織・意思決定についてよく語られる${laws.length}の法則を、元の研究と照らし合わせた。最終確認は${fmt(latest)}。`}
+        {' '}<a href={href(lang, '/about/#grading')}>{en ? 'How we grade.' : '判定の基準。'}</a>
+      </p>
+      <button type="button" data-open-search class="mt-5 flex h-12 w-full max-w-[36rem] items-center gap-3 rounded-[4px] border border-ink-3 bg-paper px-3.5 text-left text-ink-3 hover:border-ink">
+        <svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true" class="shrink-0 text-ink-2"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m10.6 10.6 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
+        <span class="truncate">{en ? 'Search laws, people and books' : '法則・人物・本で検索'}</span>
+        <kbd class="ml-auto hidden rounded-[3px] border border-rule px-1.5 text-[0.8rem] md:inline-block">/</kbd>
+      </button>
     </section>
 
-    <section id="map" class="mt-14 scroll-mt-6" aria-labelledby="map-h">
-      <div class="rule-heavy flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-2">
-        <h2 id="map-h" class="label text-[0.95rem]">{t(lang, 'navMap')}</h2>
-        <p class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8rem] text-ink-3">
-          {EVIDENCE.map((e) => <EvidenceMeter level={e} lang={lang} size="sm" />)}
-        </p>
-      </div>
-      <p class="measure mt-2 text-[0.95rem] text-ink-3">{t(lang, 'mapIntro')}{en ? ' ' : ''}{en ? 'Within each domain, the strongest evidence comes first.' : '各領域の中は証拠の強い順。'}</p>
+    <section class="mt-12" aria-labelledby="matrix-h">
+      <h2 id="matrix-h" class="head text-[1.25rem]">{en ? 'Verdict by strength of evidence' : '判定と証拠の強さ'}</h2>
+      <p class="measure mt-1 text-[0.95rem] text-ink-2">
+        {en
+          ? 'Each row is a verdict on the popular version of a law; each column is how good the evidence for that verdict is.'
+          : '行は広まっている形への判定、列はその判定を支える証拠の強さ。'}
+      </p>
 
-      {byDomain.map((d) => (
-        <section data-domain={d.domain} class="mt-10" aria-labelledby={`dom-${d.domain}`}>
-          <h3 id={`dom-${d.domain}`} class="flex items-baseline gap-2.5 border-b border-ink pb-1.5">
-            <span class="dmark self-center" />
-            <a href={href(lang, `/laws/?domain=${d.domain}`)} class="head text-[1.45rem] no-underline hover:underline">{domainLabel[d.domain][lang]}</a>
-            <span class="num ml-auto text-[0.9rem] text-ink-3">{d.laws.length}</span>
-          </h3>
-          <ul class="grid grid-cols-1 gap-x-10 md:grid-cols-2 [&>*]:min-w-0">
-            {d.laws.map((l) => <li class="border-b border-rule"><LawCard law={l} lang={lang} showDomain={false} /></li>)}
-          </ul>
-        </section>
-      ))}
+      <div class="matrix mt-4" role="table" aria-labelledby="matrix-h">
+        <div class="matrix-row matrix-head" role="row">
+          <div role="columnheader" class="matrix-corner">{en ? 'Verdict' : '判定'}</div>
+          {EVIDENCE.map((e) => <div role="columnheader" class="matrix-colh">{en ? `${evidenceLabel[e][lang]} evidence` : `証拠：${evidenceLabel[e][lang]}`}</div>)}
+        </div>
+        {VERDICTS.map((v) => (
+          <div class="matrix-row" role="row" data-v={v}>
+            <div role="rowheader" class="matrix-rowh">
+              <a href={href(lang, `/laws/?verdict=${v}`)} class="no-underline" title={verdictHint[v][lang]}><Verdict verdict={v} lang={lang} /></a>
+              <span class="num text-[0.85rem] text-ink-3">{rowCount(v)}</span>
+            </div>
+            {EVIDENCE.map((e) => {
+              const ls = cell(v, e);
+              return (
+                <div role="cell" class:list={['matrix-cell', ls.length === 0 && 'is-empty']}>
+                  <span class="matrix-cell-label" aria-hidden="true">{evidenceLabel[e][lang]}</span>
+                  {ls.length > 0 ? (
+                    <ul>{ls.map((l) => <li><a href={href(lang, `/laws/${l.slug}/`)}>{l.text.title}</a></li>)}</ul>
+                  ) : <span class="sr-only">{en ? 'none' : 'なし'}</span>}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-14" aria-labelledby="dom-h">
+      <h2 id="dom-h" class="head text-[1.25rem]">{en ? 'By domain' : '領域別'}</h2>
+      <div class="mt-2 grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+        {domainOrder.map((d) => {
+          const ls = laws.filter((l) => l.domain === d);
+          return (
+            <section class="border-t border-rule py-3" aria-labelledby={`dom-${d}`}>
+              <h3 id={`dom-${d}`} class="font-bold">
+                <a href={href(lang, `/laws/?domain=${d}`)} class="text-ink no-underline hover:underline">{domainLabel[d][lang]}</a>
+                <span class="num ml-1.5 font-normal text-ink-3">({ls.length})</span>
+              </h3>
+              <ul class="mt-1.5 space-y-1 text-[0.95rem]">
+                {ls.map((l) => (
+                  <li class="flex items-baseline justify-between gap-3">
+                    <a href={href(lang, `/laws/${l.slug}/`)} class="min-w-0">{l.text.title}</a>
+                    <Verdict verdict={l.verdict} lang={lang} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        })}
+      </div>
     </section>
   </div>
 </Base>

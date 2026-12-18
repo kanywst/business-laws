@@ -37,16 +37,6 @@ function score(e: Entry, q: string): number {
   return 0;
 }
 
-// the same five marks as VerdictGlyph.astro
-const GLYPH: Record<string, string> = {
-  holds: '<circle cx="8" cy="8" r="6.5" fill="currentColor"/>',
-  partly: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13Z" fill="currentColor"/>',
-  overstated: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8V1.5A6.5 6.5 0 0 1 14.5 8Z" fill="currentColor"/>',
-  myth: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>',
-  untested: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2"/>',
-};
-const glyph = (v: string) => `<svg viewBox="0 0 16 16" width="0.8em" height="0.8em" aria-hidden="true">${GLYPH[v] ?? ''}</svg>`;
-
 function esc(s: string) {
   return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 }
@@ -93,8 +83,8 @@ function initSearch() {
     list.innerHTML = scored
       .map(
         ({ e, s }, i) => `<li role="option" id="sr-${i}" aria-selected="${i === 0}" data-domain="${e.domain}" data-href="${dlg.dataset.base}laws/${e.slug}/" class="flex cursor-pointer items-start gap-3 border-b border-rule px-3 py-2.5 hover:bg-paper-2">
-            <span class="min-w-0"><span class="head flex items-center gap-2 text-[1.05rem]"><span class="dmark"></span>${esc(e.title)}</span>${e.phrase !== e.title ? `<span class="saying block truncate text-[0.95rem] text-ink-2">${esc(e.phrase)}</span>` : ''}${s === 20 ? `<span class="block text-[0.78rem] italic text-ink-3">${esc(dlg.dataset.intext ?? '')}</span>` : ''}</span>
-            <span class="ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap pt-1 text-[0.8rem] ${e.verdict === 'myth' || e.verdict === 'overstated' ? 'text-accent' : 'text-ink-2'}">${glyph(e.verdict)}${esc(e.verdictLabel)}</span>
+            <span class="min-w-0"><span class="head flex items-center gap-2 text-[1.05rem]">${esc(e.title)}</span>${e.phrase !== e.title ? `<span class="saying block truncate text-[0.95rem] text-ink-2">${esc(e.phrase)}</span>` : ''}${s === 20 ? `<span class="block text-[0.78rem] italic text-ink-3">${esc(dlg.dataset.intext ?? '')}</span>` : ''}</span>
+            <span class="vtag ml-auto shrink-0 self-start text-[0.78rem]" data-v="${esc(e.verdict)}">${esc(e.verdictLabel)}</span>
           </li>`,
       )
       .join('');
@@ -132,6 +122,7 @@ function initSearch() {
   };
 
   document.getElementById('search-open')?.addEventListener('click', open);
+  document.querySelectorAll<HTMLElement>('[data-open-search]').forEach((b) => b.addEventListener('click', open));
   document.getElementById('search-open')?.addEventListener('pointerenter', () => void load().catch(() => {}), { once: true });
   document.getElementById('search-close')?.addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => {

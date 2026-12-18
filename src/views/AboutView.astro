@@ -41,7 +41,7 @@ const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f
 ---
 <Base lang={lang} title={t(lang, 'navAbout')} path="/about/">
   <div class="mx-auto max-w-[1180px] px-4 pt-8 sm:px-6">
-    <h1 class="head text-[clamp(2rem,4.4vw,3rem)]">{t(lang, 'navAbout')}</h1>
+    <h1 class="head text-[1.75rem]">{t(lang, 'navAbout')}</h1>
     <div class="prose-law measure mt-5 text-[1.12rem]">
       {en ? (
         <>
@@ -57,20 +57,20 @@ const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f
     </div>
 
     <!-- grading -->
-    <section class="rule-heavy mt-14 pt-3" aria-labelledby="grading">
+    <section class="border-t border-rule mt-14 pt-3" aria-labelledby="grading">
       <h2 id="grading" class="head text-[1.7rem]">{en ? 'Two separate questions' : '2 つの別々の問い'}</h2>
       <p class="measure mt-2 text-ink-2">{en ? 'How much evidence is there, and does the popular claim survive it? A law can have strong evidence and still be overstated, because the evidence supports a narrower version than people quote.' : '証拠はどれだけあるか。そして、広まっている形の主張はそれに耐えるか。証拠が強くても「言い過ぎ」になることはある。証拠が支えるのは、引用される形より狭い主張だからだ。'}</p>
       <div class="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 [&>*]:min-w-0">
-        <div class="border-t border-ink pt-2">
-          <h3 class="label text-[0.95rem]">{t(lang, 'evidence')}</h3>
+        <div class="border-t border-rule pt-2">
+          <h3 class="font-semibold text-[0.95rem]">{t(lang, 'evidence')}</h3>
           <ul class="mt-4 space-y-4">
             {EVIDENCE.map((e) => (
               <li><EvidenceMeter level={e} lang={lang} /><p class="mt-1 text-sm text-ink-2">{evidenceHint[e][lang]}</p></li>
             ))}
           </ul>
         </div>
-        <div class="border-t border-ink pt-2">
-          <h3 class="label text-[0.95rem]">{t(lang, 'verdict')}</h3>
+        <div class="border-t border-rule pt-2">
+          <h3 class="font-semibold text-[0.95rem]">{t(lang, 'verdict')}</h3>
           <ul class="mt-4 space-y-4">
             {VERDICTS.map((v) => (
               <li><Verdict verdict={v} lang={lang} /><p class="mt-1 text-sm text-ink-2">{verdictHint[v][lang]}</p></li>
@@ -81,29 +81,29 @@ const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f
     </section>
 
     <!-- classification -->
-    <section class="rule-heavy mt-14 pt-3" aria-labelledby="classes">
+    <section class="border-t border-rule mt-14 pt-3" aria-labelledby="classes">
       <h2 id="classes" class="head text-[1.7rem]">{en ? 'How entries are classified' : '分類の定義'}</h2>
       <div class="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 [&>*]:min-w-0">
-        <div class="border-t border-ink pt-2">
-          <h3 class="label text-[0.95rem]">{t(lang, 'domain')}</h3>
+        <div class="border-t border-rule pt-2">
+          <h3 class="font-semibold text-[0.95rem]">{t(lang, 'domain')}</h3>
           <ul class="mt-3 space-y-1.5 text-sm">
-            {DOMAINS.map((d) => <li data-domain={d} class="flex items-center gap-2"><span class="dmark" /><a href={href(lang, `/laws/?domain=${d}`)}>{domainLabel[d][lang]}</a></li>)}
+            {DOMAINS.map((d) => <li data-domain={d} class="flex items-center gap-2"><a href={href(lang, `/laws/?domain=${d}`)}>{domainLabel[d][lang]}</a></li>)}
           </ul>
         </div>
-        <div class="border-t border-ink pt-2">
-          <h3 class="label text-[0.95rem]">{t(lang, 'kind')}</h3>
+        <div class="border-t border-rule pt-2">
+          <h3 class="font-semibold text-[0.95rem]">{t(lang, 'kind')}</h3>
           <dl class="mt-3 space-y-2 text-sm">
             {KINDS.map((k) => <div><dt class="font-semibold">{kindLabel[k][lang]}</dt><dd class="text-ink-2">{kindHint[k][lang]}</dd></div>)}
           </dl>
         </div>
-        <div class="border-t border-ink pt-2">
-          <h3 class="label text-[0.95rem]">{t(lang, 'era')} · {t(lang, 'field')}</h3>
+        <div class="border-t border-rule pt-2">
+          <h3 class="font-semibold text-[0.95rem]">{t(lang, 'era')} / {t(lang, 'field')}</h3>
           <p class="mt-3 text-sm text-ink-2">{ERAS.map((e) => eraLabel[e][lang]).join(' / ')}</p>
           <p class="mt-2 text-sm text-ink-2">{FIELDS.map((f) => fieldLabel[f][lang]).join(' / ')}</p>
           <p class="mt-2 text-[0.82rem] text-ink-3">{en ? 'Era is set by the first documented appearance.' : '時代は、確認できた最初の記録で決める。'}</p>
         </div>
-        <div class="border-t border-ink pt-2">
-          <h3 class="label text-[0.95rem]">{t(lang, 'origin')}</h3>
+        <div class="border-t border-rule pt-2">
+          <h3 class="font-semibold text-[0.95rem]">{t(lang, 'origin')}</h3>
           <ul class="mt-3 space-y-1.5 text-sm text-ink-2">
             {ATTRIBUTION_STATUS.map((s) => <li>{attributionLabel[s][lang]}</li>)}
           </ul>
@@ -112,7 +112,7 @@ const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f
     </section>
 
     <!-- Hammurabi -->
-    <section class="rule-heavy mt-14 pt-3" aria-labelledby="ham">
+    <section class="border-t border-rule mt-14 pt-3" aria-labelledby="ham">
       <h2 id="ham" class="head text-[1.7rem]">{en ? 'What is not here, and why' : '載せていないもの'}</h2>
       <div class="prose-law measure mt-3">
         {en ? (
@@ -124,7 +124,7 @@ const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f
       <div class="mt-6 space-y-6">
         {groups.map((g) => (
           <div>
-            <h3 class="label mb-1 text-[0.95rem]">{reasons[g.r][lang]} <span class="num">({g.items.length})</span></h3>
+            <h3 class="font-semibold mb-1 text-[0.95rem]">{reasons[g.r][lang]} <span class="num">({g.items.length})</span></h3>
             <dl class="border-t border-rule text-[0.95rem]">
               {g.items.map((c) => (
                 <div class="grid grid-cols-1 gap-x-6 border-b border-rule py-2 sm:grid-cols-[16rem_minmax(0,1fr)]">
@@ -151,7 +151,7 @@ const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f
     </section>
 
     {credits.length > 0 && (
-      <section id="credits" class="rule-heavy mt-14 scroll-mt-6 pt-3" aria-labelledby="credits-h">
+      <section id="credits" class="border-t border-rule mt-14 scroll-mt-6 pt-3" aria-labelledby="credits-h">
         <h2 id="credits-h" class="head text-[1.7rem]">{t(lang, 'credits')}</h2>
         <p class="measure mt-2 text-ink-2">{en ? 'Portraits, scenes and logos come from Wikimedia Commons under the licences listed. They are shown in greyscale and cropped square; logos are shown as published.' : '人物写真・情景・ロゴは Wikimedia Commons から、下記のライセンスで使っている。写真はグレースケールにして正方形に切り抜いた。ロゴは公開されている形のまま。'}</p>
         <table class="mt-4 w-full text-left text-[0.9rem]">
@@ -169,7 +169,7 @@ const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f
       </section>
     )}
 
-    <section class="rule-heavy mt-14 pt-3" aria-labelledby="contrib">
+    <section class="border-t border-rule mt-14 pt-3" aria-labelledby="contrib">
       <h2 id="contrib" class="head text-[1.7rem]">{en ? 'Corrections and additions' : '訂正と追加'}</h2>
       <div class="prose-law measure mt-3">
         {en ? (

@@ -10,6 +10,7 @@ import {
   domainLabel,
   kindLabel,
   evidenceHint,
+  evidenceLabel,
   verdictHint,
   fieldLabel,
   attributionLabel,
@@ -32,13 +33,12 @@ const fmtDate = (d: string) =>
 const compareWith = related[0]?.slug;
 const figure = figureFor(law.slug);
 const en = lang === 'en';
-const bad = law.verdict === 'myth' || law.verdict === 'overstated';
 // BibTeX treats these as markup
 const bib = (x: string) => x.replace(/[\\{}&%$#_~^]/g, (c) => ({ '\\': '\\textbackslash{}', '~': '\\textasciitilde{}', '^': '\\textasciicircum{}' })[c] ?? `\\${c}`);
 const nPrimary = law.orderedSources.filter((s) => s.kind === 'primary' || s.kind === 'study' || s.kind === 'review').length;
 const nCritique = law.orderedSources.filter((s) => s.kind === 'critique').length;
 const srcLine = en
-  ? `${law.orderedSources.length} sources · ${nPrimary} primary or research · ${nCritique} ${nCritique === 1 ? 'critique' : 'critiques'}`
+  ? `${law.orderedSources.length} sources (${nPrimary} primary or research, ${nCritique} ${nCritique === 1 ? 'critique' : 'critiques'})`
   : `出典 ${law.orderedSources.length} 件（一次資料・研究 ${nPrimary}、批判・反証 ${nCritique}）`;
 const pageUrl = new URL(href(lang, `/laws/${law.slug}/`), Astro.site).toString();
 const reviewedYear = law.reviewed.slice(0, 4);
@@ -54,122 +54,99 @@ const citeBib = `@misc{businesslaws-${law.slug},
 ---
 <Base lang={lang} title={law.text.title} description={law.text.summary} path={`/laws/${law.slug}/`} ogImage={asset(`/og/${lang}/${law.slug}.png`)}>
   <article data-domain={law.domain} class="mx-auto max-w-[1180px] px-4 sm:px-6">
-    <nav class="flex items-center gap-2 pt-6 text-[0.85rem] text-ink-3" aria-label="Breadcrumb">
-      <a href={href(lang, '/laws/')} class="tap no-underline hover:text-ink">{t(lang, 'navLaws')}</a>
-      <span aria-hidden="true">/</span>
-      <a href={href(lang, `/laws/?domain=${law.domain}`)} class="tap inline-flex items-center gap-1.5 no-underline hover:text-ink"><span class="dmark" />{domainLabel[law.domain][lang]}</a>
+    <nav class="pt-5 text-[0.88rem] text-ink-3" aria-label="Breadcrumb">
+      <a href={href(lang, '/laws/')}>{t(lang, 'navLaws')}</a>
+      <span aria-hidden="true" class="mx-1.5">/</span>
+      <a href={href(lang, `/laws/?domain=${law.domain}`)}>{domainLabel[law.domain][lang]}</a>
     </nav>
 
-    <!-- picture on the left, the law on the right -->
-    <header class="mt-4 flex gap-4 sm:gap-7">
-      <figure class="w-[4.5rem] shrink-0 sm:w-28">
-        <Figure slug={law.slug} title={law.text.title} lang={lang} class="size-[4.5rem] text-3xl sm:size-28 sm:text-4xl" eager />
-        {figure && <figcaption class="balance mt-1.5 hidden text-[0.75rem] leading-snug text-ink-3 sm:block">{en ? figure.subject : figure.subject_ja}</figcaption>}
-      </figure>
-      <div class="min-w-0 flex-1">
-        <h1 class="head balance text-[clamp(1.9rem,4.6vw,3.3rem)]">{law.text.title}</h1>
-        {law.text.phrase !== law.text.title && <p class="saying balance mt-2.5 text-[clamp(1.2rem,2.4vw,1.65rem)] leading-snug text-ink-2">{en ? `“${law.text.phrase}”` : `「${law.text.phrase}」`}</p>}
-        <p class="mt-3 text-[0.92rem] text-ink-2">
-          <span>— {law.text.who}</span><span class="text-ink-3">, {yearLabel(law, lang)}</span>
-          <span class:list={['label ml-2 whitespace-nowrap text-[0.9rem]', law.attribution.status === 'misattributed' && '!text-accent']}>{law.attribution.status === 'primary' ? '✓ ' : law.attribution.status === 'misattributed' ? '! ' : ''}{attributionLabel[law.attribution.status][lang]}</span>
-        </p>
-        {law.text.aliases.length > 0 && <p class="mt-1.5 text-[0.85rem] text-ink-3">{en ? 'Also called ' : '別名 '}{law.text.aliases.join(en ? ', ' : '、')}</p>}
-      </div>
-    </header>
+    <div class="mt-3 grid grid-cols-1 gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:grid-rows-[auto_1fr] [&>*]:min-w-0">
+      <header class="max-w-[46rem] lg:col-start-1 lg:row-start-1">
+        <h1 class="head text-[clamp(1.8rem,4vw,2.4rem)]">{law.text.title}</h1>
+        {law.text.aliases.length > 0 && <p class="mt-1 text-[0.9rem] text-ink-3">{en ? 'Also called ' : '別名：'}{law.text.aliases.join(en ? ', ' : '、')}</p>}
 
-    <!-- the answer first: how true, and how much evidence -->
-    <section class="rule-heavy mt-7 grid grid-cols-1 border-b border-ink md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] [&>*]:min-w-0" aria-label={t(lang, 'verdict')}>
-      <div class:list={['py-4 pl-4 md:pr-8', bad ? 'border-l-[3px] border-accent' : 'border-l-[3px] border-ink']}>
-        <p class="label text-[0.92rem]">{t(lang, 'verdict')}</p>
-        <p class="mt-0.5"><Verdict verdict={law.verdict} lang={lang} size="lg" /></p>
-        <p class="mt-1 text-[0.9rem] text-ink-2">{verdictHint[law.verdict][lang]}</p>
-      </div>
-      <div class="border-t border-rule py-4 md:border-l md:border-t-0 md:pl-8">
-        <p class="label text-[0.92rem]">{t(lang, 'evidence')}</p>
-        <p class="mt-1.5"><EvidenceMeter level={law.evidence} lang={lang} size="lg" /></p>
-        <p class="mt-1 text-[0.9rem] text-ink-2">{evidenceHint[law.evidence][lang]}</p>
-        <p class="mt-1.5 text-[0.85rem] text-ink-3"><a href="#sources" class="hover:text-ink">{srcLine}</a> · <a href={href(lang, '/about/#grading')} class="hover:text-ink">{t(lang, 'howGraded')}</a></p>
-      </div>
-    </section>
+        <div class="mt-5 rounded-[4px] border border-rule" data-v={law.verdict}>
+          <p class="px-4 pt-3 text-[1.05rem]">
+            <Verdict verdict={law.verdict} lang={lang} />
+            <span class="ml-2 text-ink-2">{verdictHint[law.verdict][lang]}</span>
+          </p>
+          <p class="px-4 pb-3 pt-1 text-[0.92rem] text-ink-2">
+            {en ? 'Evidence: ' : '証拠の強さ：'}<b class="font-semibold text-ink">{evidenceLabel[law.evidence][lang]}</b>{en ? '. ' : '。'}{evidenceHint[law.evidence][lang]}{' '}
+            <a href="#sources">{srcLine}</a>
+          </p>
+        </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_17rem] [&>*]:min-w-0">
-      <div class="max-w-[46rem]">
-        <p class="label text-[0.92rem]">{t(lang, 'inOneLine')}</p>
-        <p class="pretty mt-1 text-[1.18rem] leading-relaxed">{law.text.summary}</p>
-        <dl class="mt-4 border-t border-rule text-[0.98rem]">
-          <div class="grid grid-cols-[1.2rem_1fr] gap-x-2 border-b border-rule py-2.5">
-            <dt><span aria-hidden="true" class="text-ink">✓</span><span class="sr-only">{t(lang, 'whatHolds')}</span></dt>
-            <dd><span class="label mr-1.5" aria-hidden="true">{t(lang, 'whatHolds')}</span>{law.text.holds}</dd>
-          </div>
-          <div class="grid grid-cols-[1.2rem_1fr] gap-x-2 border-b border-rule py-2.5">
-            <dt><span aria-hidden="true" class="text-accent">✕</span><span class="sr-only">{t(lang, 'whatFails')}</span></dt>
-            <dd><span class="label mr-1.5" aria-hidden="true">{t(lang, 'whatFails')}</span>{law.text.fails}</dd>
-          </div>
+        {law.text.phrase !== law.text.title && (
+          <p class="mt-5 text-[1.05rem]">
+            <span class="font-semibold">{en ? 'The popular version: ' : 'よく言われる形：'}</span>{en ? `“${law.text.phrase}”` : `「${law.text.phrase}」`}
+          </p>
+        )}
+        <p class="pretty mt-3 text-[1.05rem]">{law.text.summary}</p>
+        <table class="mt-4 w-full border-collapse text-[0.97rem]">
+          <tbody>
+            <tr class="border-t border-rule">
+              <th scope="row" class="w-[7.5rem] py-2 pr-3 text-left align-top font-semibold">{t(lang, 'whatHolds')}</th>
+              <td class="py-2">{law.text.holds}</td>
+            </tr>
+            <tr class="border-y border-rule">
+              <th scope="row" class="py-2 pr-3 text-left align-top font-semibold">{t(lang, 'whatFails')}</th>
+              <td class="py-2">{law.text.fails}</td>
+            </tr>
+          </tbody>
+        </table>
+      </header>
+      <aside class="self-start rounded-[4px] lg:col-start-2 lg:row-span-2 lg:row-start-1 border border-rule bg-paper-2 p-3 text-[0.9rem]" aria-label={en ? 'Facts' : '基本情報'}>
+        {figure && (
+          <figure class="mx-auto mb-3 max-w-[15rem] lg:max-w-none">
+            <Figure slug={law.slug} title={law.text.title} lang={lang} class="aspect-square w-full text-5xl" eager />
+            <figcaption class="mt-1.5 text-[0.8rem] leading-snug text-ink-3">{en ? figure.subject : figure.subject_ja}</figcaption>
+          </figure>
+        )}
+        <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5">
+          <dt class="font-semibold">{t(lang, 'verdict')}</dt><dd><Verdict verdict={law.verdict} lang={lang} /></dd>
+          <dt class="font-semibold">{t(lang, 'evidence')}</dt><dd>{evidenceLabel[law.evidence][lang]}</dd>
+          <dt class="font-semibold">{t(lang, 'firstSeen')}</dt><dd>{yearLabel(law, lang)}</dd>
+          <dt class="font-semibold">{en ? 'Credited to' : '提唱者'}</dt><dd>{law.text.who}</dd>
+          <dt class="font-semibold">{t(lang, 'where')}</dt><dd class="text-ink-2">{law.text.where}</dd>
+          <dt class="font-semibold">{en ? 'Attribution' : '出典の確認'}</dt><dd class:list={[law.attribution.status === 'misattributed' && 'text-accent']}>{attributionLabel[law.attribution.status][lang]}</dd>
+          <dt class="font-semibold">{t(lang, 'kind')}</dt><dd>{kindLabel[law.kind][lang]}</dd>
+          <dt class="font-semibold">{t(lang, 'field')}</dt><dd>{fieldLabel[law.field][lang]}</dd>
+          <dt class="font-semibold">{en ? 'Reviewed' : '最終確認'}</dt><dd>{fmtDate(law.reviewed)}</dd>
         </dl>
-      </div>
-      <aside>
-        <dl class="text-[0.92rem]">
-          <div class="border-b border-rule pb-2.5">
-            <dt class="label">{t(lang, 'firstSeen')}</dt>
-            <dd class="mt-0.5">{yearLabel(law, lang)}</dd>
-          </div>
-          <div class="border-b border-rule py-2.5">
-            <dt class="label">{t(lang, 'where')}</dt>
-            <dd class="mt-0.5 text-ink-2">{law.text.where}</dd>
-          </div>
-          <div class="border-b border-rule py-2.5">
-            <dt class="label">{t(lang, 'kind')}</dt>
-            <dd class="mt-0.5">{kindLabel[law.kind][lang]}</dd>
-          </div>
-          <div class="border-b border-rule py-2.5">
-            <dt class="label">{t(lang, 'field')}</dt>
-            <dd class="mt-0.5">{fieldLabel[law.field][lang]}</dd>
-          </div>
-        </dl>
-        {law.text.note && <p class="mt-2.5 text-[0.85rem] text-ink-3">{law.text.note}</p>}
+        {law.text.note && <p class="mt-2.5 border-t border-rule pt-2 text-[0.82rem] text-ink-2">{law.text.note}</p>}
+        <p class="mt-2.5 border-t border-rule pt-2 text-[0.85rem]"><a href={href(lang, '/about/#grading')}>{t(lang, 'howGraded')}</a></p>
       </aside>
-    </div>
 
-    <!-- body -->
-    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-14 [&>*]:min-w-0">
-      <aside class="hidden lg:block">
-        <nav class="sticky top-6 text-[0.9rem]" aria-label={t(lang, 'onThisPage')}>
-          <p class="label border-b border-ink pb-1">{t(lang, 'onThisPage')}</p>
-          <ol id="toc">
-            {law.sections.map((s, i) => (
-              <li class="border-b border-rule"><a href={`#${s.id}`} class="flex gap-2 py-1.5 no-underline text-ink-2 hover:text-ink" data-toc={s.id}><span class="num w-5 text-[0.78rem] leading-6 text-ink-3">{i + 1}</span>{s.title}</a></li>
-            ))}
-            <li class="border-b border-rule"><a href="#sources" class="flex gap-2 py-1.5 no-underline text-ink-2 hover:text-ink" data-toc="sources"><span class="num w-5 text-[0.78rem] leading-6 text-ink-3">§</span>{t(lang, 'sources')}</a></li>
+      <div class="max-w-[46rem] lg:col-start-1 lg:row-start-2">
+        <nav class="mb-8 inline-block rounded-[4px] border border-rule bg-paper-2 px-4 py-3 text-[0.92rem]" aria-label={t(lang, 'onThisPage')}>
+          <p class="font-semibold">{t(lang, 'onThisPage')}</p>
+          <ol id="toc" class="mt-1 list-decimal pl-5">
+            {law.sections.map((s) => <li><a href={`#${s.id}`} data-toc={s.id}>{s.title}</a></li>)}
+            <li><a href="#sources" data-toc="sources">{t(lang, 'sources')}</a></li>
           </ol>
-          <a href={href(lang, `/compare/?l=${[law.slug, compareWith].filter(Boolean).join(',')}`)} class="mt-4 inline-block text-ink-2 hover:text-ink">{t(lang, 'compareThis')} →</a>
+          <p class="mt-2"><a href={href(lang, `/compare/?l=${[law.slug, compareWith].filter(Boolean).join(',')}`)}>{t(lang, 'compareThis')}</a></p>
         </nav>
-      </aside>
-
-      <div class="max-w-[46rem]">
-        {law.sections.map((s, i) => (
-          <section id={s.id} class="scroll-mt-6 border-t border-rule py-7 first:border-t-0 first:pt-0">
-            <h2 class="mb-3 flex items-baseline gap-3">
-              <span class="num text-[0.85rem] text-ink-3">{i + 1}</span>
-              <span class="head text-[1.5rem]">{s.title}</span>
-            </h2>
+        {law.sections.map((s) => (
+          <section id={s.id} class="scroll-mt-6 pb-6">
+            <h2 class="head mb-2 border-b border-rule pb-1 text-[1.35rem]">{s.title}</h2>
             <div class="prose-law" set:html={s.html} />
           </section>
         ))}
 
         {(related.length > 0 || law.hammurabi.length > 0) && (
-          <section class="rule-heavy mt-6 pt-2" aria-labelledby="rel-h">
-            <h2 id="rel-h" class="label text-[0.95rem]">{t(lang, 'seeAlso')}</h2>
+          <section class="mt-6" aria-labelledby="rel-h">
+            <h2 id="rel-h" class="head mb-2 border-b border-rule pb-1 text-[1.35rem]">{t(lang, 'seeAlso')}</h2>
             <ul>
               {related.map((r) => (
                 <li class="border-b border-rule">
-                  <p class="pt-3 text-[0.82rem] italic text-ink-3">{relationLabel[r.rel][lang]}</p>
+                  <p class="pt-3 text-[0.85rem] text-ink-3">{relationLabel[r.rel][lang]}</p>
                   <div class="-mt-2"><LawCard law={r.law} lang={lang} compact /></div>
                 </li>
               ))}
               {law.hammurabi.map((h) => (
                 <li class="border-b border-rule py-3">
-                  <p class="text-[0.82rem] italic text-ink-3">{t(lang, 'hammurabi')}</p>
-                  <a href={hammurabiHref(lang, h.slug)} class="head text-[1.1rem]">{hTitles.get(h.slug)}<span class="sr-only"> (Hammurabi)</span> ↗</a>
+                  <p class="text-[0.85rem] text-ink-3">{t(lang, 'hammurabi')}</p>
+                  <a href={hammurabiHref(lang, h.slug)} class="font-semibold">{hTitles.get(h.slug)}<span class="sr-only"> (Hammurabi)</span></a>
                   <p class="mt-0.5 text-[0.92rem] text-ink-2">{law.hammurabiNotes[h.slug]}</p>
                 </li>
               ))}
@@ -177,17 +154,17 @@ const citeBib = `@misc{businesslaws-${law.slug},
           </section>
         )}
 
-        <section id="sources" class="rule-heavy mt-12 scroll-mt-6 pt-2" aria-labelledby="src-h">
-          <h2 id="src-h" class="label text-[0.95rem]">{t(lang, 'sources')}</h2>
+        <section id="sources" class="mt-10 scroll-mt-6" aria-labelledby="src-h">
+          <h2 id="src-h" class="head mb-1 border-b border-rule pb-1 text-[1.35rem]">{t(lang, 'sources')}</h2>
           <ol class="mt-2">
             {law.orderedSources.map((s) => (
-              <li id={`src-${s.id}`} class="source-row grid grid-cols-[2.6rem_1fr] gap-2 border-b border-rule py-2.5">
-                <a href={`#ref-${s.id}`} class="num pt-0.5 text-[0.9rem] text-accent no-underline hover:underline" aria-label={en ? `Back to citation ${s.n}` : `本文の ${s.n} に戻る`}>{s.n}<span aria-hidden="true">↩</span></a>
+              <li id={`src-${s.id}`} class="source-row grid grid-cols-[2.6rem_1fr] gap-2 py-1.5">
+                <a href={`#ref-${s.id}`} class="num pt-0.5 text-[0.9rem] no-underline hover:underline" aria-label={en ? `Back to citation ${s.n}` : `本文の ${s.n} に戻る`}>{s.n}<span aria-hidden="true">↩</span></a>
                 <div class="src-body min-w-0 text-[0.95rem]">
                   <a href={s.url} class="break-words" lang={/[\u3040-\u30ff\u4e00-\u9fff]/.test(s.title) ? 'ja' : 'en'}>{s.title}</a>
                   <p class="mt-0.5 text-[0.84rem] text-ink-3">
                     {[s.author, s.year, s.publisher].filter(Boolean).join(', ')}
-                    <span class:list={['ml-2 italic', s.kind === 'critique' ? 'text-accent' : '']}>{sourceKindLabel[s.kind][lang]}</span>
+                    <span class:list={['ml-2', s.kind === 'critique' ? 'font-semibold text-accent' : '']}>({sourceKindLabel[s.kind][lang]})</span>
                     <span class="ml-2 whitespace-nowrap">{t(lang, 'accessed')} <span class="num">{s.accessed}</span></span>
                   </p>
                 </div>
@@ -196,8 +173,8 @@ const citeBib = `@misc{businesslaws-${law.slug},
           </ol>
           <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.88rem] text-ink-3">
             <span>{t(lang, 'reviewed')}: {fmtDate(law.reviewed)}</span>
-            {figure && <span>{t(lang, 'picture')}: <a href={figure.page} class="hover:text-ink">{figure.author ?? 'Wikimedia Commons'}</a>{figure.license && <>, {figure.license_url ? <a href={figure.license_url} class="hover:text-ink">{figure.license}</a> : figure.license}</>}</span>}
-            <a href={`${REPO}/blob/main/content/laws/${lang}/${law.slug}.md`} class="hover:text-ink">{en ? 'Suggest a correction' : '修正を提案する'} ↗</a>
+            {figure && <span>{t(lang, 'picture')}: <a href={figure.page}>{figure.author ?? 'Wikimedia Commons'}</a>{figure.license && <>, {figure.license_url ? <a href={figure.license_url}>{figure.license}</a> : figure.license}</>}</span>}
+            <a href={`${REPO}/blob/main/content/laws/${lang}/${law.slug}.md`} >{en ? 'Suggest a correction on GitHub' : 'GitHub で修正を提案する'}</a>
           </p>
           <details class="cite-box mt-6 border-t border-rule pt-3 text-[0.92rem]">
             <summary class="tap cursor-pointer text-ink-2 hover:text-ink">{t(lang, 'citeThis')}</summary>
@@ -218,7 +195,7 @@ const citeBib = `@misc{businesslaws-${law.slug},
       </div>
     </div>
   </article>
-  <div id="cite-pop" role="note" class="fixed z-50 hidden max-w-[22rem] border border-ink bg-paper px-3 py-2 text-left text-[0.88rem] leading-snug"></div>
+  <div id="cite-pop" role="note" class="fixed z-50 hidden max-w-[22rem] rounded-[4px] border border-rule bg-paper px-3 py-2 shadow-md text-left text-[0.88rem] leading-snug"></div>
   <script>
     // hovering or focusing a citation number shows its source, like a sidenote
     const pop = document.getElementById('cite-pop')!;

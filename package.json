@@ -4,8 +4,8 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "node scripts/latin-fonts.mjs && astro dev",
-    "build": "node scripts/latin-fonts.mjs && astro build && node scripts/subset-fonts.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
     "validate": "node --import tsx scripts/validate.ts",
@@ -15,7 +15,6 @@
     "hammurabi": "node scripts/sync-hammurabi.mjs",
     "hammurabi:check": "node scripts/sync-hammurabi.mjs --check",
     "figures": "node scripts/fetch-figures.mjs",
-    "fonts": "node scripts/latin-fonts.mjs && node scripts/subset-fonts.mjs",
     "e2e": "node tests/e2e.mjs"
   },
   "dependencies": {
@@ -26,10 +25,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "node-html-parser": "^9.0.22",
     "playwright": "^1.66.0",
     "sharp": "^0.35.6",
-    "subset-font": "^2.10.0",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "yaml": "^2.9.1"
