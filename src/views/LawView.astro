@@ -120,7 +120,7 @@ const citeBib = `@misc{businesslaws-${law.slug},
       <div class="max-w-[46rem] lg:col-start-1 lg:row-start-2">
         <nav class="mb-8 inline-block rounded-[4px] border border-rule bg-paper-2 px-4 py-3 text-[0.92rem]" aria-label={t(lang, 'onThisPage')}>
           <p class="font-semibold">{t(lang, 'onThisPage')}</p>
-          <ol id="toc" class="mt-1 list-decimal pl-5">
+          <ol id="toc" class="mt-1 list-decimal pl-5 [&_a]:inline-block [&_a]:py-1">
             {law.sections.map((s) => <li><a href={`#${s.id}`} data-toc={s.id}>{s.title}</a></li>)}
             <li><a href="#sources" data-toc="sources">{t(lang, 'sources')}</a></li>
           </ol>
@@ -162,10 +162,10 @@ const citeBib = `@misc{businesslaws-${law.slug},
                 <a href={`#ref-${s.id}`} class="num pt-0.5 text-[0.9rem] no-underline hover:underline" aria-label={en ? `Back to citation ${s.n}` : `本文の ${s.n} に戻る`}>{s.n}<span aria-hidden="true">↩</span></a>
                 <div class="src-body min-w-0 text-[0.95rem]">
                   <a href={s.url} class="break-words" lang={/[\u3040-\u30ff\u4e00-\u9fff]/.test(s.title) ? 'ja' : 'en'}>{s.title}</a>
-                  <p class="mt-0.5 text-[0.84rem] text-ink-3">
+                  <p class="flex flex-wrap gap-x-2 mt-0.5 text-[0.84rem] text-ink-3">
                     {[s.author, s.year, s.publisher].filter(Boolean).join(', ')}
-                    <span class:list={['ml-2', s.kind === 'critique' ? 'font-semibold text-accent' : '']}>({sourceKindLabel[s.kind][lang]})</span>
-                    <span class="ml-2 whitespace-nowrap">{t(lang, 'accessed')} <span class="num">{s.accessed}</span></span>
+                    <span class:list={[s.kind === 'critique' ? 'font-semibold text-accent' : '']}>({sourceKindLabel[s.kind][lang]})</span>
+                    <span class="whitespace-nowrap">{t(lang, 'accessed')} <span class="num">{s.accessed}</span></span>
                   </p>
                 </div>
               </li>
@@ -233,6 +233,26 @@ const citeBib = `@misc{businesslaws-${law.slug},
       a.addEventListener('focus', () => show(a));
       a.addEventListener('mouseleave', hideSoon);
       a.addEventListener('blur', hideSoon);
+    });
+    // on a touch screen there is no hover: the first tap shows the source here, a second tap on the same number jumps to the list
+    let tapShowing: HTMLElement | null = null;
+    let touchDown: HTMLElement | null = null;
+    document.querySelectorAll<HTMLElement>('.prose-law .cite').forEach((a) => {
+      a.addEventListener('pointerdown', (e) => {
+        touchDown = e.pointerType === 'mouse' ? null : a;
+        tapShowing = touchDown && current === a && !pop.classList.contains('hidden') ? a : null;
+      });
+      a.addEventListener('click', (e) => {
+        const touched = touchDown === a;
+        touchDown = null;
+        if (!touched || tapShowing === a) return;
+        e.preventDefault();
+        show(a);
+      });
+    });
+    addEventListener('pointerdown', (e) => {
+      const t = e.target as Element;
+      if (!pop.classList.contains('hidden') && !pop.contains(t) && !t.closest('.cite')) hide();
     });
     pop.addEventListener('mouseenter', () => clearTimeout(closeTimer));
     pop.addEventListener('mouseleave', hideSoon);

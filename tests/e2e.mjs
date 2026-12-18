@@ -88,14 +88,38 @@ while (queue.length) {
 }
 ok(bad.length === 0, `internal links: ${seen.size} pages, broken ${bad.length} ${bad.join(' ')}`);
 
-// mobile overflow
-const m = await browser.newPage({ viewport: { width: 390, height: 844 } });
-const over = [];
-for (const p of ['/', '/ja/', '/laws/', '/ja/laws/', '/laws/hawthorne-effect/', '/ja/laws/sell-shovels/', '/compare/?l=anchoring,framing-effect', '/ja/compare/?l=anchoring,framing-effect,peak-end-rule', '/timeline/', '/ja/timeline/', '/glossary/', '/ja/about/', '/about/']) {
-  await m.goto(B + p);
-  const w = await m.evaluate(() => document.documentElement.scrollWidth);
-  if (w > 390) over.push(`${p}=${w}`);
+// phones: no page scrolls sideways at 390px or 320px
+for (const width of [390, 320]) {
+  const m = await browser.newPage({ viewport: { width, height: 800 } });
+  const over = [];
+  for (const u of [...seen, `${B}/compare/?l=anchoring,framing-effect`, `${B}/ja/compare/?l=anchoring,framing-effect,peak-end-rule`]) {
+    await m.goto(u);
+    const w = await m.evaluate(() => document.documentElement.scrollWidth);
+    if (w > width) over.push(`${u.replace(B, '')}=${w}`);
+  }
+  ok(over.length === 0, `mobile overflow at ${width}px: ${over.slice(0, 5).join(' ') || 'none'}`);
+  await m.close();
 }
-ok(over.length === 0, `mobile overflow at 390px: ${over.join(' ') || 'none'}`);
+
+// touch: the first tap on a citation shows the source in place, a second tap jumps to the list
+const tctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+const tp = await tctx.newPage();
+await tp.goto(`${B}/laws/anchoring/`);
+const tc = tp.locator('.prose-law .cite').first();
+await tc.scrollIntoViewIfNeeded();
+await tc.tap();
+await tp.waitForTimeout(300);
+ok((await tp.locator('#cite-pop').isVisible()) && (await tp.evaluate(() => location.hash)) === '', 'touch: first tap on a citation shows the popover');
+await tc.tap();
+await tp.waitForURL(/#src-/);
+ok(true, 'touch: second tap jumps to the source');
+let tw = true;
+for (const u of [`${B}/laws/anchoring/`, `${B}/ja/laws/anchoring/`]) {
+  await tp.goto(u);
+  tw &&= await tp.evaluate(() => [...document.querySelectorAll('.prose-law .cite')].map((a) => a.getBoundingClientRect()).every((r) => r.width >= 24 && r.height >= 24));
+}
+ok(tw, 'touch: citation targets at least 24px (en, ja)');
+ok(await tp.evaluate(() => !!document.getElementById('search-open').getAttribute('aria-label')), 'touch: search button has a name');
+await tctx.close();
 ok(errors.length === 0, `console errors: ${errors.length} ${errors.slice(0, 3).join(' | ')}`);
 await browser.close();

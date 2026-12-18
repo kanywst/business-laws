@@ -366,14 +366,6 @@ html:lang(ja) .prose-law em {
   margin-left: 0.08em;
   white-space: nowrap;
 }
-.cites::before {
-  content: '[';
-  color: var(--ink-3);
-}
-.cites::after {
-  content: ']';
-  color: var(--ink-3);
-}
 .nobr {
   white-space: nowrap;
 }
@@ -383,10 +375,11 @@ html:lang(ja) .prose-law em {
   text-decoration: none !important;
   padding: 0 0.04em;
 }
-.cite + .cite::before {
-  content: ',';
-  color: var(--ink-3);
-  margin-right: 0.06em;
+.cite::before {
+  content: '[';
+}
+.cite::after {
+  content: ']';
 }
 .cite:hover,
 .cite:focus-visible {
@@ -508,9 +501,19 @@ details.cite-box[open] > summary::before {
     display: inline-flex;
     align-items: center;
   }
-  .cite {
-    padding: 0.6em 0.3em;
-    margin: -0.6em -0.1em;
+  /* about 24px wide and tall, so [2][3] are two separate targets */
+  .cite,
+  .prose-law a.cite {
+    padding: 0.6em 0.4em;
+    margin: -0.6em 0;
+  }
+  .cite:first-child,
+  .prose-law a.cite:first-child {
+    margin-left: -0.4em;
+  }
+  .cite:last-child,
+  .prose-law a.cite:last-child {
+    margin-right: -0.4em;
   }
 }
 

@@ -50,10 +50,10 @@ const laws = new Map((await getLaws(lang)).map((l) => [l.slug, l]));
                   <span class="num text-ink-3">{s.n}</span>
                   <div class="min-w-0">
                     <a href={s.url} class="break-words">{s.title}</a>
-                    <p class="mt-0.5 text-[0.82rem] text-ink-3">
+                    <p class="flex flex-wrap gap-x-2 mt-0.5 text-[0.82rem] text-ink-3">
                       {[s.author, s.year].filter(Boolean).join(', ')}
-                      <span class="ml-2">{sourceKindLabel[s.kind][lang]}</span>
-                      <span class="ml-2 whitespace-nowrap">{t(lang, 'accessed')} <span class="num">{s.accessed}</span></span>
+                      <span>{sourceKindLabel[s.kind][lang]}</span>
+                      <span class="whitespace-nowrap">{t(lang, 'accessed')} <span class="num">{s.accessed}</span></span>
                     </p>
                   </div>
                 </li>
