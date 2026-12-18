@@ -45,7 +45,7 @@ sources:
     author: Scott Adams
     year: 1996
     publisher: HarperBusiness
-    url: https://archive.org/details/dilbertprinciple00adam
+    url: https://archive.org/details/dilbertprinciple00adam_0
     accessed: 2026-12-18
     kind: primary
   - id: enwiki-dilbert
