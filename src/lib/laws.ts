@@ -13,6 +13,8 @@ export interface Law extends LawEn {
   lang: Lang;
   text: {
     title: string;
+    /** what the title sorts by: English without a leading article, Japanese by its reading */
+    sortKey: string;
     aliases: string[];
     phrase: string;
     summary: string;
@@ -34,7 +36,7 @@ export const domainOrder = [...DOMAINS];
 
 const SECTION_IDS = ['origin', 'mechanism', 'in-practice', 'where-it-breaks', 'evidence'];
 
-function citeHtml(ids: string[], order: Map<string, number>, seen: Set<string>) {
+function citeHtml(ids: string[], order: Map<string, number>, seen: Set<string>, lang: Lang) {
   const links = ids
     .map((id) => {
       const n = order.get(id);
@@ -42,26 +44,48 @@ function citeHtml(ids: string[], order: Map<string, number>, seen: Set<string>) 
       // the first citation of each source gets an id so the source list can link back to it
       const anchor = seen.has(id) ? '' : ` id="ref-${id}"`;
       seen.add(id);
-      return `<a href="#src-${id}"${anchor} class="cite" data-src="${id}" aria-label="source ${n}">${n}</a>`;
+      return `<a href="#src-${id}"${anchor} class="cite" data-src="${id}" aria-label="${lang === 'ja' ? `出典 ${n}` : `source ${n}`}">${n}</a>`;
     })
     .join('');
   return `<sup class="cites">${links}</sup>`;
 }
 
+const ids = (g: string) =>
+  g
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
 /** Split rendered HTML on h2s and turn {{id}} tokens into numbered citations. */
-function sectionize(html: string, lang: Lang, order: Map<string, number>): Section[] {
+function sectionize(html: string, lang: Lang, order: Map<string, number>, where: string): Section[] {
   // assign numbers in order of first appearance across the whole body
   for (const m of html.matchAll(/\{\{([a-z0-9,\s-]+)\}\}/g)) {
-    for (const id of m[1].split(',').map((s) => s.trim())) if (!order.has(id)) order.set(id, order.size + 1);
+    for (const id of ids(m[1])) if (!order.has(id)) order.set(id, order.size + 1);
   }
   const seen = new Set<string>();
-  const withCites = html.replace(/\s+(\{\{)/g, '$1').replace(/\{\{([a-z0-9,\s-]+)\}\}/g, (_, g: string) =>
-    citeHtml(g.split(',').map((s) => s.trim()), order, seen),
-  );
-  const parts = withCites.split(/<h2[^>]*>[\s\S]*?<\/h2>/);
+  // One pass, in document order, so the first citation of each source gets its
+  // back-link anchor. A citation is kept on the same line as the character before
+  // it and any closing punctuation after it, so a superscript never starts a line.
+  const withCites = html
+    .replace(/\s+(\{\{)/g, '$1')
+    .replace(/([^\s<>]?)\{\{([a-z0-9,\s-]+)\}\}([。、，．」』）)\].,;:!?]*)/g, (_, before: string, g: string, after: string) => {
+      const sup = citeHtml(ids(g), order, seen, lang);
+      return before ? `<span class="nobr">${before}${sup}${after}</span>` : `${sup}${after}`;
+    });
+  const heads = [...withCites.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => plain(m[1]).trim());
   const titles = SECTIONS[lang];
+  // the validator checks the Markdown; this checks what the renderer actually produced
+  // (a stray "---" under a paragraph, for example, turns it into an extra h2)
+  if (JSON.stringify(heads) !== JSON.stringify(titles)) {
+    throw new Error(`${where}: rendered sections are [${heads.join(', ')}], expected [${titles.join(', ')}]`);
+  }
+  const parts = withCites.split(/<h2[^>]*>[\s\S]*?<\/h2>/);
+  if (plain(parts[0]).trim()) throw new Error(`${where}: text before the first section heading`);
   return parts.slice(1).map((p, i) => ({ id: SECTION_IDS[i], title: titles[i], html: p.trim() }));
 }
+
+/** Name order for laws, the same in every list. */
+export const byName = (a: Law, b: Law) => a.text.sortKey.localeCompare(b.text.sortKey, a.lang);
 
 let cache: Record<Lang, Law[]> | null = null;
 
@@ -77,7 +101,7 @@ export async function getLaws(lang: Lang): Promise<Law[]> {
           if (!j) throw new Error(`missing ja for ${e.id}`);
           const src = l === 'en' ? e : j;
           const order = new Map<string, number>();
-          const sections = sectionize(src.rendered?.html ?? '', l, order);
+          const sections = sectionize(src.rendered?.html ?? '', l, order, `content/laws/${l}/${e.id}.md`);
           const byId = new Map(e.data.sources.map((s) => [s.id, s]));
           const orderedSources = [...order.entries()]
             .filter(([id]) => byId.has(id))
@@ -86,6 +110,7 @@ export async function getLaws(lang: Lang): Promise<Law[]> {
             l === 'en'
               ? {
                   title: e.data.title,
+                  sortKey: e.data.title.replace(/^(the|a|an)\s+/i, ''),
                   aliases: e.data.aliases,
                   phrase: e.data.phrase,
                   summary: e.data.summary,
@@ -97,6 +122,7 @@ export async function getLaws(lang: Lang): Promise<Law[]> {
                 }
               : {
                   title: j.data.title,
+                  sortKey: j.data.yomi,
                   aliases: j.data.aliases,
                   phrase: j.data.phrase,
                   summary: j.data.summary,
@@ -111,7 +137,7 @@ export async function getLaws(lang: Lang): Promise<Law[]> {
           const first = l === 'ja' ? { ...e.data.first, label: j.data.first_label } : e.data.first;
           return { ...e.data, first, slug: e.id, lang: l, text, hammurabiNotes, sections, citeOrder: order, orderedSources };
         })
-        .sort((a, b) => a.text.title.localeCompare(b.text.title, l));
+        .sort((a, b) => byName(a, b));
     cache = { en: build('en'), ja: build('ja') };
   }
   return cache[lang];
@@ -160,13 +186,11 @@ export async function getGlossary(lang: Lang): Promise<GlossaryEntry[]> {
       const order = new Map<string, number>();
       const raw = (src.rendered?.html ?? '').replace(/\s+(\{\{)/g, '$1');
       for (const m of raw.matchAll(/\{\{([a-z0-9,\s-]+)\}\}/g)) {
-        for (const id of m[1].split(',').map((s) => s.trim())) if (!order.has(id)) order.set(id, order.size + 1);
+        for (const id of ids(m[1])) if (!order.has(id)) order.set(id, order.size + 1);
       }
       const html = raw.replace(/\{\{([a-z0-9,\s-]+)\}\}/g, (_, g: string) =>
-        `<sup class="cites">${g
-          .split(',')
-          .map((s) => s.trim())
-          .map((id) => `<a href="#g-${e.id}-${id}" class="cite">${order.get(id)}</a>`)
+        `<sup class="cites">${ids(g)
+          .map((id) => `<a href="#g-${e.id}-${id}" class="cite" aria-label="${lang === 'ja' ? '出典' : 'source'} ${order.get(id)}">${order.get(id)}</a>`)
           .join('')}</sup>`,
       );
       const byId = new Map(e.data.sources.map((s) => [s.id, s]));

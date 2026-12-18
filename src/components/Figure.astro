@@ -8,10 +8,10 @@ const alt = f ? (lang === 'ja' ? f.subject_ja : f.subject) : '';
 // Without a picture, show the law's first letter rather than an invented icon.
 const initial = [...title.replace(/^(the|a)\s+/i, '')][0] ?? '';
 ---
-<div class:list={['figure', cls]} data-kind={f?.kind ?? 'none'} data-fit={f?.fit}>
+<div class:list={['figure', cls]} data-kind={f?.kind ?? 'none'} data-fit={f?.fit} title={alt || undefined}>
   {f ? (
     <img src={f.src} alt={alt} width="320" height="320" loading={eager ? 'eager' : 'lazy'} decoding="async" style={f.focus === 'top' ? 'object-position:50% 18%' : undefined} />
   ) : (
-    <span class="initial" aria-hidden="true">{initial}</span>
+    <span class="initial text-[1.6em]" aria-hidden="true">{initial}</span>
   )}
 </div>

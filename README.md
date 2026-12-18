@@ -46,7 +46,8 @@ npm run validate   # schema, en/ja parity, citations, Hammurabi overlap
 npm run map        # redraw the image above
 npm run figures    # fetch pictures listed in data/figures.json
 npm run og         # render share cards
-npm run dev
+npm run build      # fonts, the site into dist/, then the Japanese heading font cut to the characters used
+npm run dev        # Japanese headings use the system Mincho here; their subset exists only after a build
 ```
 
 ## License

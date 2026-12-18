@@ -1,0 +1,24 @@
+---
+// The five verdict marks drawn as SVG, so they share one size and weight
+// (the Unicode circles come from different fallback fonts at different sizes).
+import type { VERDICTS } from '../schema';
+interface Props { verdict: (typeof VERDICTS)[number]; class?: string }
+const { verdict, class: cls = '' } = Astro.props;
+---
+<svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" class:list={['inline-block shrink-0', cls]} style="vertical-align:-0.1em">
+  {verdict === 'holds' && <circle cx="8" cy="8" r="6.5" fill="currentColor" />}
+  {verdict === 'partly' && (
+    <>
+      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M8 1.5a6.5 6.5 0 0 0 0 13Z" fill="currentColor" />
+    </>
+  )}
+  {verdict === 'overstated' && (
+    <>
+      <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <path d="M8 8V1.5A6.5 6.5 0 0 1 14.5 8Z" fill="currentColor" />
+    </>
+  )}
+  {verdict === 'myth' && <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" />}
+  {verdict === 'untested' && <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2" />}
+</svg>

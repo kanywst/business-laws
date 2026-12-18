@@ -4,32 +4,31 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "node scripts/latin-fonts.mjs && astro dev",
+    "build": "node scripts/latin-fonts.mjs && astro build && node scripts/subset-fonts.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "validate": "node --import tsx scripts/validate.ts",
     "map": "node --import tsx scripts/build-map.ts",
     "map:check": "node --import tsx scripts/build-map.ts --check",
-    "og": "node scripts/og.mjs",
+    "og": "node --import tsx scripts/og.mjs",
     "hammurabi": "node scripts/sync-hammurabi.mjs",
     "hammurabi:check": "node scripts/sync-hammurabi.mjs --check",
-    "figures": "node scripts/fetch-figures.mjs"
+    "figures": "node scripts/fetch-figures.mjs",
+    "fonts": "node scripts/latin-fonts.mjs && node scripts/subset-fonts.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
-    "@fontsource/zen-kaku-gothic-new": "^5.3.2",
-    "@fontsource/zen-old-mincho": "^5.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "node-html-parser": "^9.0.22",
     "playwright": "^1.66.0",
     "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "yaml": "^2.9.1"

@@ -1,5 +1,5 @@
 import type { Lang } from '../i18n';
-import { domainShort } from '../i18n';
+import { domainShort, verdictLabel } from '../i18n';
 import { getLaws, plain } from './laws';
 
 export async function searchIndex(lang: Lang) {
@@ -17,6 +17,8 @@ export async function searchIndex(lang: Lang) {
       summary: l.text.summary,
       domain: l.domain,
       domainLabel: domainShort[l.domain][lang],
+      verdict: l.verdict,
+      verdictLabel: verdictLabel[l.verdict][lang],
       people: [l.text.who, l.attribution.who, ...l.sources.map((s) => s.author ?? '')].join(' '),
       text: l.sections.map((s) => plain(s.html)).join(' '),
     };

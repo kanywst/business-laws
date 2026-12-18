@@ -13,8 +13,9 @@ import {
   attributionLabel,
   type Lang,
 } from '../i18n';
+import { exclusionReason } from '../i18n';
 import { DOMAINS, KINDS, EVIDENCE, VERDICTS, ERAS, FIELDS, ATTRIBUTION_STATUS } from '../schema';
-import { getLaws } from '../lib/laws';
+import { getLaws, byName } from '../lib/laws';
 import { href, hammurabiHref, HAMMURABI, REPO } from '../lib/paths';
 import exclusions from '../../data/exclusions.json';
 import hammurabi from '../../data/hammurabi.json';
@@ -30,20 +31,13 @@ const kindHint: Record<(typeof KINDS)[number], { en: string; ja: string }> = {
   aphorism: { en: 'A saying or metaphor. It may still point at something real.', ja: '格言・比喩。何か本当のことを指している場合もある。' },
   theory: { en: 'A formal model or framework that makes predictions.', ja: '予測を立てる形式的なモデルや枠組み。' },
 };
-const reasons = {
-  hammurabi: { en: 'Already in Hammurabi', ja: 'Hammurabi に収録済み' },
-  engineering: { en: 'Engineering-specific', ja: 'エンジニアリング固有' },
-  'out-of-scope': { en: 'Outside business', ja: 'ビジネスの範囲外' },
-  merged: { en: 'Covered inside another entry', ja: '別の項目の中で扱う' },
-  deferred: { en: 'Candidate for a later round', ja: '次回以降の候補' },
-  'no-source': { en: 'No traceable source', ja: '出典をたどれない' },
-} as const;
+const reasons = exclusionReason;
 type Reason = keyof typeof reasons;
 const groups = (Object.keys(reasons) as Reason[])
   .map((r) => ({ r, items: exclusions.candidates.filter((c) => c.reason === r) }))
   .filter((g) => g.items.length);
 const lawTitle = new Map(laws.map((l) => [l.slug, l.text.title]));
-const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f).sort((a, b) => a.l.text.title.localeCompare(b.l.text.title, lang));
+const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f).sort((a, b) => byName(a.l, b.l));
 ---
 <Base lang={lang} title={t(lang, 'navAbout')} path="/about/">
   <div class="mx-auto max-w-[1180px] px-4 pt-8 sm:px-6">
@@ -130,25 +124,26 @@ const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f
       <div class="mt-6 space-y-6">
         {groups.map((g) => (
           <div>
-            <h3 class="label mb-1 text-[0.95rem]">{reasons[g.r][lang]} · {g.items.length}</h3>
-            <ul class="flex flex-wrap gap-x-1 gap-y-1 text-[0.95rem] [&>li:not(:last-child)]:after:content-[',_'] [&>li:not(:last-child)]:after:text-ink-3">
+            <h3 class="label mb-1 text-[0.95rem]">{reasons[g.r][lang]} <span class="num">({g.items.length})</span></h3>
+            <dl class="border-t border-rule text-[0.95rem]">
               {g.items.map((c) => (
-                <li title={c.note ? c.note[lang] : undefined}>
-                  {c.hammurabi ? (
-                    <a href={hammurabiHref(lang, c.hammurabi)} class="hover:text-ink">{en ? c.en : c.ja}</a>
-                  ) : c.into ? (
-                    <a href={href(lang, `/laws/${c.into}/`)} class="hover:text-ink">{en ? c.en : c.ja}</a><span class="text-ink-3"> → {lawTitle.get(c.into)}</span>
-                  ) : (
-                    <span>{en ? c.en : c.ja}</span>
-                  )}
-                </li>
+                <div class="grid grid-cols-1 gap-x-6 border-b border-rule py-2 sm:grid-cols-[16rem_minmax(0,1fr)]">
+                  <dt>
+                    {c.hammurabi ? (
+                      <a href={hammurabiHref(lang, c.hammurabi)} class="hover:text-ink">{en ? c.en : c.ja}<span class="sr-only"> (Hammurabi)</span> ↗</a>
+                    ) : c.into ? (
+                      <a href={href(lang, `/laws/${c.into}/`)} class="hover:text-ink">{en ? c.en : c.ja}</a>
+                    ) : (
+                      <span>{en ? c.en : c.ja}</span>
+                    )}
+                  </dt>
+                  <dd class="text-[0.9rem] text-ink-2">
+                    {c.into && <span>{en ? 'Covered under ' : '収録先：'}<a href={href(lang, `/laws/${c.into}/`)}>{lawTitle.get(c.into)}</a>{c.note ? (en ? '. ' : '。') : ''}</span>}
+                    {c.note ? c.note[lang] : !c.into && <span class="text-ink-3">—</span>}
+                  </dd>
+                </div>
               ))}
-            </ul>
-            {g.items.some((c) => c.note) && (
-              <ul class="mt-2 space-y-1 text-sm text-ink-2">
-                {g.items.filter((c) => c.note).map((c) => <li><span class="font-semibold text-ink">{en ? c.en : c.ja}</span>: {c.note![lang]}</li>)}
-              </ul>
-            )}
+            </dl>
           </div>
         ))}
       </div>

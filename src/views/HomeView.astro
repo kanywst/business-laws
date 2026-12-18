@@ -4,7 +4,7 @@ import LawCard from '../components/LawCard.astro';
 import EvidenceMeter from '../components/EvidenceMeter.astro';
 import Verdict from '../components/Verdict.astro';
 import { t, domainLabel, verdictHint, type Lang } from '../i18n';
-import { getLaws, domainOrder, evidenceRank } from '../lib/laws';
+import { getLaws, domainOrder, evidenceRank, byName } from '../lib/laws';
 import { href } from '../lib/paths';
 import { VERDICTS, EVIDENCE } from '../schema';
 
@@ -14,7 +14,7 @@ const en = lang === 'en';
 const laws = await getLaws(lang);
 const byDomain = domainOrder.map((d) => ({
   domain: d,
-  laws: laws.filter((l) => l.domain === d).sort((a, b) => evidenceRank[b.evidence] - evidenceRank[a.evidence] || a.text.title.localeCompare(b.text.title, lang)),
+  laws: laws.filter((l) => l.domain === d).sort((a, b) => evidenceRank[b.evidence] - evidenceRank[a.evidence] || byName(a, b)),
 }));
 const counts = Object.fromEntries(VERDICTS.map((v) => [v, laws.filter((l) => l.verdict === v).length]));
 const latest = laws.map((l) => l.reviewed).sort().at(-1)!;
@@ -24,20 +24,20 @@ const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(en ? 'e
   <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
     <section class="grid grid-cols-1 gap-x-12 gap-y-8 pt-8 lg:grid-cols-[minmax(0,1fr)_20rem] [&>*]:min-w-0">
       <div>
-        <h1 class="head balance text-[clamp(1.9rem,4.2vw,3rem)]">
-          {en ? 'Gold-rush shovels, the 2‑6‑2 rule, the chasm: what each business law actually rests on.' : 'ツルハシ、2‑6‑2、キャズム。ビジネスの法則が、実際には何に支えられているか。'}
+        <h1 class:list={['head balance', en ? 'text-[clamp(1.9rem,4.2vw,3rem)]' : 'text-[clamp(1.6rem,3.3vw,2.35rem)]']}>
+          {en ? 'Sell the shovels, cross the chasm, anchor first: how much of each business law the evidence supports.' : 'ツルハシを売れ、キャズムを越えろ、先に数字を出せ。ビジネスの法則を、証拠がどこまで支えているか。'}
         </h1>
         <p class="pretty measure mt-5 text-[1.12rem] leading-relaxed text-ink-2">{t(lang, 'intro')}</p>
         <p class="mt-4 text-[0.88rem] text-ink-3">{laws.length} {t(lang, 'lawsCount')} · {en ? 'last reviewed' : '最終確認'} {fmt(latest)}</p>
       </div>
-      <aside aria-labelledby="tally-h" class="self-end">
+      <aside aria-labelledby="tally-h" class="self-start lg:pt-2">
         <h2 id="tally-h" class="label rule-heavy pt-2 text-[0.95rem]">{en ? 'How the popular versions fare' : '広まっている形は通用するか'}</h2>
         <table class="mt-1 w-full text-[0.95rem]">
           <tbody>
             {VERDICTS.map((v) => (
               <tr class="border-b border-rule" title={verdictHint[v][lang]}>
-                <td class="py-1.5"><a href={href(lang, `/laws/?verdict=${v}`)} class="no-underline hover:underline"><Verdict verdict={v} lang={lang} /></a></td>
-                <td class="num py-1.5 text-right text-[0.85rem]">{counts[v]}</td>
+                <td class="py-1.5">{counts[v] > 0 ? <a href={href(lang, `/laws/?verdict=${v}`)} class="tap no-underline hover:underline"><Verdict verdict={v} lang={lang} /></a> : <span class="text-ink-3"><Verdict verdict={v} lang={lang} tone={false} /></span>}</td>
+                <td class:list={['num py-1.5 text-right', counts[v] === 0 && 'text-ink-3']}>{counts[v]}</td>
               </tr>
             ))}
           </tbody>
@@ -52,14 +52,14 @@ const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(en ? 'e
           {EVIDENCE.map((e) => <EvidenceMeter level={e} lang={lang} size="sm" />)}
         </p>
       </div>
-      <p class="measure mt-2 text-[0.92rem] text-ink-3">{t(lang, 'mapIntro')}</p>
+      <p class="measure mt-2 text-[0.95rem] text-ink-3">{t(lang, 'mapIntro')}{en ? ' ' : ''}{en ? 'Within each domain, the strongest evidence comes first.' : '各領域の中は証拠の強い順。'}</p>
 
       {byDomain.map((d) => (
         <section data-domain={d.domain} class="mt-10" aria-labelledby={`dom-${d.domain}`}>
           <h3 id={`dom-${d.domain}`} class="flex items-baseline gap-2.5 border-b border-ink pb-1.5">
             <span class="dmark self-center" />
             <a href={href(lang, `/laws/?domain=${d.domain}`)} class="head text-[1.45rem] no-underline hover:underline">{domainLabel[d.domain][lang]}</a>
-            <span class="num ml-auto text-[0.8rem] text-ink-3">{d.laws.length}</span>
+            <span class="num ml-auto text-[0.9rem] text-ink-3">{d.laws.length}</span>
           </h3>
           <ul class="grid grid-cols-1 gap-x-10 md:grid-cols-2 [&>*]:min-w-0">
             {d.laws.map((l) => <li class="border-b border-rule"><LawCard law={l} lang={lang} showDomain={false} /></li>)}

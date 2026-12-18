@@ -34,7 +34,7 @@ export const evidenceLabel: Dict<(typeof EVIDENCE)[number]> = {
   strong: { en: 'Strong', ja: '強い' },
   moderate: { en: 'Moderate', ja: '中程度' },
   weak: { en: 'Weak', ja: '弱い' },
-  unverified: { en: 'Untested', ja: '未確認' },
+  unverified: { en: 'None found', ja: '証拠なし' },
 };
 
 export const evidenceHint: Dict<(typeof EVIDENCE)[number]> = {
@@ -49,7 +49,7 @@ export const verdictLabel: Dict<(typeof VERDICTS)[number]> = {
   partly: { en: 'Partly true', ja: '条件付きで本当' },
   overstated: { en: 'Overstated', ja: '言い過ぎ' },
   myth: { en: 'Mostly myth', ja: 'ほぼ俗説' },
-  untested: { en: 'Untested', ja: '検証されていない' },
+  untested: { en: 'Untested', ja: '未検証' },
 };
 
 export const verdictHint: Dict<(typeof VERDICTS)[number]> = {
@@ -82,9 +82,9 @@ export const attributionLabel: Dict<(typeof ATTRIBUTION_STATUS)[number]> = {
 };
 
 export const relationLabel: Dict<(typeof RELATIONS)[number]> = {
-  pair: { en: 'Two sides of a coin', ja: '対になる' },
+  pair: { en: 'Two sides of the same coin', ja: '表裏一体' },
   similar: { en: 'Similar', ja: '似ている' },
-  contradicts: { en: 'Pulls the other way', ja: '矛盾する' },
+  contradicts: { en: 'Pulls the other way', ja: '逆向きに働く' },
   refines: { en: 'Sharper version', ja: '精緻化した形' },
   mechanism: { en: 'Explains why', ja: '仕組みを説明する' },
 };
@@ -101,7 +101,7 @@ const ui = {
   siteName: { en: 'Business Laws', ja: 'Business Laws' },
   tagline: { en: 'How true is it?', ja: 'それ、どこまで本当？' },
   intro: {
-    en: 'The laws, rules and sayings people repeat about markets, organizations and decisions, each set beside where it came from, why it would happen, where it breaks and how good the evidence is.',
+    en: 'The laws, rules and sayings people repeat about markets, organizations and decisions, each set beside where it came from, why it might work, where it breaks and how good the evidence is.',
     ja: '市場・組織・意思決定についてよく語られる法則や格言を、由来・仕組み・限界・証拠の強さと並べて置く。',
   },
   navMap: { en: 'Index', ja: '索引' },
@@ -109,7 +109,7 @@ const ui = {
   navCompare: { en: 'Compare', ja: '比較' },
   navTimeline: { en: 'Timeline', ja: '年表' },
   navGlossary: { en: 'Glossary', ja: '用語集' },
-  navAbout: { en: 'About', ja: '概要' },
+  navAbout: { en: 'About', ja: 'サイトについて' },
   search: { en: 'Search', ja: '検索' },
   searchPlaceholder: { en: 'Search laws, people, keywords…', ja: '法則名・人名・キーワードで検索…' },
   noResults: { en: 'Nothing matches.', ja: '該当なし' },
@@ -122,7 +122,7 @@ const ui = {
   attributedTo: { en: 'Attributed to', ja: '提唱者' },
   where: { en: 'Written down in', ja: '初出の媒体' },
   related: { en: 'Related laws', ja: '関連する法則' },
-  hammurabi: { en: 'Engineering counterpart in Hammurabi', ja: 'Hammurabi（エンジニアリングの法則集）の関連項目' },
+  hammurabi: { en: 'Engineering counterparts in Hammurabi', ja: 'エンジニアリングの法則（Hammurabi）' },
   sources: { en: 'Sources', ja: '出典' },
   accessed: { en: 'accessed', ja: '確認日' },
   reviewed: { en: 'Last reviewed', ja: '最終確認' },
@@ -140,10 +140,20 @@ const ui = {
     ja: '2〜3 個の法則を並べて比べる。リストから選ぶか、下の組み合わせから始める。',
   },
   compareSlot: { en: 'Pick a law', ja: '法則を選ぶ' },
+  compareSlots: { en: 'First law|Second law|Third law (optional)', ja: '1つ目|2つ目|3つ目（任意）' },
+  close: { en: 'Close', ja: '閉じる' },
+  themeShort: { en: 'Auto|Light|Dark', ja: '自動|ライト|ダーク' },
+  swipe: { en: 'Swipe to see the other laws →', ja: '横にスワイプで他の法則 →' },
+  byEvidence: { en: 'strongest evidence first', ja: '証拠の強い順' },
+  moreFilters: { en: 'More filters', ja: 'その他の条件' },
+  filters: { en: 'Filters', ja: '絞り込み' },
+  seeAlso: { en: 'See also', ja: '関連' },
+  inText: { en: 'in text', ja: '本文に一致' },
+  sources_n: { en: 'sources', ja: '出典' },
   pairings: { en: 'Pairings worth comparing', ja: '比べると面白い組み合わせ' },
   timelineIntro: {
-    en: 'When each law was first written down, as far as the sources show. Hollow marks are approximate dates; laws with no traceable origin sit at the end.',
-    ja: '各法則が最初に文字になった時期（出典で確認できる範囲）。白抜きは年が概算のもの。由来をたどれないものは末尾に置く。',
+    en: 'When each law was first written down, as far as the sources show. Laws with no traceable origin sit at the end.',
+    ja: '各法則が最初に文字になった時期（出典で確認できる範囲）。由来をたどれないものは末尾に置く。',
   },
   undated: { en: 'No traceable date', ja: '時期を特定できない' },
   glossaryIntro: {
@@ -177,14 +187,24 @@ const ui = {
   whatFails: { en: "What doesn't", ja: '通用しない点' },
   citeThis: { en: 'Cite this page', ja: 'このページを引用する' },
   copy: { en: 'Copy', ja: 'コピー' },
-  copied: { en: 'Copied', ja: 'コピーした' },
+  copied: { en: 'Copied', ja: 'コピーしました' },
   howGraded: { en: 'How we grade', ja: '判定の基準' },
-  themeAuto: { en: 'Theme: follow system', ja: 'テーマ: システムに合わせる' },
-  themeLight: { en: 'Theme: light', ja: 'テーマ: ライト' },
-  themeDark: { en: 'Theme: dark', ja: 'テーマ: ダーク' },
+  themeAuto: { en: 'Theme: Auto (follows system)', ja: 'テーマ：自動（システムに合わせる）' },
+  themeLight: { en: 'Theme: Light', ja: 'テーマ：ライト' },
+  themeDark: { en: 'Theme: Dark', ja: 'テーマ：ダーク' },
   picture: { en: 'Picture', ja: '画像' },
 } as const;
 
 export type UiKey = keyof typeof ui;
 export const t = (lang: Lang, key: UiKey) => ui[key][lang];
 export const L = <K extends string>(dict: Dict<K>, key: K, lang: Lang) => dict[key][lang];
+
+// why a candidate is not in the catalogue (About page; data/exclusions.json "reason")
+export const exclusionReason = {
+  hammurabi: { en: 'Already in Hammurabi', ja: 'Hammurabi に収録済み' },
+  engineering: { en: 'Engineering-specific', ja: 'エンジニアリング固有' },
+  'out-of-scope': { en: 'Outside business', ja: 'ビジネスの範囲外' },
+  merged: { en: 'Covered inside another entry', ja: '別の項目の中で扱う' },
+  deferred: { en: 'Candidate for a later round', ja: '次回以降の候補' },
+  'no-source': { en: 'No traceable source', ja: '出典をたどれない' },
+} as const;

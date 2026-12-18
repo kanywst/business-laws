@@ -1,9 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import LawCard from '../components/LawCard.astro';
+import Figure from '../components/Figure.astro';
+import EvidenceMeter from '../components/EvidenceMeter.astro';
+import Verdict from '../components/Verdict.astro';
 import {
   t,
   domainLabel,
+  domainShort,
   kindLabel,
   evidenceLabel,
   verdictLabel,
@@ -11,132 +14,214 @@ import {
   fieldLabel,
   type Lang,
 } from '../i18n';
-import { getLaws, evidenceRank } from '../lib/laws';
+import { getLaws, evidenceRank, shortYear } from '../lib/laws';
+import { href } from '../lib/paths';
 import { DOMAINS, KINDS, EVIDENCE, VERDICTS, ERAS, FIELDS } from '../schema';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
+const en = lang === 'en';
 const laws = await getLaws(lang);
-const groups = [
-  { key: 'domain', label: t(lang, 'domain'), values: DOMAINS.map((v) => [v, domainLabel[v][lang]]) },
-  { key: 'evidence', label: t(lang, 'evidence'), values: EVIDENCE.map((v) => [v, evidenceLabel[v][lang]]) },
-  { key: 'verdict', label: t(lang, 'verdict'), values: VERDICTS.map((v) => [v, verdictLabel[v][lang]]) },
-  { key: 'kind', label: t(lang, 'kind'), values: KINDS.map((v) => [v, kindLabel[v][lang]]) },
-  { key: 'era', label: t(lang, 'era'), values: ERAS.map((v) => [v, eraLabel[v][lang]]) },
-  { key: 'field', label: t(lang, 'field'), values: FIELDS.map((v) => [v, fieldLabel[v][lang]]) },
-] as const;
+const verdictRank = { holds: 4, partly: 3, overstated: 2, myth: 1, untested: 0 } as const;
 const count = (key: string, v: string) => laws.filter((l) => (l as unknown as Record<string, string>)[key] === v).length;
+// values no law has are left out rather than shown as dead options
+const group = (key: string, label: string, values: readonly string[], name: (v: string) => string, more = false) => ({
+  key,
+  label,
+  more,
+  values: values.filter((v) => count(key, v) > 0).map((v) => [v, name(v)] as const),
+});
+const groups = [
+  group('domain', t(lang, 'domain'), DOMAINS, (v) => domainLabel[v as (typeof DOMAINS)[number]][lang]),
+  group('verdict', t(lang, 'verdict'), VERDICTS, (v) => verdictLabel[v as (typeof VERDICTS)[number]][lang]),
+  group('evidence', t(lang, 'evidence'), EVIDENCE, (v) => evidenceLabel[v as (typeof EVIDENCE)[number]][lang]),
+  group('kind', t(lang, 'kind'), KINDS, (v) => kindLabel[v as (typeof KINDS)[number]][lang], true),
+  group('era', t(lang, 'era'), ERAS, (v) => eraLabel[v as (typeof ERAS)[number]][lang], true),
+  group('field', t(lang, 'field'), FIELDS, (v) => fieldLabel[v as (typeof FIELDS)[number]][lang], true),
+];
+const cols = [
+  { key: 'name', label: en ? 'Law' : '法則', cls: '' },
+  { key: 'year', label: t(lang, 'firstSeen'), cls: 'hidden w-[6.5rem] md:table-cell' },
+  { key: 'evidence', label: t(lang, 'evidence'), cls: 'hidden w-[9rem] sm:table-cell' },
+  { key: 'verdict', label: t(lang, 'verdict'), cls: 'hidden w-[11rem] sm:table-cell' },
+];
 ---
 <Base lang={lang} title={t(lang, 'navLaws')} path="/laws/">
   <div class="mx-auto max-w-[1180px] px-4 pt-8 sm:px-6">
     <header class="flex flex-wrap items-baseline justify-between gap-4">
       <h1 class="head text-[clamp(2rem,4.4vw,3rem)]">{t(lang, 'navLaws')}</h1>
-      <p class="text-ink-2"><span id="shown" class="num text-ink">{laws.length}</span> / {laws.length} {t(lang, 'showing')}</p>
+      <p class="text-ink-2" role="status" aria-live="polite" aria-atomic="true"><span id="shown" class="num text-ink">{laws.length}</span> / {laws.length} {t(lang, 'showing')}</p>
     </header>
 
-    <div class="rule-heavy mt-4 text-[0.95rem]" id="filters">
+    <details id="filter-box" class="disclosure rule-heavy mt-4 text-[0.95rem]" open>
+      <summary class="tap cursor-pointer py-2 text-ink-2 hover:text-ink sm:hidden">{t(lang, 'filters')} <span id="active-n" class="num"></span></summary>
       {groups.map((g) => (
-        <fieldset class="grid grid-cols-1 gap-x-4 gap-y-1 border-b border-rule py-2 sm:grid-cols-[7.5rem_1fr]">
+        <fieldset class:list={['grid grid-cols-1 gap-x-4 gap-y-1 border-b border-rule py-2 sm:grid-cols-[7.5rem_1fr]', g.more && 'more hidden']}>
           <legend class="label float-left pt-0.5 sm:w-[7.5rem]">{g.label}</legend>
           <div class="flex flex-wrap gap-x-4 gap-y-1.5">
             {g.values.map(([v, label]) => (
-              <button
-                type="button"
-                class="chip toggle inline-flex items-baseline gap-1"
-                data-key={g.key}
-                data-value={v}
-                data-domain={g.key === 'domain' ? v : undefined}
-                aria-pressed="false"
-              >
+              <button type="button" class="chip toggle inline-flex items-baseline gap-1" data-key={g.key} data-value={v} data-domain={g.key === 'domain' ? v : undefined} aria-pressed="false">
                 {g.key === 'domain' && <span class="dmark self-center" />}
-                {label}<sup class="num text-[0.66rem] text-ink-3" data-count>{count(g.key, v)}</sup>
+                {label}<sup class="num text-[0.7rem] text-ink-3" data-count aria-hidden="true">{count(g.key, v)}</sup><span class="sr-only" data-count-sr>({count(g.key, v)})</span>
               </button>
             ))}
           </div>
         </fieldset>
       ))}
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5 text-[0.9rem]">
-        <label for="sort" class="label">{t(lang, 'sort')}</label>
-        <select id="sort" class="border-b border-ink bg-transparent py-0.5 pr-1">
-          <option value="name">{t(lang, 'sortName')}</option>
-          <option value="evidence">{t(lang, 'sortEvidence')}</option>
-          <option value="year">{t(lang, 'sortYear')}</option>
-        </select>
-        <button type="button" id="reset" class="ml-auto text-ink-2 underline decoration-rule underline-offset-4 hover:text-ink">{t(lang, 'reset')}</button>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 py-2 text-[0.9rem]">
+        <button type="button" id="more-toggle" class="tap text-ink-2 hover:text-ink" aria-expanded="false">{t(lang, 'moreFilters')} <span aria-hidden="true">+</span></button>
+        <button type="button" id="reset" class="tap ml-auto text-ink-2 underline decoration-rule underline-offset-4 hover:text-ink">{t(lang, 'reset')}</button>
       </div>
-    </div>
+    </details>
 
-    <ul id="grid" class="mt-2 grid grid-cols-1 gap-x-10 md:grid-cols-2 [&>*]:min-w-0">
-      {laws.map((l) => (
-        <li
-          data-slug={l.slug}
-          data-domain-f={l.domain}
-          data-evidence={l.evidence}
-          data-verdict={l.verdict}
-          data-kind={l.kind}
-          data-era={l.era}
-          data-field={l.field}
-          data-name={l.text.title}
-          data-year={l.first.year ?? 9999}
-          data-rank={evidenceRank[l.evidence]}
-          class="border-b border-rule"
-        >
-          <LawCard law={l} lang={lang} headingLevel="h2" />
-        </li>
-      ))}
-    </ul>
+    <p class="flex items-center gap-3 border-b border-rule py-2 text-[0.9rem] sm:hidden">
+      <label for="sort-m" class="label">{t(lang, 'sort')}</label>
+      <select id="sort-m" class="border-b border-ink bg-transparent py-0.5 pr-1">
+        <option value="name">{t(lang, 'sortName')}</option>
+        <option value="evidence:desc">{t(lang, 'byEvidence')}</option>
+        <option value="verdict:desc">{en ? 'Holds up first' : '本当に近い順'}</option>
+        <option value="year">{en ? 'Oldest first' : '古い順'}</option>
+      </select>
+    </p>
+
+    <table class="laws-table mt-1 w-full border-collapse">
+      <caption class="sr-only">{t(lang, 'navLaws')}</caption>
+      <thead>
+        <tr class="hidden border-b border-ink text-[0.88rem] sm:table-row">
+          {cols.map((c) => (
+            <th scope="col" class:list={['label py-1.5 pr-3 text-left font-normal', c.cls]} aria-sort={c.key === 'name' ? 'ascending' : 'none'} data-sort={c.key}>
+              <button type="button" class="tap hover:text-ink">{c.label}</button>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody id="rows">
+        {laws.map((l) => (
+          <tr
+            data-domain-f={l.domain}
+            data-evidence={l.evidence}
+            data-verdict={l.verdict}
+            data-kind={l.kind}
+            data-era={l.era}
+            data-field={l.field}
+            data-name={l.text.sortKey}
+            data-year={l.first.year ?? 9999}
+            data-rank={evidenceRank[l.evidence]}
+            data-vrank={verdictRank[l.verdict]}
+            data-domain={l.domain}
+            class="group relative border-b border-rule align-top"
+          >
+            <td class="py-3 pr-3">
+              <div class="flex gap-3.5">
+                <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-14 shrink-0 text-2xl sm:size-16" />
+                <div class="min-w-0">
+                  <a href={href(lang, `/laws/${l.slug}/`)} class="head card-link text-[1.2rem] no-underline group-hover:underline sm:text-[1.3rem]">{l.text.title}</a>
+                  {l.text.phrase !== l.text.title && <p class="saying mt-0.5 text-[0.98rem] leading-snug text-ink-2">{l.text.phrase}</p>}
+                  <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.82rem] text-ink-3">
+                    <span class="inline-flex items-center gap-1.5"><span class="dmark" />{domainShort[l.domain][lang]}</span>
+                    <span class="num md:hidden">{shortYear(l, lang)}</span>
+                    <span class="sm:hidden"><EvidenceMeter level={l.evidence} lang={lang} size="sm" /></span>
+                    <span class="sm:hidden"><Verdict verdict={l.verdict} lang={lang} /></span>
+                  </p>
+                </div>
+              </div>
+            </td>
+            <td class="num hidden py-3 pr-3 pt-4 text-ink-2 md:table-cell">{shortYear(l, lang)}</td>
+            <td class="hidden py-3 pr-3 pt-4 sm:table-cell"><EvidenceMeter level={l.evidence} lang={lang} size="sm" /></td>
+            <td class="hidden py-3 pt-4 sm:table-cell"><Verdict verdict={l.verdict} lang={lang} /></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
     <p id="empty" class="hidden py-20 text-center text-ink-3">{t(lang, 'noResults')}</p>
   </div>
 
   <script>
     const keys = ['domain', 'evidence', 'verdict', 'kind', 'era', 'field'] as const;
-    const grid = document.getElementById('grid')!;
-    const items = [...grid.querySelectorAll<HTMLLIElement>('li')];
+    const moreKeys = ['kind', 'era', 'field'];
+    const tbody = document.getElementById('rows')!;
+    const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr')];
     const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
-    const sort = document.getElementById('sort') as HTMLSelectElement;
+    const heads = [...document.querySelectorAll<HTMLTableCellElement>('th[data-sort]')];
+    const sortM = document.getElementById('sort-m') as HTMLSelectElement;
+    const box = document.getElementById('filter-box') as HTMLDetailsElement;
+    const moreBtn = document.getElementById('more-toggle')!;
     const attr = (k: string) => (k === 'domain' ? 'domainF' : k);
     const state: Record<string, Set<string>> = Object.fromEntries(keys.map((k) => [k, new Set<string>()]));
+    let by = 'name';
+    let dir: 1 | -1 = 1;
 
     const params = new URLSearchParams(location.search);
-    for (const k of keys) params.get(k)?.split(',').filter(Boolean).forEach((v) => state[k].add(v));
-    if (params.get('sort')) sort.value = params.get('sort')!;
+    // only values that have an option; a stale or mistyped link must not leave an empty list with nothing pressed
+    const known = (k: string) => new Set(chips.filter((c) => c.dataset.key === k).map((c) => c.dataset.value!));
+    for (const k of keys) {
+      const ok = known(k);
+      params.get(k)?.split(',').filter((v) => ok.has(v)).forEach((v) => state[k].add(v));
+    }
+    const sortParam = params.get('sort')?.split(':');
+    if (sortParam && heads.some((h) => h.dataset.sort === sortParam[0])) {
+      by = sortParam[0];
+      dir = sortParam[1] === 'desc' ? -1 : 1;
+    }
 
-    const matches = (li: HTMLLIElement, skip?: string) =>
-      keys.every((k) => k === skip || state[k].size === 0 || state[k].has(li.dataset[attr(k)]!));
+    const setMore = (open: boolean) => {
+      document.querySelectorAll('fieldset.more').forEach((f) => f.classList.toggle('hidden', !open));
+      moreBtn.setAttribute('aria-expanded', String(open));
+      moreBtn.querySelector('span')!.textContent = open ? '−' : '+';
+    };
+    setMore(moreKeys.some((k) => state[k].size > 0));
+    moreBtn.addEventListener('click', () => setMore(moreBtn.getAttribute('aria-expanded') !== 'true'));
+    // on a phone the filters start folded away, unless the link already carries some
+    if (matchMedia('(max-width: 639px)').matches && keys.every((k) => state[k].size === 0)) box.open = false;
+
+    const matches = (tr: HTMLTableRowElement, skip?: string) =>
+      keys.every((k) => k === skip || state[k].size === 0 || state[k].has(tr.dataset[attr(k)]!));
+
+    const cmp: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      name: (a, b) => a.dataset.name!.localeCompare(b.dataset.name!, document.documentElement.lang),
+      year: (a, b) => Number(a.dataset.year) - Number(b.dataset.year),
+      evidence: (a, b) => Number(a.dataset.rank) - Number(b.dataset.rank),
+      verdict: (a, b) => Number(a.dataset.vrank) - Number(b.dataset.vrank),
+    };
 
     function apply() {
       let shown = 0;
-      for (const li of items) {
-        const ok = matches(li);
-        li.hidden = !ok;
+      for (const tr of rows) {
+        const ok = matches(tr);
+        tr.hidden = !ok;
         if (ok) shown++;
       }
-      // live counts: how many would show if this chip were toggled on, given the other groups
+      // live counts: how many would show if this option were picked, given the other groups
       for (const c of chips) {
         const k = c.dataset.key!;
-        const n = items.filter((li) => matches(li, k) && li.dataset[attr(k)] === c.dataset.value).length;
+        const on = state[k].has(c.dataset.value!);
+        const n = rows.filter((tr) => matches(tr, k) && tr.dataset[attr(k)] === c.dataset.value).length;
         c.querySelector('[data-count]')!.textContent = String(n);
-        c.setAttribute('aria-pressed', String(state[k].has(c.dataset.value!)));
-        c.disabled = n === 0 && !state[k].has(c.dataset.value!);
+        c.querySelector('[data-count-sr]')!.textContent = `(${n})`;
+        c.setAttribute('aria-pressed', String(on));
+        c.setAttribute('aria-disabled', String(n === 0 && !on));
       }
-      const by = sort.value;
-      const sorted = [...items].sort((a, b) => {
-        if (by === 'year') return Number(a.dataset.year) - Number(b.dataset.year);
-        if (by === 'evidence') return Number(b.dataset.rank) - Number(a.dataset.rank) || a.dataset.name!.localeCompare(b.dataset.name!);
-        return a.dataset.name!.localeCompare(b.dataset.name!, document.documentElement.lang);
-      });
-      sorted.forEach((li) => grid.appendChild(li));
+      // laws with no known year stay at the end whichever way the years run
+    const noYear = (tr: HTMLElement) => (by === 'year' && tr.dataset.year === '9999' ? 1 : 0);
+    const sorted = [...rows].sort((a, b) => noYear(a) - noYear(b) || dir * cmp[by](a, b) || cmp.name(a, b));
+      sorted.forEach((tr) => tbody.appendChild(tr));
+      heads.forEach((h) => h.setAttribute('aria-sort', h.dataset.sort === by ? (dir === 1 ? 'ascending' : 'descending') : 'none'));
+      const sv = `${by}${dir === -1 ? ':desc' : ''}`;
+      if ([...sortM.options].some((o) => o.value === sv)) sortM.value = sv;
       document.getElementById('shown')!.textContent = String(shown);
       document.getElementById('empty')!.classList.toggle('hidden', shown > 0);
+      const active = keys.reduce((n, k) => n + state[k].size, 0);
+      document.getElementById('active-n')!.textContent = active ? `(${active})` : '';
       const q = new URLSearchParams();
       for (const k of keys) if (state[k].size) q.set(k, [...state[k]].join(','));
-      if (sort.value !== 'name') q.set('sort', sort.value);
+      if (by !== 'name' || dir !== 1) q.set('sort', `${by}${dir === -1 ? ':desc' : ''}`);
       const s = q.toString();
       history.replaceState(null, '', s ? `?${s}` : location.pathname);
     }
 
     chips.forEach((c) =>
       c.addEventListener('click', () => {
+        if (c.getAttribute('aria-disabled') === 'true') return;
         const set = state[c.dataset.key!];
         const v = c.dataset.value!;
         if (set.has(v)) set.delete(v);
@@ -144,10 +229,28 @@ const count = (key: string, v: string) => laws.filter((l) => (l as unknown as Re
         apply();
       }),
     );
-    sort.addEventListener('change', apply);
+    heads.forEach((h) =>
+      h.querySelector('button')!.addEventListener('click', () => {
+        const k = h.dataset.sort!;
+        // a new column starts in its most useful order: names A to Z, oldest first, strongest first
+        if (k === by) dir = dir === 1 ? -1 : 1;
+        else {
+          by = k;
+          dir = k === 'evidence' || k === 'verdict' ? -1 : 1;
+        }
+        apply();
+      }),
+    );
+    sortM.addEventListener('change', () => {
+      const [k, d] = sortM.value.split(':');
+      by = k;
+      dir = d === 'desc' ? -1 : 1;
+      apply();
+    });
     document.getElementById('reset')!.addEventListener('click', () => {
       keys.forEach((k) => state[k].clear());
-      sort.value = 'name';
+      by = 'name';
+      dir = 1;
       apply();
     });
     apply();

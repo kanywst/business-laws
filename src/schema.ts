@@ -71,6 +71,8 @@ export const lawEnSchema = z.object({
 // Japanese file: only the text that needs translating.
 export const lawJaSchema = z.object({
   title: z.string().min(1),
+  /** the title's reading in hiragana: Japanese collation would otherwise put every kanji title after the kana ones */
+  yomi: z.string().regex(/^[\u3041-\u309fー・\s]+$/, 'hiragana only'),
   aliases: z.array(z.string()).default([]),
   phrase: z.string().min(1).max(80),
   summary: z.string().min(1).max(160),

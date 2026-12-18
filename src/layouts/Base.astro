@@ -15,19 +15,29 @@ const { lang, title, description } = Astro.props;
 const ogImage = Astro.props.ogImage ?? asset(`/og/${lang}/site.png`);
 const path = Astro.props.path ?? pathWithoutLang(Astro.url.pathname);
 const other: Lang = lang === 'en' ? 'ja' : 'en';
+const en = lang === 'en';
 const siteName = t(lang, 'siteName');
 const fullTitle = title ? `${title} — ${siteName}` : `${siteName} — ${t(lang, 'tagline')}`;
 const desc = description ?? t(lang, 'intro');
 const canonical = new URL(href(lang, path), Astro.site).toString();
 const current = pathWithoutLang(Astro.url.pathname);
 const nav = [
-  { path: '/', key: 'navMap' as const },
   { path: '/laws/', key: 'navLaws' as const },
   { path: '/compare/', key: 'navCompare' as const },
   { path: '/timeline/', key: 'navTimeline' as const },
   { path: '/glossary/', key: 'navGlossary' as const },
   { path: '/about/', key: 'navAbout' as const },
 ];
+// web fonts: Latin built by scripts/latin-fonts.mjs, the Japanese subset by
+// scripts/subset-fonts.mjs after the build
+const face = (family: string, file: string, weight: string, style = 'normal') =>
+  `@font-face{font-family:'${family}';font-style:${style};font-weight:${weight};font-display:swap;src:url(${asset(`/fonts/${file}`)}) format('woff2')}`;
+const latinFaces = [
+  face('Literata', 'literata.woff2', '400 700'),
+  face('Literata', 'literata-italic.woff2', '400 600', 'italic'),
+  face('Public Sans', 'public-sans.woff2', '400 700'),
+].join('');
+const minchoFaces = [600, 800].map((w) => face('BL Mincho', `shippori-mincho-${w}.woff2`, String(w))).join('');
 const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWith(p));
 ---
 <!doctype html>
@@ -43,6 +53,15 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
     <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), Astro.site).toString()} />
     <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
     <link rel="sitemap" href={asset('/sitemap-index.xml')} />
+    <link rel="preload" href={asset('/fonts/literata.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={asset('/fonts/public-sans.woff2')} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={latinFaces} />
+    {lang === 'ja' && (
+      <>
+        <link rel="preload" href={asset('/fonts/shippori-mincho-800.woff2')} as="font" type="font/woff2" crossorigin />
+        <style is:inline set:html={minchoFaces} />
+      </>
+    )}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
@@ -57,7 +76,10 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
     <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
     <script is:inline>
       (() => {
-        const s = localStorage.getItem('theme');
+        let s = null;
+        try {
+          s = localStorage.getItem('theme');
+        } catch {}
         const dark = s === 'dark' || (s !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
         document.documentElement.dataset.theme = s === 'light' || s === 'dark' ? s : 'auto';
@@ -72,26 +94,26 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
       <div class="flex items-center justify-between gap-3 pt-3 text-[0.82rem] text-ink-3">
         <span class="hidden sm:inline">{t(lang, 'tagline')}</span>
         <div class="ml-auto flex items-center gap-4">
-          <button type="button" id="search-open" class="inline-flex items-center gap-1.5 hover:text-ink" aria-haspopup="dialog">
+          <button type="button" id="search-open" class="tap inline-flex items-center gap-1.5 hover:text-ink" aria-haspopup="dialog">
             <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m10.6 10.6 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" /></svg>
-            {t(lang, 'search')}<kbd class="num hidden text-[0.72rem] text-ink-3 md:inline">[/]</kbd>
+            {t(lang, 'search')}<kbd class="hidden min-w-[1.3em] border border-rule px-1 text-center text-[0.72rem] leading-[1.3] text-ink-3 md:inline-block">/</kbd>
           </button>
-          <a href={href(other, path)} hreflang={other} lang={other} class="no-underline hover:text-ink" data-lang-switch>{t(lang, 'langSwitch')}</a>
-          <button type="button" id="theme-toggle" class="inline-flex min-w-[3.2rem] items-center justify-end gap-1.5 hover:text-ink" data-auto={t(lang, 'themeAuto')} data-light={t(lang, 'themeLight')} data-dark={t(lang, 'themeDark')} aria-label={t(lang, 'theme')}>
+          <a href={href(other, path)} hreflang={other} lang={other} class="tap no-underline hover:text-ink" data-lang-switch>{t(lang, 'langSwitch')}</a>
+          <button type="button" id="theme-toggle" class="tap inline-flex min-w-[3.2rem] items-center justify-end gap-1.5 hover:text-ink" data-auto={t(lang, 'themeAuto')} data-light={t(lang, 'themeLight')} data-dark={t(lang, 'themeDark')}>
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13Z" fill="currentColor" /><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2" /></svg>
-            <span id="theme-state" class="text-[0.78rem]"></span>
+            <span id="theme-state" class="text-[0.78rem]" data-labels={t(lang, 'themeShort')}></span>
           </button>
         </div>
       </div>
       <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2 pb-2 pt-3">
-        <a href={href(lang, '/')} class="no-underline" aria-label={`${siteName} — ${t(lang, 'navMap')}`}>
+        <a href={href(lang, '/')} class="no-underline" lang="en" aria-current={current === '/' ? 'page' : undefined}>
           <span class="masthead block text-[2.1rem] leading-none sm:text-[2.6rem]">Business Laws</span>
         </a>
-        <nav class="-mx-1 flex max-w-full gap-x-4 overflow-x-auto px-1 pb-0.5 text-[0.95rem] sm:gap-x-5" aria-label="Primary">
+        <nav class="ui -mx-1 flex max-w-full gap-x-4 overflow-x-auto px-1 pb-0.5 text-[0.95rem] sm:gap-x-5" aria-label={en ? 'Sections' : 'セクション'}>
           {nav.map((n) => (
             <a
               href={href(lang, n.path)}
-              class:list={['shrink-0 whitespace-nowrap no-underline', isActive(n.path) ? 'border-b-2 border-ink text-ink' : 'text-ink-2 hover:text-ink']}
+              class:list={['tap shrink-0 whitespace-nowrap no-underline', isActive(n.path) ? 'border-b-2 border-ink text-ink' : 'text-ink-2 hover:text-ink']}
               aria-current={isActive(n.path) ? 'page' : undefined}
             >{t(lang, n.key)}</a>
           ))}
@@ -105,24 +127,28 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
     </main>
 
     <footer class="mx-auto mt-28 w-full max-w-[1180px] px-4 pb-10 sm:px-6">
-      <div class="rule-heavy flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 pt-4 text-[0.88rem] text-ink-2">
-        <p class="max-w-[62ch]"><span class="masthead mr-2 text-[1.1rem] text-ink">Business Laws</span>{t(lang, 'footer')}</p>
-        <p class="flex gap-5">
-          <a href={href(lang, '/about/#credits')} class="hover:text-ink">{t(lang, 'credits')}</a>
-          <a href={REPO} class="hover:text-ink">GitHub</a>
-          <a href={`${HAMMURABI}/${lang === 'ja' ? 'ja/' : ''}`} class="hover:text-ink">{t(lang, 'sister')}</a>
+      <div class="rule-heavy grid grid-cols-1 gap-x-10 gap-y-4 pt-4 text-[0.88rem] text-ink-2 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div>
+          <p class="masthead text-[1.25rem] text-ink" lang="en">Business Laws</p>
+          <p class="mt-1 max-w-[62ch]">{t(lang, 'footer')}</p>
+        </div>
+        <p class="flex flex-wrap gap-x-5 gap-y-1 md:justify-end md:self-end">
+          <a href={href(lang, '/about/#credits')} class="tap whitespace-nowrap hover:text-ink">{t(lang, 'credits')}</a>
+          <a href={REPO} class="tap whitespace-nowrap hover:text-ink">GitHub</a>
+          <a href={`${HAMMURABI}/${lang === 'ja' ? 'ja/' : ''}`} class="tap whitespace-nowrap hover:text-ink">{t(lang, 'sister')}</a>
         </p>
       </div>
     </footer>
 
-    <dialog id="search-dialog" class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[color-mix(in_oklab,var(--paper)_70%,transparent)] sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-w-[640px]" aria-label={t(lang, 'search')} data-lang={lang} data-index={href(lang, '/search-index.json')} data-base={href(lang, '/')}>
-      <div class="flex h-full flex-col overflow-hidden border border-ink bg-paper text-ink shadow-[6px_6px_0_var(--ink)] sm:h-auto sm:max-h-[72vh]">
+    <dialog id="search-dialog" class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[color-mix(in_oklab,var(--paper)_70%,transparent)] sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-w-[640px] sm:overflow-visible" aria-label={t(lang, 'search')} data-lang={lang} data-index={href(lang, '/search-index.json')} data-base={href(lang, '/')} data-intext={t(lang, 'inText')}>
+      <div class="flex h-full flex-col overflow-hidden border border-ink bg-paper text-ink shadow-[0_18px_40px_-16px_rgb(0_0_0/0.25)] sm:h-auto sm:max-h-[72vh]">
         <div class="flex items-center gap-3 border-b border-rule px-4">
           <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" class="shrink-0 text-ink-3"><circle cx="7" cy="7" r="4.8" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="m10.6 10.6 3.6 3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
-          <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder={t(lang, 'searchPlaceholder')} class="h-14 w-full bg-transparent text-lg outline-none placeholder:text-ink-3" aria-controls="search-results" />
-          <button type="button" id="search-close" class="num text-xs text-ink-3 hover:text-ink">[esc]</button>
+          <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder={t(lang, 'searchPlaceholder')} class="h-14 w-full bg-transparent text-lg outline-none placeholder:text-ink-3" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-results" aria-label={t(lang, 'search')} />
+          <button type="button" id="search-close" class="tap min-h-11 shrink-0 px-2 text-[0.9rem] text-ink-2 hover:text-ink">{t(lang, 'close')}<kbd class="ml-1.5 hidden border border-rule px-1 text-[0.7rem] text-ink-3 md:inline-block">esc</kbd></button>
         </div>
-        <ul id="search-results" class="flex-1 overflow-y-auto p-2" role="listbox"></ul>
+        <ul id="search-results" class="flex-1 overflow-y-auto p-2" role="listbox" aria-label={en ? 'Laws' : '法則'}></ul>
+        <p id="search-status" class="sr-only" role="status" aria-live="polite" data-one={en ? '1 result' : '1 件'} data-many={en ? '{n} results' : '{n} 件'}></p>
         <p id="search-empty" class="hidden px-5 pb-6 pt-2 text-ink-3">{t(lang, 'noResults')}</p>
       </div>
     </dialog>

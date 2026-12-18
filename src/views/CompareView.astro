@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Figure from '../components/Figure.astro';
 import EvidenceMeter from '../components/EvidenceMeter.astro';
 import Verdict from '../components/Verdict.astro';
-import { t, domainLabel, kindLabel, attributionLabel, type Lang } from '../i18n';
+import { t, domainLabel, kindLabel, attributionLabel, relationLabel, type Lang } from '../i18n';
 import { getLaws, yearLabel } from '../lib/laws';
 import { href } from '../lib/paths';
 
@@ -25,10 +25,10 @@ for (const l of laws) {
   }
 }
 const rowLabels = [
+  t(lang, 'verdict'),
   t(lang, 'claim'),
   t(lang, 'whatHolds'),
   t(lang, 'whatFails'),
-  t(lang, 'verdict'),
   t(lang, 'firstSeen'),
   ...laws[0].sections.map((s) => s.title),
 ];
@@ -42,7 +42,7 @@ const ROWS = 2 + rowLabels.length;
     <div class="rule-heavy mt-6 grid grid-cols-1 gap-x-6 gap-y-3 pt-3 sm:grid-cols-3 [&>*]:min-w-0" id="pickers">
       {[0, 1, 2].map((i) => (
         <label class="block">
-          <span class="label block">{t(lang, 'compareSlot')} {i + 1}</span>
+          <span class="label block">{t(lang, 'compareSlots').split('|')[i]}</span>
           <select class="picker w-full border-b border-ink bg-transparent py-1.5 text-[1.02rem]" data-i={i}>
             <option value="">—</option>
             {laws.map((l) => <option value={l.slug}>{l.text.title}</option>)}
@@ -52,28 +52,38 @@ const ROWS = 2 + rowLabels.length;
     </div>
 
     {pairings.length > 0 && (
-      <div class="mt-6">
-        <p class="label">{t(lang, 'pairings')}</p>
-        <ul class="mt-1 flex flex-wrap gap-x-6 gap-y-1.5 text-[0.95rem]">
-          {pairings.map(([a, b, rel]) => (
-            <li>
-              <a href={`?l=${a},${b}`} data-pair={`${a},${b}`} class="text-ink-2 hover:text-ink">
-                {bySlug.get(a)!.text.title}
-                <span class="mx-1 italic text-ink-3">{rel === 'contradicts' ? (lang === 'en' ? 'vs' : '対') : '&'}</span>
-                {bySlug.get(b)!.text.title}
-              </a>
-            </li>
+      <section class="mt-8" aria-labelledby="pairings-h">
+        <h2 id="pairings-h" class="label text-[0.95rem]">{t(lang, 'pairings')}</h2>
+        <div class="mt-1 grid grid-cols-1 gap-x-10 sm:grid-cols-2 [&>*]:min-w-0">
+          {(['pair', 'contradicts'] as const).map((rel) => (
+            <div>
+              <p class="border-b border-ink py-1.5 text-[0.88rem] italic text-ink-3">{relationLabel[rel][lang]}</p>
+              <ul class="text-[0.98rem]">
+                {pairings.filter((p) => p[2] === rel).map(([a, b]) => (
+                  <li class="border-b border-rule">
+                    <a href={`?l=${a},${b}`} data-pair={`${a},${b}`} class="tap flex items-baseline gap-2 py-2 text-ink-2 no-underline hover:text-ink">
+                      <span class="head text-[1.05rem]">{bySlug.get(a)!.text.title}</span>
+                      <span class="text-ink-3" aria-hidden="true">{rel === 'contradicts' ? '↔' : '&'}</span>
+                      <span class="sr-only">{lang === 'en' ? 'and' : 'と'}</span>
+                      <span class="head text-[1.05rem]">{bySlug.get(b)!.text.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
-      </div>
+        </div>
+      </section>
     )}
 
-    <div class="mt-10 overflow-x-auto pb-4">
+    <p id="compare-status" class="sr-only" role="status" aria-live="polite"></p>
+    <p id="swipe" class="mt-8 hidden text-[0.85rem] text-ink-3 sm:!hidden">{t(lang, 'swipe')}</p>
+    <div class="compare-scroll mt-3 overflow-x-auto pb-4 sm:mt-10">
       <div id="board" class="compare-board grid gap-x-4" style={`grid-template-rows: repeat(${ROWS}, auto);`}>
         <div class="sticky left-0 z-10 hidden bg-paper sm:grid" style={`grid-row: span ${ROWS}; grid-template-rows: subgrid;`}>
           <div></div>
           <div></div>
-          {rowLabels.map((r) => <div class="label border-t border-rule py-4 pr-3">{r}</div>)}
+          {rowLabels.map((r) => <div class="label border-t border-rule py-4 pr-3" aria-hidden="true">{r}</div>)}
         </div>
       </div>
       <p id="compare-empty" class="py-16 text-center text-ink-3">{lang === 'en' ? 'Pick at least two laws.' : '法則を 2 つ以上選んでください。'}</p>
@@ -81,7 +91,7 @@ const ROWS = 2 + rowLabels.length;
 
     {laws.map((l) => (
       <template data-col={l.slug}>
-        <div class="grid min-w-0" data-domain={l.domain} style={`grid-row: span ${ROWS}; grid-template-rows: subgrid;`}>
+        <div class="compare-col grid min-w-0" data-domain={l.domain} style={`grid-row: span ${ROWS}; grid-template-rows: subgrid;`}>
           <div class="rule-heavy pt-4 pb-3">
             <Figure slug={l.slug} title={l.text.title} lang={lang} class="size-16 text-2xl" />
           </div>
@@ -90,23 +100,26 @@ const ROWS = 2 + rowLabels.length;
             <h2 class="head mt-1 text-[1.4rem]"><a href={href(lang, `/laws/${l.slug}/`)} class="no-underline hover:underline">{l.text.title}</a></h2>
             {l.text.phrase !== l.text.title && <p class="saying mt-1.5 text-[1.05rem] leading-snug text-ink-2">{lang === 'en' ? `“${l.text.phrase}”` : `「${l.text.phrase}」`}</p>}
           </div>
-          <div class="border-t border-rule py-4 text-[0.95rem] leading-relaxed">{l.text.summary}</div>
-          <div class="border-t border-rule py-4 text-[0.92rem] leading-relaxed"><p class="label mb-1 sm:hidden">{t(lang, 'whatHolds')}</p>{l.text.holds ?? '—'}</div>
-          <div class="border-t border-rule py-4 text-[0.92rem] leading-relaxed"><p class="label mb-1 sm:hidden">{t(lang, 'whatFails')}</p>{l.text.fails ?? '—'}</div>
           <div class="flex flex-col gap-2 border-t border-rule py-4">
+            <p class="label sm:sr-only">{t(lang, 'verdict')}</p>
             <Verdict verdict={l.verdict} lang={lang} />
             <EvidenceMeter level={l.evidence} lang={lang} size="sm" />
             <span class="text-[0.82rem] italic text-ink-3">{kindLabel[l.kind][lang]}</span>
           </div>
+          <div class="border-t border-rule py-4 text-[0.95rem] leading-relaxed"><p class="label mb-1 sm:sr-only">{t(lang, 'claim')}</p>{l.text.summary}</div>
+          <div class="border-t border-rule py-4 text-[0.92rem] leading-relaxed"><p class="label mb-1 sm:sr-only">{t(lang, 'whatHolds')}</p>{l.text.holds ?? '—'}</div>
+          <div class="border-t border-rule py-4 text-[0.92rem] leading-relaxed"><p class="label mb-1 sm:sr-only">{t(lang, 'whatFails')}</p>{l.text.fails ?? '—'}</div>
           <div class="border-t border-rule py-4 text-sm">
+            <p class="label mb-1 sm:sr-only">{t(lang, 'firstSeen')}</p>
             <p>{yearLabel(l, lang)}</p>
             <p class="text-ink-2">{l.text.who}</p>
             <p class="mt-1 text-[0.82rem] italic text-ink-3">{attributionLabel[l.attribution.status][lang]}</p>
           </div>
           {l.sections.map((s) => (
-            <div class="prose-law border-t border-rule py-4 !text-[0.92rem] !leading-relaxed [&_sup]:hidden">
-              <p class="label mb-1 sm:hidden">{s.title}</p>
-              <Fragment set:html={s.html} />
+            <div class="prose-law border-t border-rule py-4 !text-[0.92rem] !leading-relaxed">
+              <p class="label mb-1 sm:sr-only">{s.title}</p>
+              {/* citation numbers point at the law page's source list, so they are dropped here */}
+              <Fragment set:html={s.html.replace(/<sup class="cites">[\s\S]*?<\/sup>/g, '')} />
             </div>
           ))}
         </div>
@@ -121,7 +134,9 @@ const ROWS = 2 + rowLabels.length;
 
     function render(slugs: string[]) {
       board.querySelectorAll('[data-rendered]').forEach((n) => n.remove());
-      const picked = slugs.filter(Boolean).slice(0, 3);
+      // known laws only, each once: the URL may carry typos or old slugs
+      const known = new Set([...pickers[0].options].map((o) => o.value).filter(Boolean));
+      const picked = [...new Set(slugs)].filter((x) => known.has(x)).slice(0, 3);
       pickers.forEach((p, i) => (p.value = picked[i] ?? ''));
       for (const s of picked) {
         const tpl = document.querySelector<HTMLTemplateElement>(`template[data-col="${s}"]`);
@@ -134,6 +149,9 @@ const ROWS = 2 + rowLabels.length;
       const ok = picked.length >= 2;
       board.classList.toggle('hidden', !ok);
       empty.classList.toggle('hidden', ok);
+      document.getElementById('swipe')!.classList.toggle('hidden', !ok);
+      const names = picked.map((s) => pickers[0].querySelector<HTMLOptionElement>(`option[value="${s}"]`)?.textContent ?? s);
+      document.getElementById('compare-status')!.textContent = ok ? names.join(' / ') : '';
       const q = picked.length ? `?l=${picked.join(',')}` : location.pathname;
       history.replaceState(null, '', q);
     }
@@ -144,7 +162,7 @@ const ROWS = 2 + rowLabels.length;
       a.addEventListener('click', (e) => {
         e.preventDefault();
         render(a.dataset.pair!.split(','));
-        board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        board.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       }),
     );
     render(fromUrl());
