@@ -9,81 +9,53 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import { domainLabel, verdictLabel, evidenceLabel } from '../src/i18n.ts';
-import { LITERATA, MINCHO, ttfPath } from './fonts.mjs';
+import { PUBLIC_SANS, UD_GOTHIC, ttfPath } from './fonts.mjs';
 import { cardKey, siteKey } from './card-inputs.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const only = process.argv[2];
 const fm = (p) => parse(readFileSync(p, 'utf8').split('\n---\n')[0].replace(/^---\n/, ''));
-const colors = {
-  market: '#b8452c',
-  innovation: '#a07408',
-  organization: '#3d7043',
-  decision: '#4b4a9e',
-  marketing: '#9e3768',
-  risk: '#1f6b70',
-};
-// the same five marks as src/components/VerdictGlyph.astro
-const GLYPH = {
-  holds: '<circle cx="8" cy="8" r="6.5" fill="currentColor"/>',
-  partly: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13Z" fill="currentColor"/>',
-  overstated: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8V1.5A6.5 6.5 0 0 1 14.5 8Z" fill="currentColor"/>',
-  myth: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>',
-  untested: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2"/>',
-};
-const glyph = (v, size) => `<svg viewBox="0 0 16 16" width="${size}" height="${size}">${GLYPH[v]}</svg>`;
-const filled = { strong: 3, moderate: 2, weak: 1, unverified: 0 };
-const meter = (level) =>
-  `<span class="m ${level === 'unverified' ? 'u' : ''}">${[0, 1, 2].map((i) => `<i class="${i < filled[level] ? 'on' : ''}"></i>`).join('')}</span>`;
+// the same pale verdict colours as src/styles/global.css
+const VB = { holds: '#d7efd3', partly: '#fff0bf', overstated: '#fddcc0', myth: '#f7cfcf', untested: '#eceef1' };
+const tag = (v, lang, cls = '') => `<span class="vt ${cls}" style="background:${VB[v]}">${esc(verdictLabel[v][lang])}</span>`;
 
 const fontUrl = async (f) => pathToFileURL(await ttfPath(f)).href;
-const mincho = Object.fromEntries(await Promise.all(MINCHO.map(async (f) => [f.weight, await fontUrl(f)])));
 const css = `
-@font-face{font-family:N;src:url(${await fontUrl(LITERATA.roman)});font-weight:200 900}
-@font-face{font-family:N;font-style:italic;src:url(${await fontUrl(LITERATA.italic)});font-weight:200 900}
-@font-face{font-family:M;src:url(${mincho[600]});font-weight:600}
-@font-face{font-family:M;src:url(${mincho[800]});font-weight:800}
+@font-face{font-family:S;src:url(${await fontUrl(PUBLIC_SANS)});font-weight:100 900}
+@font-face{font-family:G;src:url(${await fontUrl(UD_GOTHIC[400])});font-weight:400}
+@font-face{font-family:G;src:url(${await fontUrl(UD_GOTHIC[700])});font-weight:700}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#f6f5f1;color:#161615;font-family:N,M,serif;padding:40px 64px 0;position:relative;overflow:hidden}
-.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:10px;border-bottom:4px double #161615}
-.mast{font-weight:640;font-size:38px;letter-spacing:-.025em;line-height:1}
-.tag{font-size:22px;color:#6b6963;font-style:italic}
-.ja .tag{font-style:normal;font-weight:600;font-size:21px}
-.main{display:flex;gap:40px;margin-top:34px}
-.fig{width:230px;height:230px;flex:none;background:#ecebe5;outline:1px solid #cfcdc5;outline-offset:-1px;overflow:hidden;display:grid;place-items:center}
-.fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04)}
-.fig.contain{background:#fff}.fig.contain img{object-fit:contain;padding:8%}
-.fig .i{font-weight:300;font-size:110px;color:#4a4945}
+body{width:1200px;height:630px;background:#fff;color:#16181d;font-family:S,G,sans-serif;padding:0 64px;position:relative;overflow:hidden}
+.ja{font-family:G,S,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;height:92px;border-bottom:1px solid #d6d9df}
+.mast{font-weight:700;font-size:32px;letter-spacing:-.01em}
+.tag{font-size:22px;color:#636a76}
+.main{display:flex;gap:44px;margin-top:44px}
+.fig{width:236px;height:236px;flex:none;background:#f3f4f6;border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.fig img{width:100%;height:100%;object-fit:cover}
+.fig.contain{background:#fff;box-shadow:inset 0 0 0 1px #d6d9df}.fig.contain img{object-fit:contain;padding:8%}
+.fig .i{font-weight:700;font-size:110px;color:#636a76}
 .r{min-width:0;flex:1}
-.d{display:flex;align-items:center;gap:10px;font-size:21px;color:#6b6963}.d i{width:12px;height:12px;display:inline-block}
-.ja .d{font-weight:600}
-.t{font-weight:560;letter-spacing:-.015em;line-height:1.05;margin-top:8px;text-wrap:balance}
-.ja .t{font-weight:800;font-feature-settings:'pkna';line-height:1.28}
-.p{font-style:italic;color:#4a4945;line-height:1.22;margin-top:12px;text-wrap:balance}
-.ja .p{font-style:normal;font-weight:600;line-height:1.5}
-.f{position:absolute;left:64px;right:64px;bottom:38px;display:flex;align-items:flex-end;justify-content:space-between;gap:28px;border-top:2px solid #161615;padding-top:14px}
-.k{font-size:19px;color:#6b6963;font-variant-caps:all-small-caps;letter-spacing:.06em;font-weight:520}
-.ja .k{font-variant-caps:normal;letter-spacing:.04em;font-weight:600;font-size:18px}
-.v{display:flex;align-items:center;gap:16px;font-weight:560;font-size:62px;line-height:1;letter-spacing:-.015em;margin-top:6px}
-.ja .v{font-weight:800;font-size:54px;font-feature-settings:'pkna'}
-.bad{color:#b02a1c}
-.e{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-size:28px;color:#4a4945;margin-top:8px}
-.ja .e{font-weight:600;font-size:26px}
-.m{display:inline-flex;align-items:flex-end;gap:4px}.m i{width:8px;height:28px;background:#a3a097}.m i.on{background:#161615}.m.u i{background:none;box-shadow:inset 0 0 0 1.5px #6b6963}
-.tally{display:flex;gap:44px;margin-top:6px}
-.tally div{display:flex;flex-direction:column;gap:6px}
-.tally b{font-weight:560;font-size:72px;line-height:1;font-variant-numeric:lining-nums}
-.tally span{display:flex;align-items:center;gap:8px;font-size:24px;color:#4a4945}
-.ja .tally span{font-weight:600;font-size:22px}
+.d{font-size:22px;color:#636a76}
+.t{font-weight:700;letter-spacing:-.015em;line-height:1.1;margin-top:8px;text-wrap:balance}
+.ja .t{letter-spacing:0;line-height:1.3}
+.p{color:#444a55;line-height:1.3;margin-top:14px;text-wrap:balance}
+.ja .p{line-height:1.5}
+.f{position:absolute;left:64px;right:64px;bottom:44px;display:flex;align-items:center;gap:20px;font-size:28px;color:#444a55}
+.vt{display:inline-block;color:#16181d;font-weight:700;border-radius:6px;padding:6px 16px;font-size:40px;line-height:1.2}
+.f b{color:#16181d;font-weight:700}
+.counts{position:absolute;left:64px;right:64px;bottom:44px;display:flex;flex-wrap:wrap;gap:14px 18px}
+.counts .vt{font-size:32px;padding:8px 16px}
+.counts .n{font-weight:400;margin-left:10px}
 `;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const len = (s) => [...s].length;
-const titleSize = (t, lang) => (lang === 'en' ? (len(t) <= 22 ? 70 : len(t) <= 34 ? 58 : 48) : len(t) <= 8 ? 66 : len(t) <= 14 ? 54 : 44);
-const phraseSize = (p, lang) => (lang === 'en' ? (len(p) <= 50 ? 34 : len(p) <= 80 ? 29 : 25) : len(p) <= 24 ? 30 : len(p) <= 40 ? 27 : 24);
+const titleSize = (t, lang) => (lang === 'en' ? (len(t) <= 22 ? 64 : len(t) <= 34 ? 54 : 46) : len(t) <= 8 ? 60 : len(t) <= 14 ? 50 : 42);
+const phraseSize = (p, lang) => (lang === 'en' ? (len(p) <= 50 ? 32 : len(p) <= 80 ? 28 : 24) : len(p) <= 24 ? 29 : len(p) <= 40 ? 26 : 23);
 const figures = JSON.parse(readFileSync(join(root, 'data/figures.json'), 'utf8'));
 const head = (lang) => `<!doctype html><html lang="${lang}"><meta charset="utf-8">
 <style>${css}</style><body class="${lang === 'ja' ? 'ja' : ''}">
-<div class="top"><span class="mast">Business Laws</span><span class="tag">${lang === 'en' ? 'How true is it?' : 'それ、どこまで本当？'}</span></div>`;
+<div class="top"><span class="mast">Business Laws</span><span class="tag">${lang === 'en' ? 'Business laws and the evidence behind them' : 'ビジネスの法則と、その証拠'}</span></div>`;
 
 const tmp = mkdtempSync(join(tmpdir(), 'og-'));
 const browser = await chromium.launch();
@@ -104,8 +76,7 @@ let n = 0;
 for (const lang of ['en', 'ja']) {
   const out = join(root, 'public/og', lang);
   if (!existsSync(out)) mkdirSync(out, { recursive: true });
-  const verdictWord = lang === 'en' ? 'How true?' : 'どこまで本当？';
-  const evidenceWord = lang === 'en' ? 'Evidence' : '証拠の強さ';
+  const evidenceWord = lang === 'en' ? 'Evidence:' : '証拠の強さ：';
   for (const { slug, en, ja } of all) {
     if (only && only !== slug) continue;
     const tx = lang === 'en' ? en : ja;
@@ -115,17 +86,13 @@ for (const lang of ['en', 'ja']) {
     const figure = img
       ? `<div class="fig ${fig.kind === 'logo' || fig.fit === 'contain' ? 'contain' : ''}"><img src="${img}" style="${fig.focus === 'top' ? 'object-position:50% 18%' : ''}"></div>`
       : `<div class="fig"><span class="i">${esc(initial)}</span></div>`;
-    const bad = en.verdict === 'myth' || en.verdict === 'overstated';
     const html = `${head(lang)}
       <div class="main">${figure}
-        <div class="r"><div class="d"><i style="background:${colors[en.domain]}"></i>${esc(domainLabel[en.domain][lang])}</div>
+        <div class="r"><div class="d">${esc(domainLabel[en.domain][lang])}</div>
         <div class="t" style="font-size:${titleSize(tx.title, lang)}px">${esc(tx.title)}</div>
         ${tx.phrase === tx.title ? '' : `<div class="p" style="font-size:${phraseSize(tx.phrase, lang)}px">${lang === 'en' ? `“${esc(tx.phrase)}”` : `「${esc(tx.phrase)}」`}</div>`}</div>
       </div>
-      <div class="f">
-        <div><div class="k">${verdictWord}</div><div class="v ${bad ? 'bad' : ''}">${glyph(en.verdict, lang === 'en' ? 44 : 40)}${esc(verdictLabel[en.verdict][lang])}</div></div>
-        <div style="text-align:right"><div class="k">${evidenceWord}</div><div class="e">${meter(en.evidence)}${esc(evidenceLabel[en.evidence][lang])}</div></div>
-      </div></body></html>`;
+      <div class="f">${tag(en.verdict, lang)}<span>${evidenceWord} <b>${esc(evidenceLabel[en.evidence][lang])}</b></span></div></body></html>`;
     await render(html, join(out, `${slug}.png`));
     manifest[`${lang}/${slug}`] = cardKey(lang, en, tx, fig);
     n++;
@@ -134,14 +101,13 @@ for (const lang of ['en', 'ja']) {
     const order = ['holds', 'partly', 'overstated', 'myth', 'untested'];
     const counts = order.map((v) => [v, all.filter((l) => l.en.verdict === v).length]).filter(([, c]) => c > 0);
     const html = `${head(lang)}
-      <div style="margin-top:46px;font-weight:${lang === 'en' ? 560 : 900};font-size:${lang === 'en' ? 54 : 46}px;line-height:${lang === 'en' ? 1.12 : 1.4};letter-spacing:${lang === 'en' ? '-.015em' : '.02em'};max-width:1040px;text-wrap:balance">${
+      <div style="margin-top:64px;font-weight:700;font-size:${lang === 'en' ? 56 : 48}px;line-height:${lang === 'en' ? 1.15 : 1.4};letter-spacing:${lang === 'en' ? '-.015em' : '0'};max-width:1040px;text-wrap:balance">${
         lang === 'en'
           ? 'Sell the shovels, cross the chasm, anchor first: how much of each business law the evidence supports.'
           : 'ツルハシを売れ、キャズムを越えろ、先に数字を出せ。<br>ビジネスの法則を、証拠がどこまで支えているか。'
       }</div>
-      <div class="f"><div><div class="k">${lang === 'en' ? `${all.length} laws, how true?` : `${all.length} の法則、どこまで本当？`}</div>
-        <div class="tally">${counts.map(([v, c]) => `<div><b>${c}</b><span class="${v === 'myth' || v === 'overstated' ? 'bad' : ''}">${glyph(v, 20)}${esc(verdictLabel[v][lang])}</span></div>`).join('')}</div></div>
-      </div></body></html>`;
+      <div class="counts">${counts.map(([v, c]) => `<span class="vt" style="background:${VB[v]}">${esc(verdictLabel[v][lang])}<span class="n">${c}</span></span>`).join('')}</div>
+      </body></html>`;
     await render(html, join(out, 'site.png'));
     manifest[`${lang}/site`] = siteKey(lang, all.map((l) => l.en.verdict));
     n++;
