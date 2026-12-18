@@ -15,7 +15,8 @@
     "hammurabi": "node scripts/sync-hammurabi.mjs",
     "hammurabi:check": "node scripts/sync-hammurabi.mjs --check",
     "figures": "node scripts/fetch-figures.mjs",
-    "fonts": "node scripts/latin-fonts.mjs && node scripts/subset-fonts.mjs"
+    "fonts": "node scripts/latin-fonts.mjs && node scripts/subset-fonts.mjs",
+    "e2e": "node tests/e2e.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

@@ -1,0 +1,101 @@
+// End-to-end checks against a built site: search, filters and sorting,
+// compare, language switch, citations, theme, fonts, links and phone layout.
+//   npm run build && npx astro preview --port 4322 &   then   npm run e2e
+// Point it at another copy with B=https://kanywst.github.io/business-laws
+import { chromium } from 'playwright';
+
+const B = process.env.B ?? 'http://localhost:4322/business-laws';
+const ok = (c, m) => { console.log(`${c ? '✓' : '✗'} ${m}`); if (!c) process.exitCode = 1; };
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const errors = [];
+page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+page.on('pageerror', (e) => errors.push(e.message));
+
+await page.goto(`${B}/`);
+await page.keyboard.press('/');
+await page.fill('#search-input', 'ツルハシ');
+await page.locator('#search-results li').first().waitFor({ timeout: 10000 }).catch(() => {});
+ok((await page.locator('#search-results li').count()) >= 1, 'search: katakana query');
+await page.fill('#search-input', 'kahneman');
+await page.waitForFunction(() => document.querySelector('#search-results li')?.textContent?.match(/Kahneman|Anchoring|Prospect|Peak|Planning|Framing/i), null, { timeout: 10000 }).catch(() => {});
+ok((await page.locator('#search-results li').count()) >= 1, 'search: person');
+ok((await page.getAttribute('#search-input', 'aria-activedescendant')) === 'sr-0', 'combobox: active descendant set');
+ok((await page.locator('#search-results a').count()) === 0, 'options contain no links');
+await page.keyboard.press('Enter');
+await page.waitForURL(/\/laws\/[a-z]/);
+ok(true, `search Enter -> ${page.url().replace(B, '')}`);
+
+await page.goto(`${B}/laws/?verdict=overstated`);
+ok((await page.locator('#rows tr:not([hidden])').count()) === 8, 'filter from URL: overstated = 8');
+await page.click('#reset');
+ok((await page.locator('#rows tr:not([hidden])').count()) === 30, 'reset shows 30');
+await page.click('th[data-sort="evidence"] button');
+ok((await page.getAttribute('th[data-sort="evidence"]', 'aria-sort')) === 'descending', 'sort by evidence: aria-sort descending');
+ok((await page.locator('#rows tr').first().getAttribute('data-evidence')) === 'strong', 'strongest evidence first');
+ok(page.url().includes('sort=evidence:desc') || page.url().includes('sort=evidence%3Adesc'), 'sort kept in URL');
+
+await page.goto(`${B}/compare/?l=anchoring,framing-effect,peak-end-rule`);
+ok((await page.locator('#board [data-rendered]').count()) === 3, 'compare: 3 columns');
+
+await page.goto(`${B}/laws/choice-overload/?x=1#sources`);
+await page.click('[data-lang-switch]');
+ok(page.url().includes('/ja/laws/choice-overload/?x=1#sources'), 'language switch keeps query and hash');
+
+await page.goto(`${B}/laws/choice-overload/`);
+await page.hover('.prose-law .cite >> nth=0');
+ok(await page.locator('#cite-pop').isVisible(), 'citation popover on hover');
+ok((await page.locator('#cite-pop').innerText()).length > 10, 'popover has source text');
+ok((await page.locator('.prose-law .cite >> nth=0').getAttribute('aria-describedby')) === 'cite-pop', 'cite described by popover');
+await page.keyboard.press('Escape');
+ok(!(await page.locator('#cite-pop').isVisible()), 'Esc hides popover');
+const back = await page.locator('.source-row a[href^="#ref-"]').first().getAttribute('href');
+ok((await page.locator(back).count()) === 1, `back-link target exists (${back})`);
+ok((await page.locator('header .figure img').count()) === 1, 'law picture rendered');
+
+await page.emulateMedia({ colorScheme: 'light' });
+await page.evaluate(() => localStorage.removeItem('theme'));
+await page.reload();
+const t = async () => page.evaluate(() => [document.documentElement.dataset.theme, document.documentElement.classList.contains('dark')]);
+ok(JSON.stringify(await t()) === '["auto",false]', 'theme auto');
+await page.click('#theme-toggle');
+ok(JSON.stringify(await t()) === '["light",false]', 'theme light');
+await page.click('#theme-toggle');
+ok(JSON.stringify(await t()) === '["dark",true]', 'theme dark');
+await page.reload();
+ok(JSON.stringify(await t()) === '["dark",true]', 'theme persists');
+await page.click('#theme-toggle');
+ok(JSON.stringify(await t()) === '["auto",false]', 'theme back to auto');
+
+// a Japanese page fetches only the site's own subset fonts
+const fontReqs = [];
+const fp = await browser.newPage();
+fp.on('request', (r) => r.resourceType() === 'font' && fontReqs.push(r.url()));
+await fp.goto(`${B}/ja/laws/peak-end-rule/`, { waitUntil: 'networkidle' });
+ok(fontReqs.every((u) => /\/fonts\/(literata(-italic)?|public-sans|shippori-mincho-(600|800))\.woff2$/.test(u)) && fontReqs.length <= 5, `ja font requests: ${fontReqs.length} (${fontReqs.map((u) => u.split('/').pop()).join(', ')})`);
+await fp.close();
+
+// internal links
+const seen = new Set(); const bad = [];
+const queue = [`${B}/`, `${B}/ja/`];
+while (queue.length) {
+  const u = queue.shift();
+  if (seen.has(u)) continue; seen.add(u);
+  const r = await page.goto(u);
+  if (!r || r.status() !== 200) { bad.push(`${r?.status()} ${u}`); continue; }
+  const hrefs = await page.$$eval('a[href]', (as) => as.map((a) => a.href).filter((h) => typeof h === 'string'));
+  for (const h of hrefs) { const x = h.split('#')[0].split('?')[0]; if (x.startsWith(B) && !seen.has(x) && !x.endsWith('.png') && !x.endsWith('.xml') && !x.endsWith('.json')) queue.push(x); }
+}
+ok(bad.length === 0, `internal links: ${seen.size} pages, broken ${bad.length} ${bad.join(' ')}`);
+
+// mobile overflow
+const m = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const over = [];
+for (const p of ['/', '/ja/', '/laws/', '/ja/laws/', '/laws/hawthorne-effect/', '/ja/laws/sell-shovels/', '/compare/?l=anchoring,framing-effect', '/ja/compare/?l=anchoring,framing-effect,peak-end-rule', '/timeline/', '/ja/timeline/', '/glossary/', '/ja/about/', '/about/']) {
+  await m.goto(B + p);
+  const w = await m.evaluate(() => document.documentElement.scrollWidth);
+  if (w > 390) over.push(`${p}=${w}`);
+}
+ok(over.length === 0, `mobile overflow at 390px: ${over.join(' ') || 'none'}`);
+ok(errors.length === 0, `console errors: ${errors.length} ${errors.slice(0, 3).join(' | ')}`);
+await browser.close();
