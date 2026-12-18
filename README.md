@@ -30,7 +30,7 @@ Each law is also classified by domain (markets, organizations, decisions, market
 content/laws/en/<slug>.md    structured fields, sources and the English text
 content/laws/ja/<slug>.md    Japanese text
 content/glossary/            terms that get mixed up
-src/emblems/<slug>.svg       one pictogram per law
+data/figures.json            the picture for each law and its credit
 data/hammurabi.json          Hammurabi's slugs, to keep the two from overlapping
 data/exclusions.json         candidates we turned down, and why
 src/                         the Astro site, which only renders content/
@@ -44,6 +44,8 @@ Read [docs/criteria.md](docs/criteria.md) for what belongs here and [docs/adding
 npm ci
 npm run validate   # schema, en/ja parity, citations, Hammurabi overlap
 npm run map        # redraw the image above
+npm run figures    # fetch pictures listed in data/figures.json
+npm run og         # render share cards
 npm run dev
 ```
 

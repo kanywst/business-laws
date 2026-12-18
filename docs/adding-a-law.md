@@ -13,15 +13,16 @@ Start from `templates/law.en.md` and `templates/law.ja.md`. Check `docs/criteria
 2. Find the earliest documented appearance and read it yourself. If you only find people repeating it, say so: `attribution.status: secondhand` or `unverified`, and write "Unverified" / 「未確認」 rather than guessing.
 3. Find the strongest evidence for and against it: original studies, meta-analyses, failed replications, critiques.
 4. Write the five body sections in both languages. Both files must have the same five `##` headings in the same order (`Origin, Mechanism, In practice, Where it breaks, Evidence` / `由来, 仕組み, 適用例, 反例・限界, 証拠`).
-5. Draw the emblem: `src/emblems/<slug>.svg` (see [emblems.md](emblems.md)).
-6. Run `npm run validate`, `npm run map` (the README image) and `npm run build`. Commit the regenerated `docs/map-*.svg` with the entry; CI fails if they are stale.
+5. Choose the picture (see [Pictures](#pictures)), add it to `data/figures.json` and run `npm run figures`.
+6. Run `npm run og -- <slug>` (share cards), `npm run validate`, `npm run map` (the README image) and `npm run build`. Commit the regenerated `docs/map-*.svg`, `public/og/` and `public/figures/` files with the entry; CI fails if they are stale or missing.
 
 ## Fields
 
 | Field | Meaning |
 | --- | --- |
-| `phrase` | The saying in the form people actually repeat it. Shown next to the emblem. Keep it short. |
+| `phrase` | The saying in the form people actually repeat it. Shown beside the picture. Keep it short. |
 | `summary` | What it claims and how far that holds, in one or two sentences. Not a restatement of the phrase. |
+| `holds` / `fails` | One sentence each: the part of the popular claim the evidence supports, and the part it does not (or, for `untested`, what nobody has tested). Only restate what the body already cites. |
 | `domain` | `market` (market and competition), `organization` (organizations and people), `decision` (decisions and cognitive bias), `marketing` (marketing and consumer behaviour), `innovation`, `risk` (risk and uncertainty). |
 | `kind` | `empirical` (a pattern found in data or experiments), `rule-of-thumb` (practitioner experience, no systematic test), `aphorism` (a saying or metaphor), `theory` (a formal model or framework). |
 | `evidence` | How much evidence there is. See the grading below. |
@@ -53,3 +54,25 @@ Grade the claim as people use it, not the narrowest version. The jam study is a 
 - Say plainly when a popular story is wrong (a misattributed quote, a study that did not replicate).
 - Keep each section short: two to five sentences, or a short list.
 - Japanese is written for Japanese readers, not translated word by word. Same facts, same sources, same headings. Use the display labels for grades in prose (「弱い」「言い過ぎ」), never the field values (`weak`, `overstated`).
+
+## Pictures
+
+Each law has one small picture beside its title: a portrait of the person who coined or popularised it, a company logo when the law is about a company, or a scene from the original case. It must be on Wikimedia Commons under a free licence (public domain, CC0, CC BY, CC BY-SA). No invented icons.
+
+Add an entry to `data/figures.json`:
+
+```json
+"sell-shovels": {
+  "kind": "scene",
+  "subject": "Gold miners in California, 1850s",
+  "subject_ja": "1850 年代カリフォルニアの金鉱掘り",
+  "file": "File:Example.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Example.jpg",
+  "author": "Unknown photographer",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "focus": "top"
+}
+```
+
+`kind` is `portrait`, `scene` or `logo`. `focus: top` keeps faces in the crop. `crop: [x, y, w, h]` (fractions of the original) cuts a small subject out first; `fit: "contain"` keeps a diagram whole on white. When nothing free fits, set `file` to `null` and say why in `why`; the page then shows the title's first letter. `npm run figures` downloads the picture and crops it to a 320 px square in `public/figures/`. Photos are shown in greyscale; logos as published. Credits appear on the law page and in the About page.
