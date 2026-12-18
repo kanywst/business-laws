@@ -58,6 +58,14 @@ sources:
     url: https://pubmed.ncbi.nlm.nih.gov/16382081/
     accessed: 2026-12-18
     kind: study
+  - id: mussweiler-2000
+    title: "Overcoming the Inevitable Anchoring Effect: Considering the Opposite Compensates for Selective Accessibility"
+    author: Thomas Mussweiler, Fritz Strack, Tim Pfeiffer
+    year: 2000
+    publisher: Personality and Social Psychology Bulletin
+    url: https://doi.org/10.1177/01461672002611010
+    accessed: 2026-12-19
+    kind: study
   - id: many-labs-2014
     title: "Investigating Variation in Replicability: A \"Many Labs\" Replication Project"
     author: Richard A. Klein et al.
@@ -74,8 +82,16 @@ sources:
     url: https://online.ucpress.edu/collabra/article/6/1/19/113066/Do-Incidental-Environmental-Anchors-Bias-Consumers
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you negotiate over something you can price:** make the first offer, and make it ambitious but defensible. In negotiation experiments the side that made the first offer got the better deal, and first offers strongly predicted the final price {{galinsky-mussweiler-2001}}.
+- **When the other side names a number first:** before you answer, think about your own walk-away alternative, their likely limit or your own target. Thinking about any of these erased the first offer's advantage {{galinsky-mussweiler-2001}}.
+- **When you have to estimate after seeing a number:** list reasons the number could be wrong. Experts who wrote down arguments against a given value were pulled toward it less {{mussweiler-2000}}.
+- **Do not count on experience to protect you:** real estate agents were pulled by the listing price as much as students were, most did not notice, and judges anchored on a number from a dice roll {{northcraft-neale-1987,englich-2006}}.
+- **Do not bother with background numbers:** a high number in a shop's name or on a sign did not raise what people would pay in three high-powered studies {{shanks-2020}}.
 
 ## Origin
 

@@ -81,9 +81,24 @@ sources:
     publisher: Journal of Marketing
     url: https://repub.eur.nl/pub/77778
     accessed: 2026-12-18
-    kind: critique
-reviewed: 2026-12-18
+    kind: study
+  - id: appel-muller-2021
+    title: "Adoption patterns over time: a replication"
+    author: Gil Appel, Eitan Muller
+    year: 2021
+    publisher: Marketing Letters
+    url: https://doi.org/10.1007/s11002-021-09578-4
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you start selling to mainstream buyers:** move marketing effort toward them and get word of mouth going among them, rather than relying only on early users to vouch for you. In Goldenberg, Libai and Muller's simulations, a sales dip appeared in more than half of cases when early and mainstream buyers barely communicated, and in fewer than 5% when they talked about as much as buyers within each group. But the authors note that firms have only limited control over word of mouth, and conclude that, for a fixed budget, shifting marketing effort from the early market to the main market and stimulating word of mouth within the main market shrinks the dip more efficiently {{glm-2002}}. We found no field study that tested these actions; this follows from the model, not from a trial.
+- **When you choose a launch plan:** treat “win one niche first” as one option, not a proven rule. We found no study that compares niche-first with other launch strategies; the sales-data studies cited here test why dips happen, not which launch plan avoids them {{chandrasekaran-tellis-2011,glm-2002}}.
+- **When sales fall after a period of growth:** work out the cause before reaching for the chasm playbook. Across 19 countries, chasms and technology cycles explained the dips for information and entertainment products, but business cycles and technology cycles explained them for kitchen and laundry products {{chandrasekaran-tellis-2011}}. Better references will not fix a recession.
+- **When you plan cash for a mass-market product:** allow for a long dip in category sales. For 10 products across 19 countries, the dip began on average nine years after takeoff at about 30% penetration, cut sales by 29% at its lowest, and lasted eight years {{chandrasekaran-tellis-2011}}. These are sales of whole product categories in a country, not of one firm, and they are products that did reach the mass market, so the data say nothing about a startup that stalls after its first few customers. In recent US consumer electronics, dips have become rarer, shorter and shallower than in 1999 {{appel-muller-2021}}.
 
 ## Origin
 
@@ -101,8 +116,8 @@ Early adopters are visionaries buying “some kind of change agent” to “get 
 
 ## Where it breaks
 
-A mid-growth dip is not proof of a chasm. Across 10 products in 19 countries, Chandrasekaran and Tellis found saddles in 148 product-country cases, but the evidence supported chasms and technology cycles for information and entertainment products, and business cycles and technology cycles for kitchen and laundry products {{chandrasekaran-tellis-2011}}. The average saddle began nine years after takeoff at about 30% penetration, which is well past the small early market Moore describes {{chandrasekaran-tellis-2011}}. In Goldenberg, Libai and Muller's simulations, a saddle appeared in more than half of cases only when communication between the early and main markets was weak, and in fewer than 5% when it was close to within-market levels {{glm-2002}}. Nothing in these studies tests whether the niche-first prescription works better than other launch strategies.
+A mid-growth dip is not proof of a chasm. Across 10 products in 19 countries, Chandrasekaran and Tellis found saddles in 148 product-country cases, but the evidence supported chasms and technology cycles for information and entertainment products, and business cycles and technology cycles for kitchen and laundry products {{chandrasekaran-tellis-2011}}. The average saddle began nine years after takeoff at about 30% penetration, which is well past the small early market Moore describes {{chandrasekaran-tellis-2011}}. In Goldenberg, Libai and Muller's simulations, a saddle appeared in more than half of cases only when communication between the early and main markets was weak, and in fewer than 5% when it was close to within-market levels; the authors add that their results do not necessarily support Moore's view that the two markets do not communicate at all {{glm-2002}}. A replication on the same US consumer electronics data source, updated to 2021, found fewer saddles, and shorter and shallower ones, than in 1999 {{appel-muller-2021}}. Nothing in these studies tests whether the niche-first prescription works better than other launch strategies.
 
 ## Evidence
 
-The chasm is a practitioner's framework; Moore describes the model as derived from an abstraction of the histories of flagship high-tech products {{moore-2014}}. Sales data show the predicted dip is common: Goldenberg, Libai and Muller found it in between one-third and one-half of consumer-electronics cases {{glm-2002}}, and it recurs across countries {{chandrasekaran-tellis-2011}}. But the dip has rival explanations and the strategic advice has no systematic test, so the grade is Weak and the verdict Partly true.
+The chasm is a practitioner's framework; Moore describes the model as derived from an abstraction of the histories of flagship high-tech products {{moore-2014}}. Sales data show the predicted dip is common: Goldenberg, Libai and Muller found it in between one-third and one-half of consumer-electronics cases {{glm-2002}}, and it recurs across countries {{chandrasekaran-tellis-2011}}, though it has become less common in US consumer electronics since 1999 {{appel-muller-2021}}. But the dip has rival explanations and the strategic advice has no systematic test, so the grade is Weak and the verdict Partly true.

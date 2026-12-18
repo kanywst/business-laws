@@ -84,8 +84,24 @@ sources:
     url: https://www.sec.gov/Archives/edgar/data/0000858877/000089161801500638/f72390ex99-1.txt
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+  - id: greenwood-2019
+    title: Bubbles for Fama
+    author: Robin Greenwood, Andrei Shleifer, Yang You
+    year: 2019
+    publisher: Journal of Financial Economics 131(1), 20-43 (NBER Working Paper 23191 abstract)
+    url: https://www.nber.org/papers/w23191
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you are tempted to join a boom yourself:** look at the jobs that serve it, not only the prize. In the California gold rush, economic outcomes “were generally small or even zero for miners but were positive and large for nonminers” {{clay-jones-2008}}. That is one boom, and “nonminers” covers far more than tool sellers.
+- **When you invest in a supplier to a boom:** check whether the buyers' own revenue can pay for what they buy. Cahn estimated that AI end-revenue would need to cover about $600B a year to justify the infrastructure being bought {{sequoia-600b}}. When it cannot, the supplier falls with the rush: Cisco went from bookings growth above 70% to 30% negative growth within months and took a $2.2 billion excess inventory charge {{cisco-q3-2001}}.
+- **When a supplier's industry has already run up sharply:** read it as a higher chance of a crash, not a forecast of lower average returns. In US industry returns for 1926–2014, sharp run-ups did not predict unusually low returns on average but did predict “a substantially heightened probability of a crash”, and volatility, turnover, share issuance and the path of the run-up helped forecast it {{greenwood-2019}}.
+- **When you start a supplier business in a boom:** plan for the product turning into a commodity. Cahn argues GPU compute is “increasingly turning into a commodity, metered per hour”, with new entrants flooding in and fast chip progress depreciating older hardware {{sequoia-600b}}.
+- **When someone cites Nvidia as proof the strategy works:** we found no systematic study comparing suppliers with entrants across booms; the modern evidence is cases that fit either side {{nvidia-fy2026,cisco-q3-2001}}.
 
 ## Origin
 

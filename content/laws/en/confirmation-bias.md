@@ -83,8 +83,39 @@ sources:
     url: https://doi.org/10.1080/00335557743000053
     accessed: 2026-12-18
     kind: study
-reviewed: 2026-12-18
+  - id: lord-1984
+    title: "Considering the opposite: a corrective strategy for social judgment"
+    author: "Charles G. Lord, Mark R. Lepper, Elizabeth Preston"
+    year: 1984
+    publisher: "Journal of Personality and Social Psychology"
+    url: "https://pubmed.ncbi.nlm.nih.gov/6527215/"
+    accessed: 2026-12-19
+    kind: study
+  - id: schulz-hardt-2002
+    title: "Productive conflict in group decision making: genuine and contrived dissent as strategies to counteract biased information seeking"
+    author: "Stefan Schulz-Hardt, Marc Jochims, Dieter Frey"
+    year: 2002
+    publisher: "Organizational Behavior and Human Decision Processes"
+    url: "https://www.psych.uni-goettingen.de/de/ecosop/publikationen/publications-folder/stefan-schulz-hardt-et-al-2002b"
+    accessed: 2026-12-19
+    kind: study
+  - id: sellier-2019
+    title: "Debiasing Training Improves Decision Making in the Field"
+    author: "Anne-Laure Sellier, Irene Scopelliti, Carey K. Morewedge"
+    year: 2019
+    publisher: "Psychological Science"
+    url: "https://pubmed.ncbi.nlm.nih.gov/31347444/"
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you weigh evidence on something you already believe:** ask what you would expect to see if the opposite were true, and look for it. In two experiments, telling people to consider the opposite corrected biased judgments more than telling them to be as fair and unbiased as possible {{lord-1984}}.
+- **When you plan how to check a hunch:** testing cases you expect to fit is fine and often efficient, so do not drop it {{klayman-ha-1987}}. Add at least one check that would come out differently if you were wrong; Wason's subjects went astray by proposing only triples that fit their own guess {{wason-1960}}.
+- **When a team reviews a proposal:** put someone who genuinely prefers another option in the group rather than appointing a devil's advocate. In an experiment with 201 employees and managers in three-person groups, a real split between a minority and a majority prevented one-sided information search better than devil's advocacy did {{schulz-hardt-2002}}.
+- **Do not rely on knowing about the bias:** Kahneman, Lovallo and Sibony write that, in their experience, awareness of biases has done little to improve business decisions; that is an observation, not a study {{kahneman-2011-hbr}}. Training has been tested: among 290 graduate students, those who had a one-shot debiasing training before an unannounced business case were 19% less likely to pick the inferior hypothesis-confirming solution {{sellier-2019}}.
 
 ## Origin
 
@@ -97,7 +128,7 @@ Nickerson defines the bias as “the seeking or interpreting of evidence in ways
 ## In practice
 
 - In a field experiment with 502 investors on a large South Korean stock message board, investors favoured messages that supported their prior view; those who did were more overconfident, traded more and expected higher returns than was warranted {{park-2013}}.
-- Kahneman, Lovallo and Sibony open their HBR article on reviewing big proposals by noting that confirmation bias “leads people to ignore evidence that contradicts their preconceived notions”, and that awareness of biases has done little to improve business decisions {{kahneman-2011-hbr}}. The article is about checking a team's proposal for such biases, since knowing about them is not enough.
+- Kahneman, Lovallo and Sibony open their HBR article on reviewing big proposals by noting that confirmation bias “leads people to ignore evidence that contradicts their preconceived notions”, and that, in their experience, awareness of biases has done little to improve business decisions {{kahneman-2011-hbr}}. The article is about checking a team's proposal for such biases, since knowing about them is not enough.
 
 ## Where it breaks
 

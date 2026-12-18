@@ -14,6 +14,8 @@ attribution:
 hammurabi_notes: {} # hammurabi-slug: Hammurabi 版との違い
 ---
 
+## どうすればいいか
+
 ## 由来
 
 ## 仕組み

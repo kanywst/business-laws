@@ -55,8 +55,39 @@ sources:
     url: https://doi.org/10.1080/00913367.2015.1018460
     accessed: 2026-12-18
     kind: review
-reviewed: 2026-12-18
+  - id: bornstein-dagostino-1994
+    title: "The Attribution and Discounting of Perceptual Fluency: Preliminary Tests of a Perceptual Fluency/Attributional Model of the Mere Exposure Effect"
+    author: Robert F. Bornstein, Paul R. D'Agostino
+    year: 1994
+    publisher: Social Cognition
+    url: https://doi.org/10.1521/soco.1994.12.2.103
+    accessed: 2026-12-19
+    kind: study
+  - id: fazio-2015
+    title: "Knowledge does not protect against illusory truth"
+    author: Lisa K. Fazio, Nadia M. Brashier, B. Keith Payne, Elizabeth J. Marsh
+    year: 2015
+    publisher: "Journal of Experimental Psychology: General"
+    url: https://doi.org/10.1037/xge0000098
+    accessed: 2026-12-19
+    kind: study
+  - id: brashier-2020
+    title: "An initial accuracy focus prevents illusory truth"
+    author: Nadia M. Brashier, Emmaline D. Eliseev, Elizabeth J. Marsh
+    year: 2020
+    publisher: Cognition
+    url: https://doi.org/10.1016/j.cognition.2019.104054
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you plan how often an ad runs:** spread the exposures out instead of bunching them. In a meta-analysis of ad repetition experiments, brand attitude peaked at about ten exposures; spaced exposures strengthened the effect on attitude, while massed exposures mainly helped recall {{schmidt-eisend-2015}}.
+- **When liking has stopped rising:** stop adding frequency. Across 268 curves from 81 articles, liking rose and then fell as exposures piled up {{montoya-2017}}. In ad experiments the gain in attitude also decayed over time, so an old burst of exposures does not hold up today's liking {{schmidt-eisend-2015}}.
+- **When a brand feels right mostly because you keep seeing it:** name that reason to yourself before you choose. In two lab experiments, information that let people trace their sense of familiarity to the earlier exposures lowered their ratings of the stimuli, and information that discouraged that attribution raised them {{bornstein-dagostino-1994}}. We found no test with real brands, and in the first experiment the exposures were subliminal.
+- **When an ad claim feels true because you have heard it often:** check it the first time you meet it. In a related effect, repeated statements were rated as truer even by people who knew the right answer {{fazio-2015}}. Rating each claim's accuracy at first exposure wiped out that illusion later, but only when people had the relevant knowledge {{brashier-2020}}.
 
 ## Origin
 
@@ -64,7 +95,7 @@ Robert Zajonc stated the hypothesis in a 1968 monograph: “mere repeated exposu
 
 ## Mechanism
 
-“Mere” exposure means only that the stimulus is made perceptible, with no reward or argument attached {{zajonc-1968}}. A common explanation is that a familiar stimulus is easier to process and that ease is felt as liking, but a 2017 meta-analysis concluded that existing models of the effect “do not adequately account for the findings” {{montoya-2017}}. Bornstein's review of two decades of studies looked at what changes the size of the effect: stimulus type and complexity, exposure time, the interval between exposures and characteristics of the viewer {{bornstein-1989}}.
+“Mere” exposure means only a condition that makes the stimulus accessible to perception {{zajonc-1968}}. A common explanation is that a familiar stimulus is easier to process and that ease is felt as liking, but a 2017 meta-analysis concluded that existing models of the effect “do not adequately account for the findings” {{montoya-2017}}. Bornstein's review of two decades of studies looked at what changes the size of the effect: stimulus type and complexity, exposure time, the interval between exposures and characteristics of the viewer {{bornstein-1989}}.
 
 ## In practice
 

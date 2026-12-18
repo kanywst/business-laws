@@ -100,8 +100,47 @@ sources:
     url: "https://econpapers.repec.org/RePEc:oup:qjecon:v:110:y:1995:i:1:p:73-92."
     accessed: 2026-12-18
     kind: study
-reviewed: 2026-12-18
+  - id: fryer-2022
+    title: "Enhancing the Efficacy of Teacher Incentives through Framing: A Field Experiment"
+    author: "Roland G. Fryer, Steven D. Levitt, John A. List, Sally Sadoff"
+    year: 2022
+    publisher: "American Economic Journal: Economic Policy"
+    url: "https://doi.org/10.1257/pol.20190287"
+    accessed: 2026-12-19
+    kind: study
+  - id: thaler-benartzi-2004
+    title: "Save More Tomorrow: Using Behavioral Economics to Increase Employee Saving"
+    author: "Richard H. Thaler, Shlomo Benartzi"
+    year: 2004
+    publisher: "Journal of Political Economy"
+    url: "https://www.anderson.ucla.edu/documents/areas/fac/accounting/save_more_tomorrow.pdf"
+    accessed: 2026-12-19
+    kind: study
+  - id: thaler-1997
+    title: "The Effect of Myopia and Loss Aversion on Risk Taking: An Experimental Test"
+    author: "Richard H. Thaler, Amos Tversky, Daniel Kahneman, Alan Schwartz"
+    year: 1997
+    publisher: "The Quarterly Journal of Economics"
+    url: "https://doi.org/10.1162/003355397555226"
+    accessed: 2026-12-19
+    kind: study
+  - id: gneezy-potters-1997
+    title: "An Experiment on Risk Taking and Evaluation Periods"
+    author: "Uri Gneezy, Jan Potters"
+    year: 1997
+    publisher: "The Quarterly Journal of Economics"
+    url: "https://doi.org/10.1162/003355397555217"
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you design a bonus:** framing it as money the person will lose on failure can beat promising the same amount on success, but run a test before relying on it. In a Chinese factory, framing the bonus as a loss lifted team productivity by about 1% over the gain framing {{hossain-list-2012}}. For teachers paid up front with a clawback, maths scores rose by 0.124 standard deviations over two waves, with large effects in the first wave and none in the second; the end-of-year gain version gave about 0.051, not statistically significant {{fryer-2022}}.
+- **When you ask people to accept a cut, such as saving more:** time it so take-home pay does not fall. Save More Tomorrow raised contributions only after pay rises; 78% of those offered joined, and their saving rate rose from 3.5% to 13.6% over 40 months {{thaler-benartzi-2004}}. The plan also relied on advance commitment and inertia, so not all of that is loss aversion.
+- **When you hold long-term risky investments:** look at the results less often. In one lab experiment, investors who got the most frequent feedback took the least risk and earned the least money {{thaler-1997}}; in another, the more often returns were evaluated, the more risk averse people were {{gneezy-potters-1997}}.
+- **Do not plug in "losses count double":** meta-analytic estimates run from 1.31 to 1.955 depending on the data and method {{walasek-2024,brown-2024}}, and Gal and Rucker concluded that current evidence does not show losses, on balance, outweigh gains {{gal-rucker-2018}}. Measure the effect in your own setting before you build a price or a product on it.
 
 ## Origin
 

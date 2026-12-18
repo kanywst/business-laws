@@ -92,8 +92,40 @@ sources:
     url: https://ora.ox.ac.uk/objects/uuid:1995349e-a5c7-4d85-98f4-d0c00cce2d75/files/mc585fe9f557b210e51b0014842bbea6b
     accessed: 2026-12-18
     kind: secondary
-reviewed: 2026-12-18
+  - id: batselier-vanhoucke-2016
+    title: "Practical Application and Empirical Evaluation of Reference Class Forecasting for Project Management"
+    author: "Jordy Batselier, Mario Vanhoucke"
+    year: 2016
+    publisher: "Project Management Journal"
+    url: "https://doi.org/10.1177/875697281604700504"
+    accessed: 2026-12-19
+    kind: study
+  - id: buehler-1997
+    title: "The Role of Motivated Reasoning in Optimistic Time Predictions"
+    author: "Roger Buehler, Dale Griffin, Heather MacDonald"
+    year: 1997
+    publisher: "Personality and Social Psychology Bulletin"
+    url: "https://doi.org/10.1177/0146167297233003"
+    accessed: 2026-12-19
+    kind: study
+  - id: koole-2000
+    title: "Overcoming the planning fallacy through willpower: effects of implementation intentions on actual and predicted task-completion times"
+    author: "Sander Koole, Mascha van't Spijker"
+    year: 2000
+    publisher: "European Journal of Social Psychology"
+    url: "https://research.vu.nl/ws/portalfiles/portal/1681741/Koole%20European%20Journal%20of%20Social%20Psychology%2030%202000%20u.pdf"
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you estimate your own project:** start from how long and how much similar finished projects took, then adjust for what is really different. On real project data, reference class forecasting beat Monte Carlo and earned-value methods for both cost and time {{batselier-vanhoucke-2016}}, and in 2004 the UK Department for Transport and HM Treasury decided to use such uplifts in appraising large transport projects {{flyvbjerg-2006}}.
+- **When you look back at your track record:** write down how those past jobs bear on this one, not just how they went. Recalling past projects alone did not reduce optimism; linking them to the new task did (60% finished by their predicted time, against 38% and 29%), though forecasts were no more accurate in absolute terms {{buehler-1994}}.
+- **When you want a second estimate:** ask someone who is not doing the work. Observers used past experience more and overestimated others' completion times, so expect their number to run long rather than short {{buehler-1994}}.
+- **When there is a reward for finishing early:** treat your own date as the most suspect one and check it against your record. People expecting a tax refund were more overly optimistic about when they would file, and in a lab task a cash incentive for finishing early led to more optimistic forecasts and less attention to past experience {{buehler-1997}}. No study here tested a fix for this case.
+- **When the deadline is fixed:** decide when and where you will do the work. In an experiment with students given an assignment and a fixed deadline, those who made such plans predicted earlier finishes, but their actual completion rose even more, so the optimistic bias shrank {{koole-2000}}.
 
 ## Origin
 
@@ -111,7 +143,7 @@ Kahneman and Tversky traced it to neglect of distributional data and an “inter
 
 ## Where it breaks
 
-The bias is about one's own plans: in Buehler's studies, observers overestimated other people's completion times, and the bias disappeared when people were made to connect past experience to the new prediction {{buehler-1994}}. A review of time-prediction studies found underestimation more common than overestimation in engineering and management studies, but not in psychology studies {{halkjelsvik-2012}}. For large projects, psychology is not the only explanation. Love and Ahiaga-Dagbui argue that splitting cost underestimation into “error or lie” is a false dichotomy and that the data behind it are flawed {{love-2018}}; Flyvbjerg and coauthors reply that critics have offered no valid data against the finding that 86% of large transport projects overrun {{flyvbjerg-2018}}. The underestimate is clear; how much comes from optimism, deliberate lowballing or scope change is still argued.
+The bias is about one's own plans: in Buehler's studies, observers overestimated other people's completion times, and the bias disappeared when people were made to connect past experience to the new prediction {{buehler-1994}}. A review of time-prediction studies found underestimation more common than overestimation in engineering and management studies, but not in psychology studies {{halkjelsvik-2012}}. For large projects, psychology is not the only explanation. Love and Ahiaga-Dagbui argue that splitting cost underestimation into “error or lie” is a false dichotomy and question the methodology and analysis behind it {{love-2018}}; Flyvbjerg and coauthors reply that the critics rely on non-valid data and stand by the finding that 86% of large transport projects overrun {{flyvbjerg-2018}}. The underestimate is clear; how much comes from optimism, deliberate lowballing or scope change is still argued.
 
 ## Evidence
 

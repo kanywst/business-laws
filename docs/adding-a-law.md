@@ -12,7 +12,7 @@ Start from `templates/law.en.md` and `templates/law.ja.md`. Check `docs/criteria
 1. Pick a slug: lowercase English, hyphenated, never changed after publishing (it is the permalink).
 2. Find the earliest documented appearance and read it yourself. If you only find people repeating it, say so: `attribution.status: secondhand` or `unverified`, and write "Unverified" / 「未確認」 rather than guessing.
 3. Find the strongest evidence for and against it: original studies, meta-analyses, failed replications, critiques.
-4. Write the five body sections in both languages. Both files must have the same five `##` headings in the same order (`Origin, Mechanism, In practice, Where it breaks, Evidence` / `由来, 仕組み, 適用例, 反例・限界, 証拠`).
+4. Write the six body sections in both languages. Both files must have the same six `##` headings in the same order (`What to do, Origin, Mechanism, In practice, Where it breaks, Evidence` / `どうすればいいか, 由来, 仕組み, 適用例, 反例・限界, 証拠`).
 5. Choose the picture (see [Pictures](#pictures)), add it to `data/figures.json` and run `npm run figures`.
 6. Run `npm run og -- <slug>` (share cards), `npm run validate`, `npm run map` (the README image) and `npm run build`. Commit the regenerated `docs/map-*.svg`, `public/og/` and `public/figures/` files with the entry, manifests included. CI fails if any of them is missing or was made from older inputs: `public/og/manifest.json` and `public/figures/manifest.json` record what each card and picture was made from, and `npm run validate` compares them with the current entry.
 
@@ -53,6 +53,16 @@ Grade the claim as people use it, not the narrowest version. The jam study is a 
 - Prefer the original paper or book page; for paywalled papers, the publisher's abstract page with DOI is fine.
 - Say plainly when a popular story is wrong (a misattributed quote, a study that did not replicate).
 - Keep each section short: two to five sentences, or a short list.
+
+## What to do
+
+The first section is for the reader who has to act: negotiate, hire, price, decide, or notice when someone is using the law on them. Write it last, from the evidence the other sections cite.
+
+- Three to five bullets. Each opens with the situation in bold (`**When you make the first offer:**` / `**先に金額を出すとき：**`) and says what to do or not do.
+- Every bullet cites a study that tested that action or that directly shows the effect it relies on. When nobody has tested the action, say so in the bullet ("untested, but follows from…" / 「試した研究はないが…」).
+- Cover both sides where they exist: using the law, and defending against it.
+- Where the law breaks, say what not to bother with, so the reader does not act on the popular version.
+- No advice that would fit any law ("be aware of the bias", "think critically"). Knowing about a bias rarely removes it; if the only remedy is awareness, find the study that says whether it works.
 - Japanese is written for Japanese readers, not translated word by word. Same facts, same sources, same headings. Use the display labels for grades in prose (「弱い」「言い過ぎ」), never the field values (`weak`, `overstated`).
 
 ## Pictures

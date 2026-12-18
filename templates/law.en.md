@@ -34,6 +34,10 @@ sources:
 reviewed: 2026-01-01
 ---
 
+## What to do
+
+Three to five bullets, each opening with the situation in bold (**When you negotiate:**, **When someone else anchors first:**). Each says what to do or not do and cites a study that tested that action, or says plainly that it is untested and follows from the evidence below. Include the reader on the receiving end, and what not to do where the law breaks.
+
 ## Origin
 
 Who said it first, when and where, and whether that is documented or only repeated. Cite with {{short-id}}.

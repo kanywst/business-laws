@@ -80,8 +80,24 @@ sources:
     url: https://repub.eur.nl/pub/93644
     accessed: 2026-12-18
     kind: study
-reviewed: 2026-12-18
+  - id: wirtz-2003
+    title: "What to Do on Spring Break? The Role of Predicted, On-Line, and Remembered Experience in Future Choice"
+    author: Derrick Wirtz, Justin Kruger, Christie Napa Scollon, Ed Diener
+    year: 2003
+    publisher: Psychological Science
+    url: https://doi.org/10.1111/1467-9280.03455
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When your service has an unpleasant stretch:** fix the worst moment and make the last minutes the mildest. Patients' remembered pain tracked the peak and the last three minutes {{redelmeier-kahneman-1996}}. In a randomized trial with 682 colonoscopy patients, a short, milder ending lowered rated unpleasantness (4.4 vs 4.9) and slightly raised the rate of coming back for a repeat colonoscopy (odds ratio 1.41) {{redelmeier-2003}}.
+- **When you can afford one improvement:** do not cut average quality to pay for a showpiece moment. The plain average of an experience predicted evaluations about as well as the peak and end did {{alaybek-2022}}, and in service encounters average performance mattered, with positive peaks adding to satisfaction on top of it {{verhoef-2004}}.
+- **Do not count on length:** making an experience longer or shorter barely moves how it is remembered. A meta-analysis found the effect of duration on retrospective evaluations essentially nil {{alaybek-2022}}, and long medical procedures were not remembered as particularly bad {{redelmeier-kahneman-1996}}.
+- **Do not bother with whole days or small freebies:** when people rated a whole day, the duration-weighted average predicted best and endings were ignored {{miron-shatz-2009}}. Adding a less desirable gift after a good one did not lower satisfaction in 988 people aged 2 to 97 {{mah-2019}}.
+- **When you decide whether to repeat a trip or a supplier:** check your notes from the time, not only your memory. In a spring-break study of students, remembered experience, but neither on-line nor anticipated experience, directly predicted wanting to go again, and the authors note that on-line measures may better approximate the actual experience {{wirtz-2003}}. No study has tested whether consulting such notes changes the choice.
 
 ## Origin
 
@@ -94,7 +110,7 @@ Memory does not add up an experience moment by moment. It keeps a few representa
 ## In practice
 
 - Medical service design: in a randomized trial with 682 colonoscopy patients, adding a short, milder interval at the end lowered rated unpleasantness (4.4 vs 4.9) and slightly raised the rate of returning for a repeat colonoscopy (odds ratio 1.41) {{redelmeier-2003}}.
-- Call centres: a study of service encounters found that average performance matters, but that peak moments also shape customer satisfaction significantly {{verhoef-2004}}.
+- Service encounters: a study that modelled a service encounter as a sequence of events found that average performance matters, and that positive peak experiences also matter for satisfaction {{verhoef-2004}}.
 - For customer experience teams the usable version is: fix the worst moment and the ending {{redelmeier-2003}}, add a positive high point {{verhoef-2004}}, and do not neglect overall quality, which predicts ratings about as well {{alaybek-2022}}.
 
 ## Where it breaks
@@ -103,4 +119,4 @@ When people rate a whole day made of many episodes, the duration-weighted averag
 
 ## Evidence
 
-The effect has controlled experiments {{kahneman-1993}}, clinical field data {{redelmeier-kahneman-1996}}, a large randomized trial {{redelmeier-2003}}, and a meta-analysis of 174 effect sizes reporting a large peak-end association (r = 0.581) and an essentially nil effect of duration {{alaybek-2022}}. The grade is Moderate, not Strong: the average predicts about as well as peak and end {{alaybek-2022}}, the rule failed for whole days {{miron-shatz-2009}} and for simple positive experiences {{mah-2019}}, and evidence from commercial settings is thinner than from medicine {{verhoef-2004}}.
+The effect has controlled experiments {{kahneman-1993}}, clinical field data {{redelmeier-kahneman-1996}}, a large randomized trial {{redelmeier-2003}}, and a meta-analysis of 174 effect sizes reporting a large peak-end association (r = 0.581) and an essentially nil effect of duration {{alaybek-2022}}. The grade is Moderate, not Strong: the average predicts about as well as peak and end {{alaybek-2022}}, the rule failed for whole days {{miron-shatz-2009}} and for simple positive experiences {{mah-2019}}, and the commercial evidence cited here is a single service study {{verhoef-2004}}.

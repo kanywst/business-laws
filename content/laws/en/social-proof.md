@@ -36,12 +36,14 @@ sources:
     url: https://archive.org/details/influencehowwhyp0000cial
     accessed: 2026-12-18
     kind: primary
-  - id: asch-summary
-    title: "Asch Conformity Experiment"
-    publisher: Simply Psychology
-    url: https://www.simplypsychology.org/asch-conformity.html
-    accessed: 2026-12-18
-    kind: secondary
+  - id: asch-1955
+    title: "Opinions and Social Pressure"
+    author: Solomon E. Asch
+    year: 1955
+    publisher: Scientific American
+    url: https://doi.org/10.1038/scientificamerican1155-31
+    accessed: 2026-12-19
+    kind: study
   - id: goldstein-2008
     title: "A Room with a Viewpoint: Using Social Norms to Motivate Environmental Conservation in Hotels"
     author: Noah J. Goldstein, Robert B. Cialdini, Vladas Griskevicius
@@ -98,12 +100,58 @@ sources:
     url: https://doi.org/10.2307/1882692
     accessed: 2026-12-18
     kind: secondary
-reviewed: 2026-12-18
+  - id: schultz-2007
+    title: "The constructive, destructive, and reconstructive power of social norms"
+    author: P. Wesley Schultz, Jessica M. Nolan, Robert B. Cialdini, Noah J. Goldstein, Vladas Griskevicius
+    year: 2007
+    publisher: Psychological Science
+    url: https://doi.org/10.1111/j.1467-9280.2007.01917.x
+    accessed: 2026-12-19
+    kind: study
+  - id: he-2022
+    title: "The Market for Fake Reviews"
+    author: Sherry He, Brett Hollenbeck, Davide Proserpio
+    year: 2022
+    publisher: Marketing Science
+    url: https://www.anderson.ucla.edu/sites/default/files/document/2025-08/The%20Market%20for%20Fake%20Reviews.pdf
+    accessed: 2026-12-19
+    kind: study
+  - id: mathur-2019
+    title: "Dark Patterns at Scale: Findings from a Crawl of 11K Shopping Websites"
+    author: Arunesh Mathur, Gunes Acar, Michael J. Friedman, Eli Lucherini, Jonathan Mayer, Marshini Chetty, Arvind Narayanan
+    year: 2019
+    publisher: Proceedings of the ACM on Human-Computer Interaction (CSCW)
+    url: https://arxiv.org/abs/1907.07032
+    accessed: 2026-12-19
+    kind: study
+  - id: ftc-2024
+    title: "Federal Trade Commission Announces Final Rule Banning Fake Reviews and Testimonials"
+    publisher: US Federal Trade Commission
+    year: 2024
+    url: https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials
+    accessed: 2026-12-19
+    kind: secondary
+  - id: caa-stealth-2023
+    title: "令和5年10月1日からステルスマーケティングは景品表示法違反となります (From 1 October 2023, stealth marketing violates the Premiums and Representations Act)"
+    publisher: Consumer Affairs Agency, Japan
+    year: 2023
+    url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/
+    accessed: 2026-12-19
+    kind: secondary
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you remind people who have not acted yet:** tell them most people already have, and that they are in the minority. In UK tax letters, “Nine out of ten people in the UK pay their tax on time. You are currently in the very small minority of people who have not paid us yet.” raised payment by 5.1 percentage points over the standard letter, significantly more than the norm sentence alone {{hallsworth-2017}}.
+- **When your audience already does better than average:** do not just tell them the average. A message giving households their neighbourhood's average energy use cut use among heavy users but raised it among light users; adding a sign of approval or disapproval removed that rebound {{schultz-2007}}.
+- **When you show what is popular:** show a real ranking, and never fake it. Listing the five most popular dishes raised demand for them by 13 to 20%, while listing sample dishes without a popularity claim had no significant effect {{cai-2009}}. In the US, the FTC's 2024 rule bans creating or selling fake reviews and buying or selling fake indicators of social media influence such as bot followers {{ftc-2024}}, and since October 2023 advertising that hides that it is advertising violates Japan's Premiums and Representations Act {{caa-stealth-2023}}.
+- **When you judge a product by its reviews:** read the recent one-star reviews, not just the average. Amazon products that bought fake reviews got a rating boost that faded within two to four weeks; after they stopped buying, average ratings fell and one-star reviews made up a larger share, 70% more than before the purchases {{he-2022}}. Twenty shopping sites showed activity notifications that were randomly generated or hard-coded {{mathur-2019}}. No study has tested this reading habit as a defence.
+- **Do not copy a famous sign and expect it to work:** test it where you are. The hotel-towel norm message did no better than the usual environmental appeal in two German hotels {{bohner-2014}}, five replications each failed on their own and the pooled effect was about 6% more reuse {{scheibehenne-2016}}, and across 89 health trials the small effect of norm messages disappeared after correcting for publication bias {{papakonstantinou-2025}}.
 
 ## Origin
 
-The label is usually credited to Robert Cialdini's 1984 book “Influence: How and Why People Agree to Things” {{cialdini-1984}}; we confirmed the edition but did not read the chapter itself. The underlying finding is older: in Solomon Asch's line-judgement experiments of the early 1950s, people went along with a unanimous but wrong group on about a third (32%) of critical trials, while 25% never conformed {{asch-summary}}.
+The label is usually credited to Robert Cialdini's 1984 book “Influence: How and Why People Agree to Things” {{cialdini-1984}}; we confirmed the edition but did not read the chapter itself. The underlying finding is older: in Solomon Asch's line-judgement experiments, reported in Scientific American in 1955, 123 subjects facing a unanimous wrong majority went along with it in 36.8% of their answers, against under 1% errors when judging alone, and about a quarter of them never went along {{asch-1955}}.
 
 ## Mechanism
 
@@ -117,8 +165,8 @@ When people are unsure what is right, others' choices carry information, so foll
 
 ## Where it breaks
 
-The towel result is the textbook example, and it is shaky. Two German hotel experiments (N = 724 and 204) found that norm messages were no more effective than the standard environmental message, and the effect of a norm about guests in the same room was inconsistent across the two studies; in the first it did significantly worse {{bohner-2014}}. A later analysis reported that each of five replications on its own failed to support the original, and that evidence for the effect appeared only when all studies were pooled {{scheibehenne-2016}}. Social-proof messages that work in one country, hotel or wording cannot be assumed to transfer to another {{bohner-2014}}. Across health behaviours, a 2025 preregistered meta-analysis of 89 randomized trials (n = 85,759) found a small effect that disappeared after correcting for publication bias {{papakonstantinou-2025}}.
+The towel result is the textbook example, and it is shaky. Two German hotel experiments (N = 724 and 204) found that norm messages were no more effective than the standard environmental message, and the effect of a norm about guests in the same room was inconsistent across the two studies; in the first it did significantly worse than the general hotel-guest norm {{bohner-2014}}. A later analysis reported that each of five replications on its own failed to support the original; pooled across all seven experiments, the data strongly favoured an effect, but a modest one, about 6% more towel reuse {{scheibehenne-2016}}. Social-proof messages that work in one country, hotel or wording cannot be assumed to transfer to another {{bohner-2014}}. Across health behaviours, a 2025 preregistered meta-analysis of 89 randomized trials (n = 85,759) found a small effect that disappeared after correcting for publication bias {{papakonstantinou-2025}}.
 
 ## Evidence
 
-There are lab experiments {{asch-summary}}, randomized field experiments with real money at stake {{hallsworth-2017,cai-2009}} and a contested replication record for the best-known marketing study {{goldstein-2008,bohner-2014,scheibehenne-2016}}. The grade is Moderate: the direction is consistent, but effect sizes are modest and depend on the setting, so “show that everyone does it and they will follow” is only partly right.
+There are lab experiments {{asch-1955}}, randomized field experiments with real money at stake {{hallsworth-2017,cai-2009}} and a contested replication record for the best-known marketing study {{goldstein-2008,bohner-2014,scheibehenne-2016}}. The grade is Moderate: the direction is consistent, but effect sizes are modest and depend on the setting, so “show that everyone does it and they will follow” is only partly right.

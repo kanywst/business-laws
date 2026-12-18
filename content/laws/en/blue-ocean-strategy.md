@@ -65,8 +65,15 @@ sources:
     url: https://www.mdpi.com/2076-0760/8/1/28
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you look for a new market:** use the authors' four questions as a way to generate options: which factors the industry competes on could you eliminate, reduce, raise, or create? Yellow Tail dropped wine jargon and offered two choices, red or white {{kim-mauborgne-2004-full}}. We found no study that tested this exercise against other ways of planning, and reviews find few tests of the framework at all {{madsen-slatten-2019}}. Treat it as a source of ideas, not a forecast.
+- **When someone pitches a new-market move with the “61% of profits” figure:** do not read it as your odds of success. That figure comes from the authors' own study of 108 companies {{kim-mauborgne-2004-full}}, and in their 2005 book the authors themselves write that they “don't have data on the hit rate of success of red and blue ocean initiatives”, as a review of the literature points out {{madsen-slatten-2019}}.
+- **When you split money between new markets and the core business:** keep competing in the existing market. In the only industry-level statistical test we found, on Dutch retail, competition still eroded innovation profits, and the authors advised a blend: a good competitive strategy slows that erosion and pays for the search for new markets {{burke-2010}}.
+- **When you have found new space:** plan for imitators. The authors' own best cases went unchallenged “for ten to 15 years” {{kim-mauborgne-2004-full}}, and in Dutch retail competition took about 15 years to wear away the profits of innovation {{burke-2010}}. The competition does not become irrelevant; it arrives later.
 
 ## Origin
 
@@ -88,4 +95,4 @@ The case base was assembled by the authors after the fact. Reviews of the litera
 
 ## Evidence
 
-The evidence is mostly case studies chosen by the authors {{kim-mauborgne-2004-full,kim-mauborgne-2005}}, plus one industry-level statistical test that was broadly supportive but, in its authors' words, “one study doesn't constitute proof” {{burke-2010}}. Critics in the management literature point to selection bias and thin testing {{madsen-slatten-2019}}. The grade is Weak: creating new demand can pay, but “make the competition irrelevant” overstates how long that lasts and how often it works.
+The evidence is mostly case studies chosen by the authors {{kim-mauborgne-2004-full,kim-mauborgne-2005}}, plus one industry-level statistical test that was broadly supportive but, in its authors' words, “one study doesn't constitute proof” {{burke-2010}}. A review also cites a study of more than 500 users of the framework in Finland that found “an advantage in the profitable growth of their sales activities”; we could not read that study itself {{madsen-slatten-2019}}. Critics in the management literature point to selection bias and thin testing {{madsen-slatten-2019}}. The grade is Weak: creating new demand can pay, but “make the competition irrelevant” overstates how long that lasts and how often it works.

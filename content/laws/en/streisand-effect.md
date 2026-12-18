@@ -79,8 +79,40 @@ sources:
     url: https://doi.org/10.1145/3479525
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+  - id: proserpio-zervas-2017
+    title: "Online Reputation Management: Estimating the Impact of Management Responses on Consumer Reviews"
+    author: Davide Proserpio, Georgios Zervas
+    year: 2017
+    publisher: Marketing Science 36(5), 645-665
+    url: https://doi.org/10.1287/mksc.2017.1043
+    accessed: 2026-12-19
+    kind: study
+  - id: ananthakrishnan-2025
+    title: "Book Bans in American Libraries: Impact of Politics on Inclusive Content Consumption"
+    author: Uttara M. Ananthakrishnan, Naveen Basavaraj, Sabari Rajan Karmegam, Ananya Sen, Michael D. Smith
+    year: 2025
+    publisher: Marketing Science 44(4), 933-953
+    url: https://doi.org/10.1287/mksc.2024.0716
+    accessed: 2026-12-19
+    kind: study
+  - id: gmu-2025
+    title: Book bans are not what they seem
+    author: Ali Kaan Tanju
+    year: 2025
+    publisher: Costello College of Business, George Mason University
+    url: https://business.gmu.edu/news/2025-03/book-bans-are-not-what-they-seem
+    accessed: 2026-12-19
+    kind: secondary
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When a customer posts a harsh review or complaint:** answer it in public instead of asking for removal or threatening. TripAdvisor hotels that started responding to reviews got ratings 0.12 stars higher and 12% more reviews, and received fewer but longer negative reviews {{proserpio-zervas-2017}}. The study compared responding with not responding; it did not test removal requests or threats.
+- **Before you send a legal threat over criticism:** assume the letter itself will be published, and judge how it reads to a stranger. Streisand's multimillion-dollar suit over a photo downloaded six times made it an internet hit, downloaded over 420,000 times within a month; the suit was dismissed and she was ordered to pay the defendants' fees {{jansen-martin-2015,rcfp-2003}}. No study has compared threatening with staying silent across many cases; this rests on case analysis.
+- **When you need something taken down:** use the platform's own process rather than a public fight. In the two quantitative checks we found, that mostly did not backfire: among people whose Google-delisted news links UK media then republished, fewer than half became more visible (22 measured on Google Trends, 44 on Twitter), and banning three influencers cut conversation about them on Twitter {{xue-2016,jhaver-2021}}. Do not expect the item to vanish: in 2016, for more than half of the requesters the delisted link still appeared in the first 20 results on google.com {{xue-2016}}.
+- **Do not block or ban something people already use or want:** that is where backfire has been measured. China's 2014 Instagram block sent millions of users to VPNs and on to other blocked sites, and library circulation of the 25 most-banned US books rose 12% after bans, in data from 38 states {{hobbs-roberts-2018,ananthakrishnan-2025,gmu-2025}}.
+- **When you are the one being silenced:** make the attempt public. Banned books that were tweeted about heavily saw an even larger rise in circulation {{ananthakrishnan-2025,gmu-2025}}. Jansen and Martin conclude that media coverage is crucial to triggering backfire and is best approached through respected third parties, but that comes from case analysis, not a test {{jansen-martin-2015}}.
 
 ## Origin
 

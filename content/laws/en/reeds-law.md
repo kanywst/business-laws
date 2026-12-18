@@ -60,8 +60,23 @@ sources:
     url: https://xingzhou.ac.cn/pdf/zhang-JCST15-Tencent_update.pdf
     accessed: 2026-12-18
     kind: study
-reviewed: 2026-12-18
+  - id: backstrom-2006
+    title: "Group Formation in Large Social Networks: Membership, Growth, and Evolution"
+    author: Lars Backstrom, Dan Huttenlocher, Jon Kleinberg, Xiangyang Lan
+    year: 2006
+    publisher: Proceedings of the 12th ACM SIGKDD Conference (author-hosted PDF)
+    url: https://www.cs.cornell.edu/home/kleinber/kdd06-comm.pdf
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When a pitch or model values a network by 2^N:** reject the formula. It makes every new member double a network's value, so 50,010 users would be worth about a thousand times 50,000 {{briscoe-2006}}, and fits to Tencent and Facebook data favoured Metcalfe's N² over Reed's 2^N by far {{zhang-2015}}.
+- **When you add groups to a product:** seed each group through people's existing friends. In LiveJournal and DBLP data, the chance of joining a group rose with the number of friends already in it, with diminishing returns, and for moderate numbers of friends it was significantly higher when those friends knew each other {{backstrom-2006}}. These are observational data; we found no test of seeding groups this way.
+- **When you judge which communities will grow:** do not read a tight-knit group as a growth signal. Groups with a very large number of triangles (three mutual friends) grew significantly less quickly than groups with relatively few {{backstrom-2006}}.
+- **When you decide whether group features are worth building:** count the value of groups people actually form, not every group they could form. Reed's critics accept that group formation adds value but reject giving all possible groups equal value {{briscoe-2006}}. No study we found measured how much group features add to a network's value.
 
 ## Origin
 

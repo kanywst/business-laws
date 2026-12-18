@@ -53,7 +53,7 @@ sources:
     title: "Thrive during a crisis: the role of digital technologies in fostering antifragility in small and medium-sized enterprises"
     author: Vincenzo Corvello, Saverino Verteramo, Isabella Nocella, Salvatore Ammirato
     year: 2022
-    publisher: Journal of Ambient Intelligence and Humanized Computing
+    publisher: Journal of Ambient Intelligence and Humanized Computing 14(11), 14681-14693
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8938723/
     accessed: 2026-12-18
     kind: study
@@ -73,8 +73,40 @@ sources:
     url: https://doi.org/10.1002/sres.2759
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+  - id: fahlenbrach-2021
+    title: "How Valuable Is Financial Flexibility when Revenue Stops? Evidence from the COVID-19 Crisis"
+    author: Rüdiger Fahlenbrach, Kevin Rageth, René M. Stulz
+    year: 2021
+    publisher: Review of Financial Studies 34(11), 5474-5521
+    url: https://doi.org/10.1093/rfs/hhaa134
+    accessed: 2026-12-19
+    kind: study
+  - id: koning-2022
+    title: "Experimentation and Start-up Performance: Evidence from A/B Testing"
+    author: Rembrand Koning, Sharique Hasan, Aaron Chatterji
+    year: 2022
+    publisher: Management Science 68(9), 6434-6453
+    url: https://doi.org/10.1287/mnsc.2021.4209
+    accessed: 2026-12-19
+    kind: study
+  - id: seery-2010
+    title: "Whatever does not kill us: cumulative lifetime adversity, vulnerability, and resilience"
+    author: Mark D. Seery, E. Alison Holman, Roxane Cohen Silver
+    year: 2010
+    publisher: Journal of Personality and Social Psychology 99(6), 1025-1041
+    url: https://pubmed.ncbi.nlm.nih.gov/20939649/
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **Before you call a plan, product or career move antifragile:** check that a large swing would help you more than an equal swing the other way would hurt. That curvature is the formal definition; "we recovered" or "we learned from it" does not meet it {{taleb-douady-2013}}.
+- **When a shock could stop your revenue or income:** build a cash buffer first. In the COVID-19 crash, firms with high financial flexibility saw stock price drops 26% (9.7 percentage points) smaller than low-flexibility firms in the same industry, and the gap persisted in the rebound {{fahlenbrach-2021}}. Slack financial resources were also one of three antecedents in the Italian SME cases {{corvello-2022}}. Both are studies of firms, and what the buffer buys is robustness: neither shows firms gaining from the shock.
+- **When you can test ideas cheaply:** run many small experiments, each with a small, known cost. Start-ups that adopted A/B testing improved performance by 30% to 100% after a year of use, launched more products and dropped bad ideas faster {{koning-2022}}. That study did not measure antifragility; it shows capped-downside bets paying off in one setting.
+- **In your own life, do not seek out hardship to get stronger:** in a multiyear national sample, people with some lifetime adversity reported better mental health and well-being than both people with none and people with a lot {{seery-2010}}. The data are observational, and no study has tested whether adding adversity on purpose helps.
+- **Do not reorganize a firm around "antifragility" as a programme:** in Größler's supply chain simulations the advantage can disappear in highly dynamic situations, and the firm-level evidence is six case studies and one self-report survey {{grossler-2020,corvello-2022,corvello-2023}}.
 
 ## Origin
 

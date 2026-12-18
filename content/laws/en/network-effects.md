@@ -92,8 +92,23 @@ sources:
     url: https://www.sec.gov/Archives/edgar/data/1543151/000119312519103850/d647752ds1.htm
     accessed: 2026-12-18
     kind: primary
-reviewed: 2026-12-18
+  - id: zhu-iansiti-2012
+    title: Entry into platform-based markets
+    author: Feng Zhu and Marco Iansiti
+    year: 2012
+    publisher: Strategic Management Journal 33(1), 88-106
+    url: https://doi.org/10.1002/smj.941
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you launch a product whose value depends on other users:** start where users already deal with each other (one city, one campus, one team) and make that work before spreading. Rohlfs built his model on “communities of interest” and treated starting up a new service as a problem of its own {{rohlfs-1974}}, and Uber says balancing supply and demand in each area may matter more to service quality than the network's absolute size {{uber-s1-2019}}. No controlled study has tested this launch order.
+- **When you enter against a large installed base:** judge the odds by how strong the indirect network effects are and how far ahead buyers look, not by the incumbent's size alone. In Zhu and Iansiti's model, entry success depends on those two things; for Xbox against PlayStation 2 they estimate only a small quality advantage for Xbox, yet place both parameters in the region where PlayStation 2's position is unsustainable {{zhu-iansiti-2012}}. That is a model estimate for one market, not a test of an entry strategy. Being compatible with the incumbent also helps: compatibility “nullifies the competitive advantage of a large installed base” {{klemperer-palgrave}}.
+- **When you hear “network effects” offered as a moat (as an investor or acquirer):** check whether users can use rivals at the same time and whether the network is local. Uber's own filing says the cost to switch is low, drivers move to the platform with the highest earnings, and its network effects “may be overcome by smaller competitors” {{uber-s1-2019}}. Liebowitz and Margolis argue that network effects as market failures, the kind that lock a market onto the wrong network, are “theoretically fragile and empirically undocumented” {{liebowitz-margolis-1994}}.
+- **When you choose a network to build on or buy into:** expect others to pile onto whichever looks likely to win, not the best one. Klemperer notes adopters may all pick a low-quality product because its maker succeeded before; where you can, choose options compatible with the mainstream so you do not have to give up network benefits {{klemperer-palgrave}}. This follows from theory; we found no test of the buyer tactic.
 
 ## Origin
 
@@ -101,7 +116,7 @@ The idea is older than the theory: AT&T's 1908 annual report under Theodore Vail
 
 ## Mechanism
 
-Direct network effects arise when users gain from each other's adoption, as with telephones or fax machines; indirect effects arise through a linked market, as when more hardware users attract more software {{klemperer-palgrave}}. Because buyers want to join the network they expect to win, expectations become self-fulfilling and early leads compound into “tipping” {{klemperer-palgrave}}. The same force makes launch hard: below a critical mass the product is worth little to anyone {{rohlfs-1974}}.
+Direct network effects arise when users gain from each other's adoption, as with telephones or fax machines; indirect effects arise through a linked market, as when more hardware users attract more software {{klemperer-palgrave}}. Because buyers want to join the network they expect to win, expectations become self-fulfilling and early leads compound into “tipping” {{klemperer-palgrave}}. The same force makes launch hard: Rohlfs found that such markets typically have several possible equilibria at a given price, and treated starting up a new service as a problem of its own {{rohlfs-1974}}.
 
 ## In practice
 
@@ -117,4 +132,4 @@ Direct network effects arise when users gain from each other's adoption, as with
 
 ## Evidence
 
-That network effects exist is well supported: Klemperer summarises case studies and econometric work across many industries {{klemperer-palgrave}}, and firms describe them in their own filings {{uber-s1-2019}}. What is weaker is the claim as usually repeated, that the largest network wins and stays: Liebowitz and Margolis argued that network externalities as market failures are “theoretically fragile and empirically undocumented” and saw “scant evidence” that they exist {{liebowitz-margolis-1994}}, and multi-homing and local clustering break the link between size and dominance {{zhu-iansiti-2019}}. Graded Moderate: a real effect with strong support, but its strength varies a lot by market and it does not by itself decide the winner.
+That network effects exist is well supported: Klemperer summarises case studies and econometric work across many industries {{klemperer-palgrave}}, and firms describe them in their own filings {{uber-s1-2019}}. What is weaker is the claim as usually repeated, that the largest network wins and stays: Liebowitz and Margolis argued that network externalities as market failures are “theoretically fragile and empirically undocumented” and saw “scant evidence” that they exist {{liebowitz-margolis-1994}}, and Uber's own filing says switching costs in its markets are low and that local balance may matter more than absolute size {{uber-s1-2019}}; as Zhu and Iansiti put it, scale is no guarantee of continued success {{zhu-iansiti-2019}}. Graded Moderate: a real effect with strong support, but its strength varies a lot by market and it does not by itself decide the winner.

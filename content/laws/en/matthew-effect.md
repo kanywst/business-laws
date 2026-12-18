@@ -70,8 +70,23 @@ sources:
     url: https://doi.org/10.1073/pnas.1719557115
     accessed: 2026-12-18
     kind: study
-reviewed: 2026-12-18
+  - id: wang-2019
+    title: "Early-career setback and future career impact"
+    author: Yang Wang, Benjamin F. Jones, Dashun Wang
+    year: 2019
+    publisher: Nature Communications 10, 4331
+    url: https://doi.org/10.1038/s41467-019-12189-3
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you launch something (a product, a fundraiser, a side project):** get one real first backer, review or customer in early, and do not spend effort stacking several early boosts at once. In field experiments one early success raised later success and four added little more: 77% of Epinions reviewers given no rating went on to get a positive one, against 90% given one and 94% given four {{vanderijt-2014}}.
+- **When you narrowly lose a grant, promotion round or pitch:** apply again. Among grant applicants just below the funding line, part of the later funding gap came from losers applying less often {{bol-2018}}. In NIH data a near miss raised the chance of leaving the system for good by more than 10%, yet near-miss applicants who stayed outperformed narrow winners in the longer run {{wang-2019}}.
+- **When you judge others (hiring, investing, reviewing):** score the work before you see its popularity, prizes or past funding. Hiding download counts made song outcomes less unequal and less unpredictable {{salganik-2006}}, and a prize's status boost was larger when the quality of the work was uncertain {{azoulay-2014}}. No study we found tested blind scoring in hiring for this effect.
+- **When quality is easy to see, or you already have status:** do not count on more prizes or followers to carry you. The best songs rarely did poorly and the worst rarely did well {{salganik-2006}}, and becoming an HHMI Investigator gave only a small, short citation boost, larger for scientists who had been relatively low-status {{azoulay-2014}}.
 
 ## Origin
 

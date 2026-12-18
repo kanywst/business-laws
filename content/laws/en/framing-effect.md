@@ -5,7 +5,7 @@ aliases:
   - Gain-loss framing
   - Attribute framing
 phrase: "It's not what you say, it's how you say it."
-summary: Equivalent descriptions of the same choice (lives saved vs lost, 75% lean vs 25% fat, cash discount vs card surcharge) shift preferences. Reliable in meta-analyses and a large replication, but small to moderate and dependent on the kind of frame.
+summary: Equivalent descriptions of the same choice (lives saved vs lost, 75% lean vs 25% fat) shift preferences. Reliable in meta-analyses and a large replication, but small to moderate and dependent on the kind of frame.
 holds: "A meta-analysis of 136 papers and nearly 30,000 people found framing reliable, and the disease problem replicated across 36 Many Labs samples."
 fails: "Size depends on how the frame is built: tasting the beef shrank the '75% lean' label's effect, and results for one frame type do not carry to another."
 domain: decision
@@ -76,8 +76,40 @@ sources:
     url: https://doi.org/10.1027/2151-2604/a000321
     accessed: 2026-12-18
     kind: review
-reviewed: 2026-12-18
+  - id: druckman-2004
+    title: "Political Preference Formation: Competition, Deliberation, and the (Ir)relevance of Framing Effects"
+    author: "James N. Druckman"
+    year: 2004
+    publisher: "American Political Science Review"
+    url: "https://faculty.wcas.northwestern.edu/jnd260/pub/Druckman%20APSR%202004.pdf"
+    accessed: 2026-12-19
+    kind: study
+  - id: almashat-2008
+    title: "Framing effect debiasing in medical decision making"
+    author: "Sammy Almashat, Brian Ayotte, Barry Edelstein, Jennifer Margrett"
+    year: 2008
+    publisher: "Patient Education and Counseling"
+    url: "https://pubmed.ncbi.nlm.nih.gov/18164168/"
+    accessed: 2026-12-19
+    kind: study
+  - id: okeefe-jensen-2007
+    title: "The relative persuasiveness of gain-framed and loss-framed messages for encouraging disease prevention behaviors: a meta-analytic review"
+    author: "Daniel J. O'Keefe, Jakob D. Jensen"
+    year: 2007
+    publisher: "Journal of Health Communication"
+    url: "https://pubmed.ncbi.nlm.nih.gov/17934940/"
+    accessed: 2026-12-19
+    kind: review
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When someone hands you a choice in one frame:** get the opposite frame ("90% survive" as "10% die") in front of you before you decide. When the experimenter gave people each problem in both frames, the framing effect disappeared, and discussing it in a group whose members had seen different frames shrank it without removing it {{druckman-2004}}. Whether rewriting the frame yourself works as well was not tested.
+- **When you have to pick between options:** write down the advantages and disadvantages of each one first. In a study of 102 undergraduates reading medical vignettes, those who did this showed no framing effect on the two vignettes where the control group did {{almashat-2008}}.
+- **When you describe your own product:** state the attribute in its positive form ("75% lean"), which made the same beef rate better on taste and greasiness. Expect less once customers try it: tasting reduced the effect without removing it {{levin-1998}}.
+- **When you set a price gap between two ways of paying:** decide what you want the gap to do. If you want customers to keep using the costlier way without resentment, call it a discount on the other; if you want to move them off it, a surcharge is the stronger push. That is why the credit card lobby asked for "cash discount" wording, and why its critics argued surcharges would do more to discourage card use {{thaler-1980}}. None of the sources here measured the difference.
+- **Do not assume loss-framed messages persuade better:** across 93 studies (N = 21,656) of disease-prevention messages, gain-framed appeals were very slightly more persuasive (r = .03), mainly for dental hygiene, and for other behaviours there was no significant difference {{okeefe-jensen-2007}}.
 
 ## Origin
 
@@ -89,7 +121,7 @@ Prospect theory supplies the main explanation: a description sets the reference 
 
 ## In practice
 
-- When a U.S. bill was about to let stores charge card users more, the credit card lobby preferred that any price gap “take the form of a cash discount rather than a credit card surcharge”, which Thaler reads as consumers treating a discount as a forgone gain and a surcharge as an out-of-pocket cost {{thaler-1980}}.
+- When a U.S. bill to stop card companies banning higher prices for card users looked likely to pass, the credit card lobby preferred that any price gap “take the form of a cash discount rather than a credit card surcharge”, which Thaler reads as consumers treating a missed discount as an opportunity cost and a surcharge as an out-of-pocket cost {{thaler-1980}}.
 - Ground beef labelled “75% lean” was rated better tasting and less greasy than the same beef labelled “25% fat” {{levin-1998}}.
 - Car insurance in New Jersey and Pennsylvania offered the same limited right to sue under opposite defaults, and far fewer New Jersey drivers kept the full right to sue {{levin-1998}}.
 

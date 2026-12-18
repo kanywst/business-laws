@@ -85,8 +85,32 @@ sources:
     url: https://doi.org/10.1002/soej.70009
     accessed: 2026-12-18
     kind: study
-reviewed: 2026-12-18
+  - id: bursztyn-2020
+    title: "Misperceived Social Norms: Women Working Outside the Home in Saudi Arabia"
+    author: Leonardo Bursztyn, Alessandra L. González, David Yanagizawa-Drott
+    year: 2020
+    publisher: American Economic Review
+    url: https://doi.org/10.1257/aer.20180975
+    accessed: 2026-12-19
+    kind: study
+  - id: schroeder-prentice-1998
+    title: "Exposing Pluralistic Ignorance to Reduce Alcohol Use Among College Students"
+    author: Christine M. Schroeder, Deborah A. Prentice
+    year: 1998
+    publisher: Journal of Applied Social Psychology
+    url: https://doi.org/10.1111/j.1559-1816.1998.tb01365.x
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **Before a group commits to a plan:** collect each person's view privately and show everyone the tally before anyone argues for an option. Most young married men in Saudi Arabia privately supported women working outside the home but underestimated how many other men did; telling them the real level of support made them more willing to help their wives look for jobs, and months later those wives were more likely to have applied {{bursztyn-2020}}. That study corrected a social norm, not a meeting decision; no study has tested a private pre-vote against a trip to Abilene directly.
+- **When you go round the table:** have people state their choice at the same time, in writing or with a show of cards, rather than one after another. In an online voting game, people who voted first were more likely to vote for their own preference than those voting second, third or later {{flores-2025}}. Simultaneous voting itself was not tested.
+- **When a practice everyone grumbles about keeps going:** say openly that many people privately dislike it. First-year students who had a peer discussion about pluralistic ignorance reported drinking significantly less 4 to 6 months later than students who discussed their own decision making {{schroeder-prentice-1998}}. That study was about campus drinking; nobody has tested it on a workplace habit.
+- **When members only meet in formal sessions:** make room for informal contact. On corporate boards, directors misjudged each other's concerns less where they were demographically similar and had dense friendship ties {{westphal-bednar-2005}}. This is a survey correlation, not a tested intervention.
+- **Do not call every regretted decision a trip to Abilene:** the full pattern has been produced only in a voting game and one lab task {{flores-2025,browne-2018}}, and after-the-fact readings can fit any bad outcome {{aldag-2022}}.
 
 ## Origin
 
@@ -99,7 +123,7 @@ Harvey explained it with five psychological ideas: action anxiety, negative fant
 ## In practice
 
 - Corporate boards: in a survey of outside directors at medium-sized US firms, directors underestimated how far fellow directors shared their concerns about a failing strategy, which made them less likely to speak up and boards slower to change course {{westphal-bednar-2005}}.
-- The same study found the misreading was weaker on boards whose outside directors were demographically similar and closely tied by friendship, because they talked more and found out that others shared their concerns {{westphal-bednar-2005}}.
+- The same study found the misreading was weaker on boards whose outside directors were demographically similar and closely tied by friendship {{westphal-bednar-2005}}.
 - A 1988 Air War College report used the paradox, alongside groupthink, to analyse the decision to launch the Challenger shuttle {{gaskins-1988}}.
 
 ## Where it breaks

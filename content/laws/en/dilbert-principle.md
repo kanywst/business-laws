@@ -62,8 +62,23 @@ sources:
     url: https://doi.org/10.1093/qje/qjz022
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+  - id: sackett-2022
+    title: "Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range"
+    author: Paul R. Sackett, Charlene Zhang, Christopher M. Berry, Filip Lievens
+    year: 2022
+    publisher: Journal of Applied Psychology
+    url: https://pubmed.ncbi.nlm.nih.gov/34968080/
+    accessed: 2026-12-19
+    kind: review
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you choose who to promote into management:** do not default to your best individual performer. In sales data from 131 firms, each doubling of a new manager's pre-promotion sales went with a 6.1% fall in each subordinate's sales {{benson-2019}}. Workers who had shared sales credit with more colleagues became better managers, a result the authors call suggestive rather than conclusive {{benson-2019}}.
+- **When you interview candidates for a manager job:** use a structured interview (the same questions for everyone, scored against set criteria). A 2022 re-analysis of selection research ranked structured interviews first for predicting job performance, while finding most validities lower than earlier estimates {{sackett-2022}}. That ranking covers jobs in general, not promotions into management.
+- **When you want to keep a star individual contributor:** consider rewarding them with pay rather than a manager title. Firms whose frontline workers had strong pay for performance put less weight on sales when promoting, though pay for performance did not remove the cost of promoting poor managers {{benson-2019}}. That is a pattern in the data, not a tested policy.
+- **When your boss looks out of their depth:** the data point to a good performer promoted into a job that needs different skills, not to the worst performer parked in management {{benson-2019}}. Nobody has tested Adams's version, so do not use it to explain promotions at your firm.
 
 ## Origin
 

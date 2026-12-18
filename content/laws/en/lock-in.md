@@ -90,8 +90,23 @@ sources:
     url: https://digital-strategy.ec.europa.eu/en/factpages/data-act-explained
     accessed: 2026-12-18
     kind: primary
-reviewed: 2026-12-18
+  - id: cma-loyalty-2018
+    title: CMA tackles loyalty penalty charges
+    year: 2018
+    publisher: UK Competition and Markets Authority
+    url: https://www.gov.uk/government/news/cma-tackles-loyalty-penalty-charges
+    accessed: 2026-12-19
+    kind: primary
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you sign a cloud or software contract:** price the exit before you commit. The UK competition authority found that egress fees reduce customers' ability to switch, and that differing features and interfaces, and staff skills that do not transfer, hold customers back too {{cma-cloud-2025}}. Ask for renewal prices and data-export terms in writing: Klemperer notes that unless future prices are specified up front, a locked-in buyer faces the seller's market power after the sale {{klemperer-palgrave}}. No study has tested these contract terms as a remedy. In the EU, switching charges, egress included, end on 12 January 2027 {{eu-data-act}}.
+- **When your own mobile, broadband, home insurance, mortgage or savings deal renews:** compare it with the new-customer price, then switch or haggle. The UK competition authority put the “loyalty penalty” in those five markets at around £4 billion a year, through stealth price rises, exit fees, hard cancellation and auto-renewal {{cma-loyalty-2018}}.
+- **When you plan to raise prices on customers you have locked in:** do not assume it pays. Limited lab evidence says switching costs raise profits, but a firm that harvests a large locked-in base opens a “price umbrella” for entrants {{klemperer-palgrave}}, and a packaged-goods calibration found the fight for new customers left prices up to 18% lower with switching costs than without {{dube-2009}}.
+- **When you enter a market whose customers are locked in:** go after new customers, not the incumbent's base. In Klemperer's survey, switching costs hamper entry that must win rivals' customers, while an incumbent's high price to its locked-in buyers “facilitates entry that focuses purely on new customers” {{klemperer-palgrave}}. This is theory; we found no test of the entry tactic.
+- **When someone says a market is stuck on an inferior standard:** ask for head-to-head evidence that the alternative is better. The showcase case, Dvorak over QWERTY, rests on evidence “both scant and suspect” {{liebowitz-margolis-1990}}.
 
 ## Origin
 

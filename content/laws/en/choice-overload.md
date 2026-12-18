@@ -67,8 +67,39 @@ sources:
     url: https://business.columbia.edu/sites/default/files-efs/pubfiles/20300/Iyengar_Dark_Side_Choice.pdf
     accessed: 2026-12-18
     kind: review
-reviewed: 2026-12-18
+  - id: mogilner-2008
+    title: "The Mere Categorization Effect: How the Presence of Categories Increases Choosers' Perceptions of Assortment Variety and Outcome Satisfaction"
+    author: "Cassie Mogilner, Tamar Rudnick, Sheena S. Iyengar"
+    year: 2008
+    publisher: "Journal of Consumer Research"
+    url: "https://doi.org/10.1086/588698"
+    accessed: 2026-12-19
+    kind: study
+  - id: madrian-shea-2001
+    title: "The Power of Suggestion: Inertia in 401(k) Participation and Savings Behavior"
+    author: "Brigitte C. Madrian, Dennis F. Shea"
+    year: 2001
+    publisher: "The Quarterly Journal of Economics"
+    url: "https://doi.org/10.1162/003355301753265543"
+    accessed: 2026-12-19
+    kind: study
+  - id: chernev-2003
+    title: "When More Is Less and Less Is More: The Role of Ideal Point Availability and Assortment in Consumer Choice"
+    author: "Alexander Chernev"
+    year: 2003
+    publisher: "Journal of Consumer Research"
+    url: "https://doi.org/10.1086/376808"
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **Before you cut a product range to lift sales:** test it rather than assume it. Across 50 experiments the average effect of more choice was virtually zero {{scheibehenne-2010}}, and in the jam study itself the bigger display drew more people to stop {{iyengar-lepper-2000}}.
+- **When options are similar or complex, or buyers do not know what they want:** this is where overload shows up {{chernev-2015}}. Group the options into categories: the mere presence of categories raised the satisfaction of choosers unfamiliar with the domain; the effect was weaker for choosers familiar with it {{mogilner-2008}}.
+- **When people must enrol in a plan with many options:** set a sensible default. 401(k) participation fell about 2% for every 10 funds added {{botti-iyengar-2006}}, and automatic enrolment raised participation significantly {{madrian-shea-2001}}. Pick the default with care: many auto-enrolled employees kept both the default contribution rate and the default fund {{madrian-shea-2001}}.
+- **When you are the one choosing from a long list:** decide what you want before you look. In a chocolate experiment, people asked to describe their ideal chocolate first switched away from their pick from a large set 13% of the time, against 38% for people not asked {{chernev-2003}}. With a small set, describing the ideal first did not help {{chernev-2003}}.
 
 ## Origin
 

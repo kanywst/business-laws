@@ -107,8 +107,55 @@ sources:
     url: https://doi.org/10.1016/j.ssci.2013.01.016
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+  - id: cont-2001
+    title: "Empirical properties of asset returns: stylized facts and statistical issues"
+    author: Rama Cont
+    year: 2001
+    publisher: Quantitative Finance 1(2), 223-236
+    url: https://doi.org/10.1080/713665670
+    accessed: 2026-12-19
+    kind: review
+  - id: bessembinder-2018
+    title: Do stocks outperform Treasury bills?
+    author: Hendrik Bessembinder
+    year: 2018
+    publisher: Journal of Financial Economics 129(3), 440-457
+    url: https://doi.org/10.1016/j.jfineco.2018.06.004
+    accessed: 2026-12-19
+    kind: study
+  - id: estrada-2008
+    title: "Black Swans and Market Timing: How Not to Generate Alpha"
+    author: Javier Estrada
+    year: 2008
+    publisher: The Journal of Investing 17(3), 20-34
+    url: https://blog.iese.edu/jestrada/files/2012/06/BlackSwans.pdf
+    accessed: 2026-12-19
+    kind: study
+  - id: israelov-2019
+    title: "Pathetic Protection: The Elusive Benefits of Protective Puts"
+    author: Roni Israelov
+    year: 2019
+    publisher: The Journal of Alternative Investments 21(3), 6-33
+    url: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Pathetic-Protection-JAI-Wint19.pdf
+    accessed: 2026-12-19
+    kind: study
+  - id: mitchell-1989
+    title: "Back to the future: Temporal perspective in the explanation of events"
+    author: Deborah J. Mitchell, J. Edward Russo, Nancy Pennington
+    year: 1989
+    publisher: Journal of Behavioral Decision Making 2(1), 25-38
+    url: https://doi.org/10.1002/bdm.3960020103
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you invest in stocks:** hold a broadly diversified portfolio and stay invested, instead of betting on a few names or trying to time exits. Since 1926 the best-performing 4% of listed US companies explain the net gain of the whole US stock market, which the author says helps explain why poorly diversified active strategies most often underperform {{bessembinder-2018}}. Across 15 markets and more than 160,000 daily returns, missing the best 10 days left portfolios 50.8% less valuable than a passive investment, and avoiding the worst 10 days would have left them 150.4% more valuable; those 10 days were under 0.1% of all days. Estrada argues that because such days are largely unpredictable, market timing is a losing bet and broad diversification is the better response {{estrada-2008}}.
+- **When you decide how much to put into one position, or how much to borrow for it:** plan for moves far larger than the usual swings. Return distributions have power-law tails, with a tail index between two and five in most data sets, which rules out the normal curve; large moves are not negligible outliers {{cont-2001}}. No study has tested a sizing rule built on this. Taleb's stronger point, that a tiny risk of ruin taken often goes to certainty over time, is a mathematical argument, not an empirical test {{taleb-fat-tails}}.
+- **When you want crash protection:** hold less of the risky asset before you pay for insurance on it. Against the Cboe S&P 500 put-protection index, a 40% stock, 60% cash mix delivered similar returns with less than half the volatility and significantly better peak-to-trough drawdowns; puts did better on average only in sudden one-day crashes, and even there the benefit was uncertain {{israelov-2019}}. Universa's 2020 payoff is one fund in one month {{universa-2020}}. Taleb's barbell, part of the money in a safe store of value and the rest in high-risk bets {{taleb-fat-tails}}, has no independent test that we could find.
+- **Before a large commitment:** run a premortem: assume the plan has already failed and write down why. In experiments, people explaining an event they were told was certain wrote longer explanations with a higher share of episodic reasons than for an uncertain event; setting the event in the past or future mattered little {{mitchell-1989}}. That measured explanations, not plans or outcomes. No study has tested whether premortems catch the foreseeable risks that later get called black swans, as COVID-19 was {{strongtowns-2020}}.
 
 ## Origin
 

@@ -34,7 +34,7 @@ export interface Law extends LawEn {
 export const evidenceRank: Record<(typeof EVIDENCE)[number], number> = { strong: 4, moderate: 3, weak: 2, unverified: 0 };
 export const domainOrder = [...DOMAINS];
 
-const SECTION_IDS = ['origin', 'mechanism', 'in-practice', 'where-it-breaks', 'evidence'];
+const SECTION_IDS = ['what-to-do', 'origin', 'mechanism', 'in-practice', 'where-it-breaks', 'evidence'];
 
 function citeHtml(ids: string[], order: Map<string, number>, seen: Set<string>, lang: Lang) {
   const links = ids

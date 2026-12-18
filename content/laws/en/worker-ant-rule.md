@@ -89,8 +89,39 @@ sources:
     url: https://mas.kke.co.jp/wp-content/uploads/2020/01/%E8%AB%96%E6%96%87_%E6%9F%BF%E6%B2%BC%E8%8B%B1%E6%A8%B9.pdf
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+  - id: scullen-2005
+    title: "Forced distribution rating systems and the improvement of workforce potential: A baseline simulation"
+    author: Steven E. Scullen, Paul K. Bergey, Lynda Aiman-Smith
+    year: 2005
+    publisher: Personnel Psychology
+    url: https://doi.org/10.1111/j.1744-6570.2005.00361.x
+    accessed: 2026-12-19
+    kind: study
+  - id: oboyle-aguinis-2012
+    title: "The best and the rest: Revisiting the norm of normality of individual performance"
+    author: Ernest H. O'Boyle, Herman Aguinis
+    year: 2012
+    publisher: Personnel Psychology
+    url: https://doi.org/10.1111/j.1744-6570.2011.01239.x
+    accessed: 2026-12-19
+    kind: study
+  - id: beck-2014
+    title: "On the Distribution of Job Performance: The Role of Measurement Characteristics in Observed Departures from Normality"
+    author: James W. Beck, Adam S. Beatty, Paul R. Sackett
+    year: 2014
+    publisher: Personnel Psychology
+    url: https://doi.org/10.1111/peps.12060
+    accessed: 2026-12-19
+    kind: critique
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you are asked to cut the bottom 20%:** do not decide on the ant rule either way. In Temnothorax ants, removed idle workers were not replaced even after two weeks {{charbonneau-2017}}. For people, a simulation of forced-distribution firing found a noticeable improvement in workforce potential, most of it in the first several years, depending mainly on how many were fired and how many left on their own {{scullen-2005}}. That is a model, not field data.
+- **When you decide who the slackers are:** rank people by what they contribute, not by how busy they look. In a company model, a 2:6:2 split appeared when members were ranked by apparent effort and not when they were ranked by contribution {{kakinuma-2020}}.
+- **When you design rating bands:** do not force a 20/60/20 split. Across 198 samples of researchers, entertainers, politicians and athletes, individual performance followed a Paretian (power-law) distribution rather than a normal one {{oboyle-aguinis-2012}}. A reply found that measures closer to its criteria (behaviour rather than outcomes, the full range of performers, comparable jobs) fitted a normal curve better {{beck-2014}}. Either way, neither study found three fixed bands.
+- **When workload swings or people leave suddenly:** idle capacity may be what covers the gap. In ants, inactive workers became active after active workers were removed {{charbonneau-2017}}, and simulated colonies with idle workers lasted longer {{hasegawa-2016}}. No study has tested this in human teams; it is an analogy.
 
 ## Origin
 

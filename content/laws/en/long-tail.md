@@ -48,7 +48,7 @@ sources:
     title: "Consumer Surplus in the Digital Economy: Estimating the Value of Increased Product Variety (working paper, August 2002 version)"
     author: Erik Brynjolfsson, Michael D. Smith, Yu (Jeffrey) Hu
     year: 2002
-    url: http://www.contrib.andrew.cmu.edu/~mds/cs.pdf
+    url: https://web.archive.org/web/20240205082727/http://www.contrib.andrew.cmu.edu/~mds/cs.pdf
     accessed: 2026-12-18
     kind: study
   - id: elberse-2008
@@ -74,8 +74,39 @@ sources:
     url: https://www.hypebot.com/luminate-reports-music-streaming-saturation-2025-2026/
     accessed: 2026-12-18
     kind: secondary
-reviewed: 2026-12-18
+  - id: bhs-2011
+    title: "Goodbye Pareto Principle, Hello Long Tail: The Effect of Search Costs on the Concentration of Product Sales"
+    author: Erik Brynjolfsson, Yu (Jeffrey) Hu, Duncan Simester
+    year: 2011
+    publisher: Management Science
+    url: https://doi.org/10.1287/mnsc.1110.1371
+    accessed: 2026-12-19
+    kind: study
+  - id: fleder-hosanagar-2009
+    title: "Blockbuster Culture's Next Rise or Fall: The Impact of Recommender Systems on Sales Diversity"
+    author: Daniel Fleder, Kartik Hosanagar
+    year: 2009
+    publisher: Management Science
+    url: https://doi.org/10.1287/mnsc.1080.0974
+    accessed: 2026-12-19
+    kind: study
+  - id: lee-hosanagar-2019
+    title: "How Do Recommender Systems Affect Sales Diversity? A Cross-Category Investigation via Randomized Field Experiment"
+    author: Dokyun Lee, Kartik Hosanagar
+    year: 2019
+    publisher: Information Systems Research
+    url: https://doi.org/10.1287/isre.2018.0800
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you make the products:** do not move money from likely hits to niche titles. In Elberse's data the tail grew longer and flatter, not fatter; of 3.9 million digital tracks sold in 2007, 24% sold one copy and 91% sold fewer than 100, and she advised producers not to “radically alter” blockbuster strategies {{elberse-2008}}.
+- **When you do make niche products:** keep their cost as low as possible and do not plan on a price premium. Obscure titles were rated lower on average than popular ones, which is why Elberse expected premiums to be hard to earn {{elberse-2008}}.
+- **When you run a store or platform:** a wide catalogue is worth it for your heaviest customers, who rent disproportionately from the tail, but keep the cost of items that rarely sell close to zero, for example through set-ups where you pay nothing until a customer orders, as with third-party marketplace listings {{elberse-2008}}. Win and keep customers with the hits: even customers who rented a bottom-decile title took 34% of their rentals from the top decile {{elberse-2008}}.
+- **When you want sales to spread beyond the hits:** catalogue size alone is not the lever; search and discovery tools matter, but check what yours actually do. At one retailer selling the same products at the same prices online and through its traditional channel, online sales were less concentrated, and customers' use of search and recommendation tools was associated with a larger niche share; that is a correlation, not a test {{bhs-2011}}. Standard recommenders can work the other way: in models and simulations, collaborative filters pushed users toward the same products and could reduce overall sales diversity {{fleder-hosanagar-2009}}, and in a randomized field experiment they raised total sales but lowered aggregate sales diversity across a wide range of categories {{lee-hosanagar-2019}}. Elberse also warns retailers not to steer customers to the tail too often, or risk their dissatisfaction {{elberse-2008}}.
 
 ## Origin
 

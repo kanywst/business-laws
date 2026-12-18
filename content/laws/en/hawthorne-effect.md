@@ -79,8 +79,23 @@ sources:
     url: https://doi.org/10.1177/0001839212453028
     accessed: 2026-12-18
     kind: study
-reviewed: 2026-12-18
+  - id: pierce-2015
+    title: "Cleaning House: The Impact of Information Technology Monitoring on Employee Theft and Productivity"
+    author: Lamar Pierce, Daniel C. Snow, Andrew McAfee
+    year: 2015
+    publisher: Management Science
+    url: https://doi.org/10.1287/mnsc.2014.2103
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you measure compliance by watching people:** treat the observed rate as a ceiling and check it against records people do not notice. An electronic system that logged every use of hand rub and soap found 3.75 hand hygiene events per dispenser per hour within sight of auditors against 1.48 at dispensers out of sight at the same time, with the rise starting after the auditors arrived {{srigley-2014}}.
+- **When you want less theft or rule-breaking:** monitoring aimed at the misconduct can work. In 392 restaurants run by five firms, adopting theft-monitoring software reduced theft and raised productivity, mainly because staff changed their behaviour rather than because staff left {{pierce-2015}}.
+- **When the work depends on people improving the process themselves:** do not maximise visibility. On a phone factory's lines, a modest increase in group-level privacy raised performance in a field experiment {{bernstein-2012}}.
+- **When you pilot a new tool, schedule or layout:** compare it with a group measured the same way, not only with the numbers before the change. No workplace study has tested this remedy, but a review found that being studied often changes behaviour by an unknown amount {{mccambridge-2014}}, and the famous lighting gains did not appear in the recovered data {{levitt-list-2011}}.
 
 ## Origin
 

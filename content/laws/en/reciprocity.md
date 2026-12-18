@@ -92,8 +92,38 @@ sources:
     url: https://doi.org/10.1111/j.1468-0262.2006.00707.x
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+  - id: dejong-2016
+    title: "Pharmaceutical Industry-Sponsored Meals and Physician Prescribing Patterns for Medicare Beneficiaries"
+    author: Colette DeJong, Thomas Aguilar, Chien-Wen Tseng, Grace A. Lin, W. John Boscardin, R. Adams Dudley
+    year: 2016
+    publisher: JAMA Internal Medicine
+    url: https://doi.org/10.1001/jamainternmed.2016.2765
+    accessed: 2026-12-19
+    kind: study
+  - id: caa-premium-rules
+    title: "景品規制の概要 (Overview of premium regulation)"
+    publisher: Consumer Affairs Agency, Japan
+    url: https://www.caa.go.jp/policies/policy/representation/fair_labeling/premium_regulation/
+    accessed: 2026-12-19
+    kind: secondary
+  - id: sanders-2015
+    title: "In search of the limits of applying reciprocity in the field: Evidence from two large field experiments"
+    author: Michael Sanders
+    year: 2015
+    publisher: Behavioural Insights Team (working paper)
+    url: https://www.bi.team/publications/in-search-of-the-limits-of-applying-reciprocity-in-the-field-evidence-from-two-large-field-experiments/
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you ask for a donation or a one-off favour:** put a small gift in with the request, with no strings attached. In about 10,000 charity letters, a small gift raised the share of people who donated by 17% and a large one by 75% {{falk-2007}}. After the cost of the postcards, the estimated net gain was about 22%, and giving in the next mailing did not drop significantly {{falk-2004-iza}}. Expect less from repeat gifts: at a UK bank, a packet of sweets raised donations, but the effect fell by more than half the second time the same people got one, though it still paid for the charity {{sanders-2015}}.
+- **When you choose the gift:** give something in kind, or put visible effort into it. Workers reciprocated a non-monetary gift much more than cash of equal value, and cash worked when the employer spent more time and effort presenting it {{kube-2012}}. Restaurant tips varied with the amount of candy and the way it was offered {{strohmetz-2002}}.
+- **Do not use a "gift" wage to buy lasting effort:** in field experiments with data entry and door-to-door fundraising, a higher wage framed as a gift raised effort only in the first few hours, and the market wage would have bought more output for the same budget {{gneezy-list-2006}}.
+- **When someone whose offer you must judge gives you something:** decline it. Physicians who received a single industry-paid meal (the meals averaged under $20) prescribed the promoted brand more often (odds ratios 1.18 to 2.18 across four drugs); the study shows an association, not cause {{dejong-2016}}. We found no study that tested a way to resist the pull after accepting.
+- **When the gift comes with a purchase in Japan:** stay inside the legal cap. Under the Premiums and Representations Act, a gift given to every buyer or visitor may be worth at most 200 yen when the purchase is under 1,000 yen, and at most two-tenths of the purchase price when it is 1,000 yen or more {{caa-premium-rules}}.
 
 ## Origin
 
@@ -111,8 +141,8 @@ Receiving a favour creates a felt obligation to return it, even when the giver w
 
 ## Where it breaks
 
-In a labour-market field experiment, paying workers a higher wage as a “gift” raised effort in the first few hours of data entry and door-to-door fundraising, but after that there was no difference, and the employer would have done better with the market wage {{gneezy-list-2006}}. In another field experiment an in-kind gift raised output much more than cash of the same value {{kube-2012}}. In Falk's mailing the gifts did pay: the charity's estimated net gain was about 22%, with no significant drop in the next mailing, though the postcards were donated {{falk-2004-iza}}.
+In a labour-market field experiment, paying workers a higher wage as a “gift” raised effort in the first few hours of data entry and door-to-door fundraising, but after that there was no difference, and the employer would have done better with the market wage {{gneezy-list-2006}}. In another field experiment an in-kind gift raised output much more than cash of the same value {{kube-2012}}. In Falk's mailing the gifts did pay: the charity's estimated net gain was about 22%, with no significant drop in the next mailing, though the postcards were donated {{falk-2004-iza}}. Repetition weakens it: in two field experiments with employees of a UK investment bank, a small packet of sweets made people significantly more likely to donate, but the effect fell by more than half the second time they received a gift {{sanders-2015}}.
 
 ## Evidence
 
-The norm is backed by a controlled experiment {{regan-1971}}, randomized field experiments in fundraising and restaurants {{falk-2007,strohmetz-2002}} and a widely cited theoretical statement {{gouldner-1960}}. The grade is Moderate rather than Strong because the effects that have been measured are short-term, and the best-designed test in employment found that the effect wore off quickly {{gneezy-list-2006}}. “Give first and they will return it” holds for a single ask; as a lasting loyalty strategy it is untested here.
+The norm is backed by a controlled experiment {{regan-1971}}, randomized field experiments in fundraising and restaurants {{falk-2007,strohmetz-2002}} and a widely cited theoretical statement {{gouldner-1960}}. The grade is Moderate rather than Strong because the effects that have been measured are short-term, the best-designed test in employment found that the effect wore off quickly {{gneezy-list-2006}}, and a repeated gift worked less than half as well the second time {{sanders-2015}}. “Give first and they will return it” holds for a single ask; as a lasting loyalty strategy it is untested here.

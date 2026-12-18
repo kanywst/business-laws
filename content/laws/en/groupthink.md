@@ -60,8 +60,63 @@ sources:
     url: https://doi.org/10.1093/restud/rds030
     accessed: 2026-12-18
     kind: study
-reviewed: 2026-12-18
+  - id: leana-1985
+    title: "A Partial Test of Janis' Groupthink Model: Effects of Group Cohesiveness and Leader Behavior on Defective Decision Making"
+    author: Carrie R. Leana
+    year: 1985
+    publisher: Journal of Management
+    url: https://doi.org/10.1177/014920638501100102
+    accessed: 2026-12-19
+    kind: study
+  - id: mullen-1994
+    title: "Group Cohesiveness and Quality of Decision Making"
+    author: Brian Mullen, Tara Anthony, Eduardo Salas, James E. Driskell
+    year: 1994
+    publisher: Small Group Research
+    url: https://doi.org/10.1177/1046496494252003
+    accessed: 2026-12-19
+    kind: review
+  - id: nemeth-2001
+    title: "Devil's advocate versus authentic dissent: stimulating quantity and quality"
+    author: Charlan Nemeth, Keith Brown, John Rogers
+    year: 2001
+    publisher: European Journal of Social Psychology
+    url: https://doi.org/10.1002/ejsp.58
+    accessed: 2026-12-19
+    kind: study
+  - id: schulz-hardt-2006
+    title: "Group decision making in hidden profile situations: Dissent as a facilitator for decision quality"
+    author: Stefan Schulz-Hardt, Felix C. Brodbeck, Andreas Mojzisch, Rudolf Kerschreiter, Dieter Frey
+    year: 2006
+    publisher: Journal of Personality and Social Psychology
+    url: https://pubmed.ncbi.nlm.nih.gov/17144766/
+    accessed: 2026-12-19
+    kind: study
+  - id: greitemeyer-2006
+    title: "Information sampling and group decision making: The effects of an advocacy decision procedure and task experience"
+    author: Tobias Greitemeyer, Stefan Schulz-Hardt, Felix C. Brodbeck, Dieter Frey
+    year: 2006
+    publisher: "Journal of Experimental Psychology: Applied"
+    url: https://pubmed.ncbi.nlm.nih.gov/16536657/
+    accessed: 2026-12-19
+    kind: study
+  - id: greitemeyer-2009
+    title: "The effects of authentic and contrived dissent on escalation of commitment in group decision making"
+    author: Tobias Greitemeyer, Stefan Schulz-Hardt, Dieter Frey
+    year: 2009
+    publisher: European Journal of Social Psychology
+    url: https://doi.org/10.1002/ejsp.578
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you lead the meeting and already favour an option:** hold your view back until others have put forward alternatives. In a lab study of 208 students in four-person groups, teams with directive leaders proposed and discussed fewer alternatives, and went along with the leader's solution when the leader stated it early {{leana-1985}}.
+- **When everyone in the room starts out agreeing:** bring in people who genuinely disagree rather than screening them out. In 135 three-person groups, groups whose members preferred different options before discussion found the correct answer significantly more often than groups that all started on the same wrong option, which hardly ever found it, even when none of the starting preferences was right {{schulz-hardt-2006}}.
+- **When you appoint a devil's advocate:** treat it as a weak substitute for real dissent. An authentic minority produced more and better solutions than three versions of a role-played devil's advocate {{nemeth-2001}}. An advocacy procedure made groups discuss more information but did not make their decisions better with experience {{greitemeyer-2006}}, and Janis already saw executives go “through the motions” {{janis-1972}}. Devil's advocacy did cut escalation of commitment in groups whose members started with different preferences {{greitemeyer-2009}}.
+- **Do not break up a close team to prevent groupthink:** a meta-analysis found no overall effect of cohesiveness on decision quality; cohesive groups decided worse under directive leadership, as groups grew larger, and when cohesion meant mutual liking rather than commitment to the task {{mullen-1994}}. In Leana's study, members of noncohesive groups self-censored more, not less {{leana-1985}}.
 
 ## Origin
 

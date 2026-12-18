@@ -100,8 +100,8 @@ export const glossaryJaSchema = z.object({
 });
 
 export const SECTIONS = {
-  en: ['Origin', 'Mechanism', 'In practice', 'Where it breaks', 'Evidence'],
-  ja: ['由来', '仕組み', '適用例', '反例・限界', '証拠'],
+  en: ['What to do', 'Origin', 'Mechanism', 'In practice', 'Where it breaks', 'Evidence'],
+  ja: ['どうすればいいか', '由来', '仕組み', '適用例', '反例・限界', '証拠'],
 } as const;
 
 export type LawEn = z.infer<typeof lawEnSchema>;

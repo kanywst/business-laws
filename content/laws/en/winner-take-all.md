@@ -42,7 +42,7 @@ sources:
     title: "The Winner-Take-All Society: Why the Few at the Top Get So Much More Than the Rest of Us"
     author: Robert H. Frank and Philip J. Cook
     year: 1995
-    publisher: Penguin Random House (publisher's page)
+    publisher: "Free Press, 1995; Penguin paperback 1996 (Penguin Random House page; its author bio describes a different Robert Frank)"
     url: https://www.penguinrandomhouse.com/books/329317/the-winner-take-all-society-by-robert-frank/
     accessed: 2026-12-18
     kind: primary
@@ -98,8 +98,40 @@ sources:
     url: https://www.sec.gov/Archives/edgar/data/1543151/000119312519103850/d647752ds1.htm
     accessed: 2026-12-18
     kind: primary
-reviewed: 2026-12-18
+  - id: cennamo-santalo-2013
+    title: "Platform competition: Strategic trade-offs in platform markets"
+    author: Carmelo Cennamo and Juan Santalo
+    year: 2013
+    publisher: Strategic Management Journal 34(11), 1331-1350
+    url: https://doi.org/10.1002/smj.2066
+    accessed: 2026-12-19
+    kind: study
+  - id: zhu-iansiti-2012
+    title: Entry into platform-based markets
+    author: Feng Zhu and Marco Iansiti
+    year: 2012
+    publisher: Strategic Management Journal 33(1), 88-106
+    url: https://doi.org/10.1002/smj.941
+    accessed: 2026-12-19
+    kind: study
+  - id: smith-ocampo-2025
+    title: The Evolution of U.S. Retail Concentration
+    author: Dominic A. Smith and Sergio Ocampo
+    year: 2025
+    publisher: American Economic Journal Macroeconomics 17(1), 71-101 (arXiv author version)
+    url: https://arxiv.org/abs/2202.07609
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When a pitch says the market is winner-take-all:** check Rosen's two conditions first: lesser quality is a poor substitute for the best, and one seller can serve many buyers at little extra cost {{rosen-1981}}. Where either fails, expect several survivors; UK cloud infrastructure has two providers at 30–40% each {{cma-cloud-2025}}. Using the conditions as a screen is our reading of the model, not a tested rule.
+- **When you plan a platform strategy:** do not push for a bigger catalogue and for more exclusive deals equally hard at the same time. In the US video game industry, consoles that grew the number and variety of games while also locking more of them into exclusive deals, with equal intensity, performed worse; distinctive positioning helped only when the platform was highly distinctive from its rivals {{cennamo-santalo-2013}}.
+- **When you enter against a leader with a large installed base:** judge the odds by how strong the indirect network effects are and how far ahead buyers look, not by the leader's size alone. Zhu and Iansiti's model makes entry success depend on those two things; they estimate Xbox had only a small quality advantage over PlayStation 2, yet place both parameters in the region where PlayStation 2's position is unsustainable {{zhu-iansiti-2012}}. That is a model estimate for one market, not a test of an entry strategy.
+- **When you size a market or argue about monopoly:** measure it where customers actually choose, because national and local figures can differ. One study of US business-listing data for 1990–2014 found concentration rising nationally but falling locally {{rossi-hansberg-2021}}; Census data on all US retail stores for 1992–2012 found local concentration rising almost in parallel with national {{smith-ocampo-2025}}. Do not assume local markets are getting more competitive.
+- **When you choose a career in a superstar field (sport, entertainment, law, finance):** plan around the skew, not the stars. In such markets “small differences in performance give rise to enormous differences in reward”, and Frank and Cook argue the pull leaves fields like teaching and engineering short of talent {{frank-cook-1995}}. No study we found tested whether individuals over-enter these fields.
 
 ## Origin
 
@@ -118,9 +150,9 @@ Rosen names two conditions. First, “Lesser talent often is a poor substitute f
 
 - Two or three winners: in UK cloud infrastructure (IaaS), AWS and Microsoft each held a 30–40% share in 2024, which is concentration but not one winner {{cma-cloud-2025}}.
 - Multi-homing and local markets: Zhu and Iansiti argue that “scale is no guarantee of continued success” {{zhu-iansiti-2019}}, and Uber says its network effects “may be overcome by smaller competitors”, because balancing supply and demand in each area can matter more than the absolute size of the network {{uber-s1-2019}}.
-- National versus local: in US data for 1990–2014, product-market concentration rose nationally but fell when measured in local markets, and local concentration declined where a top firm opened a plant {{rossi-hansberg-2021}}.
+- National versus local: in US data for 1990–2014, product-market concentration rose nationally but fell when measured in local markets, and local concentration declined where a top firm opened a plant {{rossi-hansberg-2021}}. That finding is disputed: in retail, Census store data show local concentration rising almost in parallel with national concentration, and switching data sources explains part of the gap {{smith-ocampo-2025}}.
 - Rosen's own assumptions are the limit: his model needs both poor substitutes and cheap scaling, so where lesser quality is an acceptable substitute, or serving more buyers costs more, its superstar logic does not apply {{rosen-1981}}.
 
 ## Evidence
 
-The theory is solid and the trend it predicts shows up: sales concentration in US industries has risen and tracks the superstar-firm pattern {{autor-2017}}, and some digital markets reached near-monopoly shares {{us-v-google-2024}}. But “takes all” is usually “takes most”: large markets such as cloud settle into a few big firms {{cma-cloud-2025}}, and platform outcomes depend on multi-homing and local structure {{zhu-iansiti-2019}}. Graded Moderate, verdict Partly true: the skew is real, the single winner is not the rule.
+The theory is solid and the trend it predicts shows up: sales concentration in US industries has risen and tracks the superstar-firm pattern {{autor-2017}}, and some digital markets reached near-monopoly shares {{us-v-google-2024}}. But “takes all” is usually “takes most”: large markets such as cloud settle into a few big firms {{cma-cloud-2025}}, platform outcomes depend on switching costs and local balance {{uber-s1-2019}}, and scale alone is no guarantee {{zhu-iansiti-2019}}. Whether rising national concentration means more local market power is disputed {{rossi-hansberg-2021,smith-ocampo-2025}}. Graded Moderate, verdict Partly true: the skew is real, the single winner is not the rule.

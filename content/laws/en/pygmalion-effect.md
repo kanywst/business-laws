@@ -100,8 +100,32 @@ sources:
     url: https://doi.org/10.1207/s15327957pspr0902_3
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-18
+  - id: mcnatt-judge-2008
+    title: "Self-efficacy intervention, job attitudes, and turnover: A field experiment with employees in role transition"
+    author: D. Brian McNatt, Timothy A. Judge
+    year: 2008
+    publisher: Human Relations
+    url: https://doi.org/10.1177/0018726708092404
+    accessed: 2026-12-19
+    kind: study
+  - id: eden-zuk-1995
+    title: "Seasickness as a self-fulfilling prophecy: Raising self-efficacy to boost performance at sea"
+    author: Dov Eden, Yaakov Zuk
+    year: 1995
+    publisher: Journal of Applied Psychology
+    url: https://pubmed.ncbi.nlm.nih.gov/7592232/
+    accessed: 2026-12-19
+    kind: study
+reviewed: 2026-12-19
 ---
+
+## What to do
+
+- **When you can talk to the person directly:** tell them, truthfully, why you think they can do the job. In a field experiment with 71 auditors, those randomly assigned to an interview and follow-up letters from firm management, built only on true information, gained self-efficacy, and among recent insiders job attitudes improved and turnover five months later fell {{mcnatt-judge-2008}}. Naval cadets told they were unlikely to get seasick were rated better performers after a five-day cruise, in a small experiment (N = 25) {{eden-zuk-1995}}.
+- **When you inherit people with a poor reputation:** this is where the effect is stronger. Across 17 management studies, Pygmalion effects were stronger for people of whom little was expected at first {{mcnatt-2000}}. The reverse, low expectations dragging people down, had been shown in only one experiment by 2000 {{davidson-eden-2000}}, so not passing negative labels to a new supervisor is a reasonable precaution rather than a tested remedy.
+- **Do not plan on a large boost in an ordinary job:** the average d = 1.13 came mostly from training and military settings, and the meta-analysis called for research in ongoing work and for-profit firms {{mcnatt-2000}}. In classrooms the effects are typically small and tend to fade {{jussim-harber-2005}}.
+- **Do not copy the classic experiments by misleading managers:** they worked by telling leaders, falsely, that randomly chosen trainees had high potential {{davidson-eden-2000}}, and Eden raised the ethical problems of doing that {{eden-1984}}.
+- **When a manager says “I knew they would fail”:** a forecast that came true does not show the forecast caused it. Teacher expectations may predict outcomes more because they are accurate than because they are self-fulfilling {{jussim-harber-2005}}.
 
 ## Origin
 
@@ -119,7 +143,7 @@ Dov Eden's model runs from supervisor expectation through leadership behaviour t
 
 ## Where it breaks
 
-The original study was attacked at once: Thorndike called it “so defective technically that one can only regret that it ever got beyond the eyes of the original investigators”, pointing to impossible pretest scores such as a class mean “IQ” of 31 {{thorndike-1968}}. Rosenthal replied that faulty baseline scores did not cancel the later gains measured with the same test {{ellison-2015}}. In classrooms the effects are “typically small”, do not accumulate much over time, and teacher expectations may predict outcomes mainly because they are accurate {{jussim-harber-2005}}. In management, McNatt flagged the lack of research in ongoing work and in for-profit firms rather than training and the military {{mcnatt-2000}}. When managers were trained in a Pygmalion leadership style instead, seven field experiments found little influence on leaders or followers, with a small pooled effect across 61 measures (r = .13) {{eden-2000}}.
+The original study was attacked at once: Thorndike called it “so defective technically that one can only regret that it ever got beyond the eyes of the original investigators”, pointing to impossible pretest scores such as a class mean “IQ” of 31 {{thorndike-1968}}. Rosenthal replied that faulty baseline scores did not cancel the later gains measured with the same test {{ellison-2015}}. In classrooms the effects are “typically small”, do not accumulate much over time, and teacher expectations may predict outcomes mainly because they are accurate {{jussim-harber-2005}}. In management, McNatt flagged the lack of research in ongoing work and in for-profit firms rather than training and the military {{mcnatt-2000}}. When managers were trained in a Pygmalion leadership style instead, without deceiving anyone, seven field experiments produced only a small pooled effect across 61 measures (r = .13) {{eden-2000}}.
 
 ## Evidence
 
