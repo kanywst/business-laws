@@ -24,6 +24,14 @@ Anchoring has strong evidence and holds up. The jam study is a real experiment, 
 
 Each law is also classified by domain (markets, organizations, decisions, marketing, innovation, risk), kind (empirical finding, rule of thumb, saying, theory), era and field of origin. The full definitions are in [docs/adding-a-law.md](docs/adding-a-law.md).
 
+The [December 2026 review](docs/content-audit.md) indexes 56 entries and their evidence in both languages. The glossary covers 10 pairs of terms.
+
+## Start with a decision
+
+- **Bidding for inventory.** [The winner’s curse](content/laws/en/winners-curse.md) shows how three estimates that average out exactly right can still leave the winning buyer with a loss.
+- **Licensing a process.** [Absorptive capacity](content/laws/en/absorptive-capacity.md) follows a supplier’s demonstration through a factory trial to the yield on the production line.
+- **Choosing a product range.** [Choice overload](content/laws/en/choice-overload.md) shows how conversion can double while fewer people buy.
+
 ## Layout
 
 ```text
