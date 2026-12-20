@@ -39,5 +39,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Review source titles and report blocked pages
+        run: node scripts/review-sources.mjs
+        timeout-minutes: 35
       - name: No overlap with Hammurabi, snapshot current
         run: npm run hammurabi:check
