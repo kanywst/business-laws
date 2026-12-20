@@ -136,6 +136,8 @@ Janis named high cohesion as a necessary but not sufficient condition, plus stru
 
 ## Where it breaks
 
+Imagine that one interviewer knew about a failed reference check. A unanimous hiring vote could follow either silence about that check or an explicit discussion that discounted it. Meeting notes that record only the vote cannot distinguish those paths {{schulz-hardt-2006,aldag-2022}}.
+
 There is no evidence that the symptoms cluster together, or that they are worst in highly cohesive groups {{aldag-2022}}. In a 2000 experiment by Won-Woo Park testing 23 predictions of the model, 2 were supported and 7 came out significant in the opposite direction {{aldag-2022}}. Used as “any process that preceded a bad outcome”, groupthink becomes circular: every failure can be explained by it after the fact {{aldag-2022}}.
 
 ## Evidence

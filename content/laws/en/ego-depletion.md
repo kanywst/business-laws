@@ -132,6 +132,8 @@ The strength model treats self-control as a resource that an act of restraint us
 
 ## Where it breaks
 
+Suppose accuracy declines on the second of two demanding tasks. Compare it with accuracy on that same second task after an easier first task. Even if a gap survives this comparison, attributing it to glucose requires separate evidence about the mechanism {{hagger-2016,vohs-2021,vadillo-2016}}.
+
 Bias-corrected meta-analyses found “very little evidence that the depletion effect is a real phenomenon” with the usual laboratory methods {{carter-2015}}. A Registered Replication Report across 23 labs and 2,141 people found d = 0.04, with a confidence interval that included zero {{hagger-2016}}. A 36-lab test with 3,531 people found d = 0.06; the data were four times more likely under no effect than under the expected effect {{vohs-2021}}. The glucose account has weak evidential value {{vadillo-2016}}.
 
 ## Evidence

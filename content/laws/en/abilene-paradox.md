@@ -130,6 +130,8 @@ Harvey explained it with five psychological ideas: action anxiety, negative fant
 
 ## Where it breaks
 
+A unanimous vote followed by three complaints leaves a key question open. Did anyone privately want the trip before the vote? To identify the full paradox, record each person's preference and prediction about the others before discussion. Even one genuine enthusiast changes the diagnosis {{browne-2018,flores-2025}}.
+
 The story is a single anecdote: Harvey presented it as a story from his own family and three illustrative examples, not as a tested finding {{gaskins-1988}}. Pluralistic ignorance shows people misjudge the norm, but it does not show that groups regularly end up doing what literally nobody wants; in Prentice and Miller's study, male students shifted their own attitudes toward the misperceived norm, so the private disagreement did not stay fixed {{prentice-miller-1993}}. Hindsight readings of disasters as “trips to Abilene” carry the same risk as groupthink: any bad outcome can be fitted to the story {{aldag-2022}}.
 
 ## Evidence

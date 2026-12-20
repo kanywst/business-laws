@@ -5,7 +5,7 @@ aliases:
 phrase: "The most ineffective workers are moved to where they can do the least damage: management."
 summary: "Scott Adams's 1995 satire that firms promote their worst people into management to keep them from real work. A joke about management seen from below, not a tested claim; the one large promotion study found firms promote top performers."
 holds: "As satire it captures a real grievance about managers who look cut off from the work, built from office stories that readers sent Adams."
-fails: "No study tests it; the closest data, on sales workers at 131 firms, show top sellers promoted, and jobs with hard-to-see output are unexamined."
+fails: "We found no direct test. Across 131 firms, high-performing sales staff were more likely to be promoted."
 domain: organization
 kind: aphorism
 evidence: unverified
@@ -95,6 +95,8 @@ As satire, the mechanism is damage control: if someone cannot do the real work, 
 - The same study found firms put less weight on sales numbers when the manager role carried more responsibility, which suggests firms protect important manager roles rather than park weak performers there {{benson-2019}}.
 
 ## Where it breaks
+
+Start with everyone eligible for promotion and rank their performance before the decision. Compare promotion rates at the bottom and top. Starting with struggling managers and looking backwards loses the employees who stayed in their old jobs, so it cannot establish who was most likely to advance {{benson-2019}}.
 
 Taken literally, the claim predicts that low performers are promoted more often, and the best available evidence on promotion finds the reverse {{benson-2019}}. That evidence comes from sales jobs, where output is easy to measure; in roles where performance is hard to see, nobody has tested Adams's version. It is a humour book, and Adams said 80 percent of his material comes from readers {{barnhill-review}}.
 

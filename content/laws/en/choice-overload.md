@@ -118,6 +118,8 @@ More options mean more comparisons, a harder time spotting a clear winner, and m
 
 ## Where it breaks
 
+Imagine two displays seen by 100 shoppers each. One attracts 60 people and sells to six. The other attracts 20 and sells to four. Conversion among those who stopped doubles from 10% to 20% while total purchases fall. A shop choosing a display needs both counts {{iyengar-lepper-2000,scheibehenne-2010}}.
+
 A 2010 meta-analysis of 63 conditions from 50 experiments (N = 5,036) found a mean effect of “virtually zero” with large variation between studies, and could not identify sufficient conditions for overload {{scheibehenne-2010}}. Large assortments also attract: in the jam study itself, more people stopped at the 24-jam display {{iyengar-lepper-2000}}. “Cut your range and sales will rise” is therefore not a safe general rule.
 
 ## Evidence

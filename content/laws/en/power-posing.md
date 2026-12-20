@@ -133,6 +133,8 @@ The claim was embodiment: posture feeds back into the body, so acting powerful c
 
 ## Where it breaks
 
+For someone already sitting comfortably before an interview, the relevant comparison is expansive versus neutral. A study that moves participants from a hunched position to an expansive one changes two things at once. It cannot isolate the benefit of the extra stretch beyond neutral {{elkjaer-2022,crede-2019}}.
+
 The hormone and risk claims did not survive. Ranehill and colleagues, with 200 participants (98 women, 102 men), replicated the rise in self-reported power but found no significant effect on hormones or behaviour {{ranehill-2015,loncar-2021}}. Carney wrote that the original sample “is tiny”, that the risk result was reported with the smaller of two p-values (.05 against .052), and that the self-report measure “was p-hacked” {{carney-2016}}. Most of the studies in Cuddy's reply had no neutral-pose group, and the few that did showed the effect coming from contractive poses lowering feelings, not expansive poses raising them {{crede-2019}}.
 
 ## Evidence

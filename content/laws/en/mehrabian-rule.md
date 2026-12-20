@@ -115,6 +115,8 @@ When a word says one thing and the tone or face says another, listeners have to 
 
 ## Where it breaks
 
+Imagine a buyer says “Friday is fine” with a sigh. Ask a listener which day was named, then ask how happy the buyer sounds. The listener can answer the first question perfectly and be uncertain about the second. A percentage derived from judging liking gives no score for deadline accuracy {{mehrabian-site,gesn-ickes-1999}}.
+
 Mehrabian rejects the general version himself. His website says that unless a communicator is talking about their feelings or attitudes, “these equations are not applicable” {{mehrabian-site}}. Lapakko adds that the two studies had serious methodological limitations {{lapakko-2007}}.
 
 ## Evidence

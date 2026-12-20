@@ -139,6 +139,8 @@ In ants the proposed mechanism is response thresholds: workers differ in how str
 
 ## Where it breaks
 
+Ranking 50 employees and labelling the bottom ten guarantees a bottom fifth. Repeat after removing ten and the method will label eight of the remaining 40. To ask whether inactivity returned, keep an absolute activity threshold fixed across both observations and count how many fall below it {{charbonneau-2017,kakinuma-2020}}.
+
 The ratio is not fixed. The same group's press release puts nearly idle workers at 20–30% of a colony {{hokudai-2016}}, while their paper cites estimates of about 50% inactive workers, observed about 66% of Myrmica kotokui behaviour as resting, and reports no 2:6:2 split {{hasegawa-2016}}. The regrouping claim depends on the species: in Myrmica kotokui, groups of only active or only idle workers returned to the original spread {{hokudai-2012}}, but in Temnothorax rugatulus, idle workers that were removed were not replaced even after two weeks {{charbonneau-2017}}. In an agent-based model of a company, members ranked by how hard they appeared to work split roughly 2:6:2, but ranked by what they actually contributed they did not {{kakinuma-2020}}.
 
 ## Evidence

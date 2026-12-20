@@ -101,6 +101,8 @@ Maslow's idea is that a need which is badly unmet dominates attention, and as it
 
 ## Where it breaks
 
+An employee can care about predictable shifts and learning a new skill in the same month. Ranking the two requests today tells us which one takes priority. A strict sequence makes a further prediction that the second motive only becomes active once the first is satisfied {{tay-diener-2011,rauschenberger-1980}}.
+
 The strict ladder fails. In the 547-person longitudinal test, both Maslow's and Alderfer's hierarchies were disconfirmed, and multiwave correlations also failed to support the need hierarchy concept {{rauschenberger-1980}}. In 123 countries, the link between a need and well-being largely did not depend on whether other needs were met {{tay-diener-2011}}. Maslow's own text already rejects the “100 per cent before the next” reading that the pyramid suggests {{maslow-1943}}. Bridgman and colleagues note the theory has gained little support in empirical studies yet remains popular {{bridgman-2019}}.
 
 ## Evidence
