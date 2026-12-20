@@ -91,6 +91,8 @@ Instead of beating rivals on the industry's usual terms, a firm drops some of th
 
 ## Where it breaks
 
+Imagine finding ten profitable launches that created demand. The success rate could be ten out of twelve attempts or ten out of a thousand. To compare strategies, classify projects at launch and retain cancellations and losses in each group. A retrospective collection of winners leaves that denominator unknown {{madsen-slatten-2019}}.
+
 The case base was assembled by the authors after the fact. Reviews of the literature note that there have been few attempts to test the framework, that critics argue it “suffers from a selection bias” because the success stories are described in hindsight, and that some see it as new labels for old strategy concepts {{madsen-slatten-2019}}. The 108-company figures come from the authors' own study, not an independent one {{kim-mauborgne-2004-full}}. Even the supportive Dutch study found that competition eventually erodes the profits from innovation, over about 15 years, and recommended blending blue-ocean and competitive strategy rather than choosing one {{burke-2010}}.
 
 ## Evidence

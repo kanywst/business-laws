@@ -117,6 +117,8 @@ Incumbents improve their products for their most demanding and profitable custom
 
 ## Where it breaks
 
+Consider two entrants that both end up taking the leader's customers. One began with people who previously could not buy the product. The other won the leader's best accounts immediately with a premium offer. Only the first story suggests a new-market foothold. Final market shares erase this distinction {{christensen-2015,king-2015}}.
+
 When King and Baatartogtokh asked 79 experts about 77 cases that Christensen and Raynor had cited as disruption, “only seven of the cases (9%)” contained all four elements of the theory they tested; incumbents overshot customer needs in only a minority of cases {{king-2015}}. A test on 36 technologies in seven markets found that technologies attacking from below were introduced as often by incumbents as by entrants, were not cheaper than older technologies, and rarely disrupted firms {{sood-tellis-2011}}. Historian Jill Lepore's 2014 New Yorker essay “The Disruption Machine” attacked the case base, starting with disk drives; we could not open the essay itself, but readers' letters quote her conclusion that victory in that industry went to manufacturers “good at incremental improvements” {{harvard-magazine-2014}}. The 2015 restatement also says failures of disruptive entrants “are not evidence of the deficiencies of disruption theory”, which makes the theory hard to falsify {{christensen-2015}}.
 
 ## Evidence

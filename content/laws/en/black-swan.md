@@ -6,7 +6,7 @@ aliases:
 phrase: "The event that changes everything is the one nobody saw coming."
 summary: Rare, high-impact events that sit outside past experience dominate outcomes and are explained away after the fact. Fat tails are real, but the label is often stuck on shocks that were foreseeable, and the concept is hard to test as a forecasting claim.
 holds: "In fat-tailed domains a few extreme observations dominate the total, as Taleb's statistical work and the 2020 tail-hedge payoff show."
-fails: "No test could show that black swans dominate outcomes, and the label gets stuck on foreseeable risks like COVID-19, which Taleb said was predictable."
+fails: "A large loss alone cannot show who could foresee it. Even COVID-19 was called a black swan despite prior warnings."
 domain: risk
 kind: theory
 evidence: weak
@@ -172,6 +172,8 @@ Taleb's definition has three parts: the event is unpredictable, it carries a mas
 - The label is also used as an excuse. Taleb rejected calling COVID-19 a black swan: he had predicted the pandemic, and The New Yorker summed up his view as “a white swan if ever there was one” {{strongtowns-2020}}.
 
 ## Where it breaks
+
+A loss register can answer how much of the annual total came from the largest incident. To ask whether that incident surprised the firm, look for dated scenarios and warnings available to the decision makers. The same loss figure is compatible with an overlooked warning and with a hazard nobody on the team had identified {{aven-2013,taleb-fat-tails}}.
 
 A black swan is relative to someone's knowledge: Aven argues the term only makes sense as a surprising extreme event relative to the knowledge the assessor had, which means one person's black swan is another's known risk {{aven-2013}}. That makes the concept hard to use as a test: almost any shock can be called a black swan afterwards, which is the hindsight story Taleb warns about {{taleb-2007}}. The COVID case shows the common misuse, where a foreseeable but ignored risk is relabelled as unforeseeable {{strongtowns-2020}}.
 

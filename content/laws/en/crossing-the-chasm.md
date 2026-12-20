@@ -6,7 +6,7 @@ aliases:
 phrase: "Early adopters will buy your product; the mainstream won't until it sees other pragmatists using it."
 summary: "Tech products stall between enthusiastic early buyers and the pragmatic mainstream, so firms should win one niche first and use it as a reference. Many products do show a mid-growth sales dip, but it has several causes and the niche-first advice is untested."
 holds: "Mid-growth sales dips are common: US PC sales fell 30% after their 1984 peak, and dips appeared in a third to half of consumer electronics cases."
-fails: "No study tests niche-first against other launch plans, and across 19 countries the average dip began at about 30% penetration, past the early market."
+fails: "We found no direct comparison of launch strategies. Across 19 countries the dip began at about 30% penetration on average."
 domain: innovation
 kind: rule-of-thumb
 evidence: weak
@@ -115,6 +115,8 @@ Early adopters are visionaries buying “some kind of change agent” to “get 
 - Go-to-market planning: the 2014 edition, retitled for “disruptive products”, frames the first mainstream entry as a D-Day landing: “Replicate D-Day, and win entry to the mainstream” {{moore-2014}}.
 
 ## Where it breaks
+
+Suppose sales fall after an initial wave of buyers upgrades its equipment. A sales curve alone cannot tell whether potential new customers are waiting for references. Separate first purchases from replacements before interpreting the dip. Even a dip in first purchases leaves open which launch strategy would have worked better {{chandrasekaran-tellis-2011,moore-1991}}.
 
 A mid-growth dip is not proof of a chasm. Across 10 products in 19 countries, Chandrasekaran and Tellis found saddles in 148 product-country cases, but the evidence supported chasms and technology cycles for information and entertainment products, and business cycles and technology cycles for kitchen and laundry products {{chandrasekaran-tellis-2011}}. The average saddle began nine years after takeoff at about 30% penetration, which is well past the small early market Moore describes {{chandrasekaran-tellis-2011}}. In Goldenberg, Libai and Muller's simulations, a saddle appeared in more than half of cases only when communication between the early and main markets was weak, and in fewer than 5% when it was close to within-market levels; the authors add that their results do not necessarily support Moore's view that the two markets do not communicate at all {{glm-2002}}. A replication on the same US consumer electronics data source, updated to 2021, found fewer saddles, and shorter and shallower ones, than in 1999 {{appel-muller-2021}}. Nothing in these studies tests whether the niche-first prescription works better than other launch strategies.
 

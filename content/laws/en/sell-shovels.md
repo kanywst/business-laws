@@ -6,7 +6,7 @@ aliases:
 phrase: "In a gold rush, sell shovels."
 summary: Supplying everyone in a boom beats betting on which prospector wins. Census data back it for the California gold rush, but in modern booms suppliers rise and fall with the rush, so it is a hedge, not a guarantee.
 holds: "The 1850 and 1852 censuses show California gold rush outcomes small or near zero for miners but positive and large for nonminers."
-fails: "No study compares suppliers with entrants across booms, and Cisco shows the risk: a $2.2 billion excess inventory charge when the dot-com boom ended."
+fails: "We found no comparison of supplier and entrant returns across booms. Cisco took a $2.2 billion excess inventory charge."
 domain: market
 kind: aphorism
 evidence: weak
@@ -118,6 +118,8 @@ In a rush the prize is uncertain and most entrants will not find it, but every e
 - The gap behind that case: Sequoia's David Cahn estimated in 2024 that AI end-revenue would have to cover about $600B a year to justify the infrastructure being bought, calling it “AI's $600B question” {{sequoia-600b}}.
 
 ## Where it breaks
+
+A supplier's sales can rise with every new entrant even as its expected profit falls. Imagine taking orders cancellable at a week's notice while committing to a year of inventory. When customers pull out together, the supplier still owns the stock. The historical comparison of miners with other workers does not measure this contractual exposure {{clay-jones-2008,cisco-q3-2001}}.
 
 - Suppliers are paid only while the rush lasts. Cisco, a main supplier to the dot-com build-out, reported an excess inventory charge of $2.2 billion and a net loss of $2.69 billion for its third quarter of fiscal 2001 {{cisco-q3-2001}}.
 - Shovels become a commodity. Cahn argues that GPU compute is turning into a metered utility with little pricing power and that fast hardware improvement depreciates older chips {{sequoia-600b}}.

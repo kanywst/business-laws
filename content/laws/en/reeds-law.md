@@ -93,6 +93,8 @@ Reed sorts network value into three kinds: linear value from broadcasting to ind
 
 ## Where it breaks
 
+Four members can form 11 groups of at least two people. A fifth member raises the count to 26. All 15 new possibilities include that person. If the newcomer joins one existing conversation, a valuation that books 15 equally productive new groups has already assumed the outcome it needs to measure {{reed-1999,briscoe-2006}}.
+
 - Not all groups are equal. Briscoe, Odlyzko and Tilly put the flaw in “the assignment of equal value to all connections or all groups” {{briscoe-2006}}.
 - The arithmetic gives absurd results: by Reed's law “every new person on a network doubles its value”, so “a network with 50 010 people can't possibly be worth a thousand times as much as a network with 50 000 people” {{briscoe-2006}}.
 - They keep the core idea, saying “its core insight—that there is value in group formation—is true”, but propose value growing roughly as n log(n) instead {{briscoe-2006}}.

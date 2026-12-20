@@ -124,6 +124,8 @@ The core is convexity. If a system's payoff curves upward with respect to some s
 
 ## Where it breaks
 
+Suppose a steady week earns 100. Equally likely quiet and busy weeks earn 60 and 140 at the same average demand. Expected earnings are still 100. If the busy week earns 160 instead, the average rises to 110. This example shows why surviving the quiet week alone tells us too little about the payoff from variability {{taleb-douady-2013}}.
+
 In Größler's simulations, antifragility can lose its unambiguous advantage in highly dynamic situations, so “build for antifragility” is not a safe default {{grossler-2020}}. The firm-level studies are small and mostly qualitative; the SME study itself notes that research on antifragility is still limited {{corvello-2022}}. Used loosely to mean “resilient” or “learns from mistakes”, the word loses the convexity test that the formal definition rests on {{taleb-douady-2013}}.
 
 ## Evidence
