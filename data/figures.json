@@ -11,6 +11,10 @@
     "focus": "center",
     "why": "Abilene is the destination of the pointless family drive in Harvey's founding story."
   },
+  "absorptive-capacity": {
+    "file": null,
+    "why": "No freely licensed Commons portrait of either author or photograph of the surveyed plants was identified."
+  },
   "anchoring": {
     "kind": "scene",
     "subject": "Roulette wheel with the 10 painted blue",
@@ -625,6 +629,17 @@
     "license_url": "https://creativecommons.org/licenses/by/3.0",
     "focus": "top",
     "why": "Frank and Cook defined winner-take-all markets in 1995."
+  },
+  "winners-curse": {
+    "kind": "scene",
+    "subject": "Winning bid and item value",
+    "subject_ja": "落札額と商品の価値",
+    "file": "File:Winner's Curse.png",
+    "page": "https://commons.wikimedia.org/wiki/File:Winner%27s_Curse.png",
+    "author": "Jennifer462",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "fit": "contain"
   },
   "worker-ant-rule": {
     "kind": "scene",
