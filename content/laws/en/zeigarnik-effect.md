@@ -65,7 +65,15 @@ sources:
     url: https://doi.org/10.1111/joop.12137
     accessed: 2026-12-19
     kind: study
-reviewed: 2026-12-19
+  - id: wendsche-2026
+    title: "Unfinished work tasks and work-related thoughts during off-job time: meta-analysis of the Zeigarnik effect in a work-recovery context"
+    author: Johannes Wendsche, Oliver Weigelt, Christine J. Syrek
+    year: 2026
+    publisher: Anxiety, Stress, & Coping
+    url: https://pubmed.ncbi.nlm.nih.gov/41554526/
+    accessed: 2026-12-21
+    kind: review
+reviewed: 2026-12-21
 ---
 
 ## What to do
@@ -95,3 +103,5 @@ The memory effect, the part that carries Zeigarnik's name, has been hard to repr
 ## Evidence
 
 Ghibellini and Meier screened the literature down to 59 publications. Excluding Zeigarnik's own study, the weighted ratio of interrupted to finished tasks recalled was 0.99 across 37 publications. The memory advantage had a small average effect size (d = 0.15) in the 8 publications where it could be computed, and resumption of interrupted tasks ran at about 67% across 21 publications {{ghibellini-meier-2025}}. Their conclusion is that resumption is a general tendency while the memory effect “lacks universal validity” {{ghibellini-meier-2025}}. Studies of intrusive thoughts and work rumination support the looser claim that open goals stay on the mind {{masicampo-baumeister-2011,syrek-2017,smit-2016}}. Graded Weak for the memory claim as people repeat it, verdict Overstated: the pull of unfinished goals is real, but better memory for them is not.
+
+A 2026 meta-analysis asked how often work follows people home. People with more unfinished work tended to think about work more during time off (ρ = .382). Comparing the same person across occasions gave a smaller association (ρ = .247) {{wendsche-2026}}. For a manager wondering what happens on evenings when a particular employee leaves more work open than usual, the second comparison is closer to the question. Neither correlation measures how accurately that employee recalls the tasks.
