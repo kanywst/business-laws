@@ -75,8 +75,8 @@ sources:
     author: Sriraj Aiyer, Hoi Ching Kam, Ka Yuk Ng, Nathaniel A. Young, Jiaxin Shi, Gilad Feldman
     year: 2023
     publisher: International Review of Social Psychology
-    url: https://doi.org/10.5334/irsp.751
-    accessed: 2026-12-19
+    url: https://mgto.org/wp-content/uploads/2023/06/Aiyer-etal-2023-IRSP-Baron-Hershey1988-replication-extension-print.pdf
+    accessed: 2026-12-21
     kind: study
   - id: kamin-rachlinski-1995
     title: "Ex post ≠ ex ante: Determining liability in hindsight"
@@ -126,7 +126,7 @@ sources:
     url: https://doi.org/10.1287/mnsc.1090.1000
     accessed: 2026-12-19
     kind: study
-reviewed: 2026-12-19
+reviewed: 2026-12-21
 ---
 
 ## What to do

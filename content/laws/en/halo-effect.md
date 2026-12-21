@@ -66,8 +66,8 @@ sources:
     author: Phil Rosenzweig
     year: 2007
     publisher: Free Press
-    url: https://openlibrary.org/works/OL8454093W/The_Halo_Effect
-    accessed: 2026-12-19
+    url: https://www.simonandschuster.com/books/The-Halo-Effect/Phil-Rosenzweig/A-Must-Read-Guide-for-Managers/9781416538585
+    accessed: 2026-12-21
     kind: primary
   - id: kristal-santos-2021
     title: "G.I. Joe Phenomena: Understanding the Limits of Metacognitive Awareness on Debiasing"
@@ -101,7 +101,7 @@ sources:
     url: https://doi.org/10.1037/apl0000994
     accessed: 2026-12-19
     kind: review
-reviewed: 2026-12-19
+reviewed: 2026-12-21
 ---
 
 ## What to do

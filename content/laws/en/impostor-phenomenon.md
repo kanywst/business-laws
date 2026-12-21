@@ -32,8 +32,8 @@ sources:
     author: Pauline Rose Clance, Suzanne Ament Imes
     year: 1978
     publisher: "Psychotherapy: Theory, Research & Practice"
-    url: https://paulineroseclance.com/pdf/ip_high_achieving_women.pdf
-    accessed: 2026-12-19
+    url: https://mpowir.org/wp-content/uploads/2010/02/Download-IP-in-High-Achieving-Women.pdf
+    accessed: 2026-12-21
     kind: primary
   - id: bravata-2020
     title: "Prevalence, Predictors, and Treatment of Impostor Syndrome: a Systematic Review"
@@ -91,7 +91,7 @@ sources:
     url: https://news.mit.edu/2022/imposter-syndrome-upside-0415
     accessed: 2026-12-19
     kind: secondary
-reviewed: 2026-12-19
+reviewed: 2026-12-21
 ---
 
 ## What to do
