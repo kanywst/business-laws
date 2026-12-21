@@ -80,9 +80,10 @@ sources:
   - id: kahneman-frederick
     title: "A model of heuristic judgment"
     author: Daniel Kahneman, Shane Frederick
-    publisher: "Book chapter, a modified version of Kahneman & Frederick (2002) in Heuristics and Biases (Cambridge University Press); PDF on a UCLA faculty page"
-    url: https://www.anderson.ucla.edu/faculty/keith.chen/misc/KahnemanFrederick_HeuristicJudgment11.pdf
-    accessed: 2026-12-19
+    year: 2005
+    publisher: "The Cambridge Handbook of Thinking and Reasoning, pp. 267–293 (author bibliography)"
+    url: https://kahneman.scholar.princeton.edu/publications#:~:text=A%20model%20of%20heuristic%20judgment
+    accessed: 2026-12-21
     kind: review
   - id: toubia-2025
     title: "Twin-2K-500: A dataset for building digital twins of over 2,000 people based on their answers to over 500 questions"
@@ -92,7 +93,7 @@ sources:
     url: https://arxiv.org/abs/2505.17479
     accessed: 2026-12-19
     kind: study
-reviewed: 2026-12-19
+reviewed: 2026-12-21
 ---
 
 ## What to do

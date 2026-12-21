@@ -43,8 +43,8 @@ sources:
     author: Marvin B. Lieberman, David B. Montgomery
     year: 1998
     publisher: Strategic Management Journal
-    url: https://www.anderson.ucla.edu/faculty/marvin.lieberman/publications/FMA2-SMH1998.pdf
-    accessed: 2026-12-19
+    url: https://doi.org/10.1002/%28SICI%291097-0266%281998120%2919%3A12%3C1111%3A%3AAID-SMJ21%3E3.0.CO%3B2-W
+    accessed: 2026-12-21
     kind: review
   - id: lieberman-palgrave
     title: "First mover advantage (Palgrave Encyclopedia of Strategic Management entry, author's copy)"
@@ -110,7 +110,7 @@ sources:
     url: https://doi.org/10.5465/amr.2007.24349587
     accessed: 2026-12-19
     kind: review
-reviewed: 2026-12-19
+reviewed: 2026-12-21
 ---
 
 ## What to do
