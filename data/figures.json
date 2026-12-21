@@ -749,5 +749,93 @@
     "license": "Public domain",
     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
     "focus": "top"
+  },
+  "bullwhip-effect": {
+    "kind": "chart",
+    "file": "bullwhip-effect.svg",
+    "subject": "Illustrative weekly orders of 0 and 100 packs",
+    "subject_ja": "隔週発注の例。第1週0袋、第2週100袋",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/bullwhip-effect.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "W1",
+        "W2"
+      ],
+      "values": [
+        0,
+        100
+      ],
+      "suffix": "",
+      "max": 100
+    }
+  },
+  "left-digit-effect": {
+    "kind": "chart",
+    "file": "left-digit-effect.svg",
+    "subject": "Both illustrative price cuts save one yen",
+    "subject_ja": "300円から299円も350円から349円も値引きは1円",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/left-digit-effect.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "300→299",
+        "350→349"
+      ],
+      "values": [
+        1,
+        1
+      ],
+      "suffix": "¥",
+      "max": 1
+    }
+  },
+  "pecking-order-theory": {
+    "kind": "chart",
+    "file": "pecking-order-theory.svg",
+    "subject": "Example funding mix of 70 internal and 30 borrowed",
+    "subject_ja": "内部資金70、借入30の計算例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/pecking-order-theory.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "Cash",
+        "Debt"
+      ],
+      "values": [
+        70,
+        30
+      ],
+      "suffix": "",
+      "max": 100
+    }
+  },
+  "wrights-law": {
+    "kind": "chart",
+    "file": "wrights-law.svg",
+    "subject": "Example unit costs at 1,000 and 2,000 units",
+    "subject_ja": "計算例。累積千台で原価80、2千台で64",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/wrights-law.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "1,000",
+        "2,000"
+      ],
+      "values": [
+        80,
+        64
+      ],
+      "suffix": "",
+      "max": 100
+    }
   }
 }

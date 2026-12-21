@@ -7,6 +7,7 @@
   "base-rate-neglect": "d3d169e95f4a7b6c",
   "black-swan": "1709c5891388e4a7",
   "blue-ocean-strategy": "fe756a2405568cc6",
+  "bullwhip-effect": "1d23a9387aaa16eb",
   "choice-overload": "c9a61d9336d29319",
   "commitment-and-consistency": "3c51fda4018089b1",
   "confirmation-bias": "98e72da3720ca33f",
@@ -26,6 +27,7 @@
   "hawthorne-effect": "c486f997e859957d",
   "hindsight-bias": "827853de8f93d034",
   "impostor-phenomenon": "1caf75a4a3c27508",
+  "left-digit-effect": "e6ada1845cf42389",
   "lock-in": "d01a61ae63e58f8d",
   "long-tail": "ef356e6f48d9d2e0",
   "marshmallow-test": "577c256e0de970b0",
@@ -38,6 +40,7 @@
   "obedience-to-authority": "c86d21bb0ca13ccc",
   "optimism-bias": "3dcbb48eb15908e0",
   "peak-end-rule": "4b7bd41877a3e69b",
+  "pecking-order-theory": "a47be38396d386fa",
   "planning-fallacy": "320ea309aa019e11",
   "power-posing": "9edabc9f230efb0e",
   "prospect-theory": "6674e3f1a6ae31dd",
@@ -54,5 +57,6 @@
   "winner-take-all": "8206c710033c0d77",
   "winners-curse": "68fb2f929557f040",
   "worker-ant-rule": "c854eec611d6da98",
+  "wrights-law": "dbf09b3f2f195cc3",
   "zeigarnik-effect": "9246fead5f0948c0"
 }

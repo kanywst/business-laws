@@ -83,7 +83,13 @@ sources:
     url: https://online.ucpress.edu/collabra/article/6/1/19/113066/Do-Incidental-Environmental-Anchors-Bias-Consumers
     accessed: 2026-12-18
     kind: critique
-reviewed: 2026-12-19
+  - id: ebay-2023
+    title: "Understanding the first-offer conundrum: How buyer offers impact sale price and impasse risk in 26 million eBay negotiations"
+    year: 2023
+    url: https://pubmed.ncbi.nlm.nih.gov/37527338/
+    accessed: 2026-12-21
+    kind: study
+reviewed: 2026-12-21
 ---
 
 ## What to do
@@ -104,6 +110,7 @@ When a number is available, people start from it and adjust, and the adjustment 
 
 ## In practice
 
+- In over 26 million eBay negotiations, lower buyer offers pulled sale prices down but also risked losing the deal. The researchers' model put the best opening offer at 80% of list price overall. Estimates ranged from 33% to 95% depending on product, demand and how the buyer valued a deal relative to a lower price. A dashboard limited to completed sales would miss the cost of impasse {{ebay-2023}}.
 - Real estate agents toured a house and priced it after seeing different listing prices; the listing price moved their estimates just as it moved students' estimates, yet only 19% of agents (against 37% of students) named it as a factor in the second study {{northcraft-neale-1987}}.
 - In negotiation experiments, whichever side made the first offer got the better outcome, and first offers strongly predicted the final price {{galinsky-mussweiler-2001}}.
 - Experienced judges gave longer sentences after a high sentencing demand even when they had produced the demand themselves by rolling dice, and expertise did not reduce the effect {{englich-2006}}.
