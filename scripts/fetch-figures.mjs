@@ -3,6 +3,7 @@
 // Usage: npm run figures [-- <slug>]   (fetches every picture that is missing or whose entry changed, or the one named)
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { chartSvg } from './chart.mjs';
 import sharp from 'sharp';
 import { figureKey } from './figure-key.mjs';
 
@@ -23,6 +24,12 @@ for (const [slug, f] of Object.entries(figures)) {
   if (only && only !== slug) continue;
   const dest = join(out, `${slug}.webp`);
   if (!only && existsSync(dest) && manifest[slug] === figureKey(f)) continue;
+  if (f.kind === 'chart') {
+    await sharp(chartSvg(f.chart)).webp({ lossless: true }).toFile(dest);
+    manifest[slug] = figureKey(f);
+    n++;
+    continue;
+  }
   const title = f.file.startsWith('File:') ? f.file : `File:${f.file}`;
   const api = `https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=640&titles=${encodeURIComponent(title)}`;
   try {

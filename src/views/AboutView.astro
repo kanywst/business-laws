@@ -153,7 +153,7 @@ const credits = laws.map((l) => ({ l, f: figureFor(l.slug) })).filter((x) => x.f
     {credits.length > 0 && (
       <section id="credits" class="border-t border-rule mt-14 scroll-mt-6 pt-3" aria-labelledby="credits-h">
         <h2 id="credits-h" class="head text-[1.7rem]">{t(lang, 'credits')}</h2>
-        <p class="measure mt-2 text-ink-2">{en ? 'Portraits, scenes and logos come from Wikimedia Commons under the licences listed. They are shown in greyscale and cropped square; logos are shown as published.' : '人物写真・情景・ロゴは Wikimedia Commons から、下記のライセンスで使っている。写真はグレースケールにして正方形に切り抜いた。ロゴは公開されている形のまま。'}</p>
+        <p class="measure mt-2 text-ink-2">{en ? 'Charts are original illustrations based on the linked sources or worked examples. Portraits, scenes and logos come from Wikimedia Commons under the licences listed. They are shown in greyscale and cropped square; logos are shown as published.' : '比較図はリンク先の研究または記事中の計算例に基づき独自に作成した。人物写真・情景・ロゴは Wikimedia Commons から、下記のライセンスで使っている。写真はグレースケールにして正方形に切り抜いた。ロゴは公開されている形のまま。'}</p>
         <table class="mt-4 w-full text-left text-[0.9rem]">
           <thead class="label border-b border-ink"><tr><th class="py-1 pr-4 font-[inherit]">{en ? 'Law' : '法則'}</th><th class="py-1 pr-4 font-[inherit]">{t(lang, 'picture')}</th><th class="hidden py-1 font-[inherit] sm:table-cell">{en ? 'Author, licence' : '作者・ライセンス'}</th></tr></thead>
           <tbody>

@@ -74,6 +74,8 @@ Imagine a supplier demonstrates a faster coating process. Your engineers recogni
 
 A licence invoice would look identical if the trial stopped at the first step. To understand a failed rollout, ask where the evidence stops. A team might reproduce the result but find that the extra curing time wipes out the gain in yield {{learning}}.
 
+For example, 100 parts at 90% yield give 90 good parts per shift. With longer curing, 80 parts at 95% yield give only 76. These illustrative numbers show why the trial needs a production measure as well as a quality measure {{learning}}.
+
 ## Where it breaks
 
 In Belgian manufacturing data, smaller innovative firms were more likely to choose only one route. Larger firms more often combined making and buying {{belgium}}. Comparing the two groups without accounting for size could credit an advantage of scale to the sourcing strategy. A firm considering its first licence cannot infer that it must first build a lab.

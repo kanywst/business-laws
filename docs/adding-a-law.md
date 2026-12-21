@@ -67,7 +67,9 @@ The first section is for the reader who has to act: negotiate, hire, price, deci
 
 ## Pictures
 
-Each law has one small picture beside its title: a portrait of the person who coined or popularised it, a company logo when the law is about a company, or a scene from the original case. It must be on Wikimedia Commons under a free licence (public domain, CC0, CC BY, CC BY-SA). No invented icons.
+For a quantitative comparison, an original chart may replace a photo. Use `kind: chart` with two short labels, values, suffix and a common axis maximum in `chart`. Link the source in `page` and describe both values in both languages. Mark hypothetical calculations explicitly. Run `npm run figures` to render the chart locally.
+
+Each law with a photograph has one small picture beside its title: a portrait of the person who coined or popularised it, a company logo when the law is about a company, or a scene from the original case. It must be on Wikimedia Commons under a free licence (public domain, CC0, CC BY, CC BY-SA). No invented icons.
 
 Add an entry to `data/figures.json`:
 

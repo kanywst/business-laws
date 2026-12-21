@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import figures from '../../data/figures.json';
 
 export interface Figure {
-  kind: 'portrait' | 'scene' | 'logo';
+  kind: 'portrait' | 'scene' | 'logo' | 'chart';
   subject?: string;
   subject_ja?: string;
   file: string | null;

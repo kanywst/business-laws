@@ -12,9 +12,26 @@
     "why": "Abilene is the destination of the pointless family drive in Harvey's founding story."
   },
   "absorptive-capacity": {
-    "kind": "portrait",
-    "file": null,
-    "why": "No freely licensed Commons portrait of either author or photograph of the surveyed plants was identified."
+    "kind": "chart",
+    "file": "absorptive-capacity.svg",
+    "subject": "Illustration of usable parts per shift before (90) and after (76) longer curing",
+    "subject_ja": "計算例。硬化時間が延びて良品数は90個から76個に減る",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/absorptive-capacity.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "A",
+        "B"
+      ],
+      "values": [
+        90,
+        76
+      ],
+      "suffix": "",
+      "max": 100
+    }
   },
   "anchoring": {
     "kind": "scene",
@@ -217,9 +234,26 @@
     "focus": "top"
   },
   "first-mover-advantage": {
-    "kind": "portrait",
-    "file": null,
-    "why": "No free picture of Marvin Lieberman or David Montgomery: Wikidata has no image (P18) for Lieberman, and the Commons search API was refusing queries (cirrussearch-too-busy) during research. No scene from the original studies exists; a product photo (e.g. Hoover, Walkman) would illustrate cases we did not verify."
+    "kind": "chart",
+    "file": "first-mover-advantage.svg",
+    "subject": "Ten-year survival for industrial pioneers (66%) and early followers (48%)",
+    "subject_ja": "産業財で10年生き残った割合は先発66%、早期追随48%",
+    "page": "https://doi.org/10.1509/jmkr.39.1.120.18938",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "1st",
+        "Later"
+      ],
+      "values": [
+        66,
+        48
+      ],
+      "suffix": "%",
+      "max": 100
+    }
   },
   "framing-effect": {
     "kind": "scene",
@@ -307,9 +341,26 @@
     "focus": "top"
   },
   "impostor-phenomenon": {
-    "kind": "portrait",
-    "file": null,
-    "why": "No free picture of Pauline Rose Clance or Suzanne Imes on Wikimedia Commons (Commons file search for both names returned nothing; Clance's Wikidata item Q106646907 has no image), and no scene from the 1978 clinical work exists."
+    "kind": "chart",
+    "file": "impostor-phenomenon.svg",
+    "subject": "One sample, two cutoffs. At 62 the rate was 24%, at 58 it was 39%",
+    "subject_ja": "同じ標本でカットオフ62点なら24%、58点なら39%",
+    "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7174434/",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "≥62",
+        "≥58"
+      ],
+      "values": [
+        24,
+        39
+      ],
+      "suffix": "%",
+      "max": 100
+    }
   },
   "lock-in": {
     "kind": "portrait",
@@ -371,9 +422,26 @@
     "why": "Merton named the effect in Science in 1968."
   },
   "mehrabian-rule": {
-    "kind": "portrait",
-    "file": null,
-    "why": "No freely licensed portrait of Albert Mehrabian on Wikimedia Commons; the only related files are user-made pie charts and diagrams of the 7-38-55 claim, which would illustrate the myth rather than its source."
+    "kind": "chart",
+    "file": "mehrabian-rule.svg",
+    "subject": "Style to words variance ratio with equally strong cues (12.5) and stronger words (1.67)",
+    "subject_ja": "話し方と語の説明分散の比。手がかりが同程度なら12.5倍、語が強ければ1.67倍",
+    "page": "https://doi.org/10.1002/ejsp.2420010307",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "Equal",
+        "Words +"
+      ],
+      "values": [
+        12.5,
+        1.67
+      ],
+      "suffix": "×",
+      "max": 15
+    }
   },
   "mere-exposure-effect": {
     "kind": "scene",
@@ -566,9 +634,26 @@
     "why": "Worchel, Lee and Adewole's 1975 test had people rate cookies from scarce or abundant jars."
   },
   "self-serving-bias": {
-    "kind": "portrait",
-    "file": null,
-    "why": "No free portrait of Miller or Ross on Wikimedia Commons; the only candidate, a 1921 letter to shareholders, is marked only 'No known copyright restrictions', not a named free licence."
+    "kind": "chart",
+    "file": "self-serving-bias.svg",
+    "subject": "Negotiation impasse rates for small (4%) and large (28%) prediction gaps",
+    "subject_ja": "予測の差が小さい群は交渉決裂4%、大きい群は28%",
+    "page": "https://web.mit.edu/curhan/www/docs/Articles/biases/11_J_Economic_Perspectives_109_(Babcock).pdf",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "Low",
+        "High"
+      ],
+      "values": [
+        4,
+        28
+      ],
+      "suffix": "%",
+      "max": 100
+    }
   },
   "sell-shovels": {
     "kind": "portrait",
