@@ -6,7 +6,7 @@ aliases:
 phrase: "The value of a group-forming network grows exponentially with its size (2^N)."
 summary: Networks that let users form groups gain value faster than ones that only connect pairs. That core insight is reasonable, but the exponential formula assumes every possible group is worth the same, and the data we found fit far slower growth.
 holds: "Even its main critics, Briscoe, Odlyzko and Tilly, accept the core insight that there is value in group formation."
-fails: "No data support 2^N growth: fits to Tencent and Facebook data favoured Metcalfe's law, and the formula has each new member doubling a network's value."
+fails: "Facebook and Tencent data favoured a square in a 2015 comparison and a cube over the square in 2023. Neither result establishes exponential growth."
 domain: market
 kind: theory
 evidence: weak
@@ -68,7 +68,15 @@ sources:
     url: https://www.cs.cornell.edu/home/kleinber/kdd06-comm.pdf
     accessed: 2026-12-19
     kind: study
-reviewed: 2026-12-19
+  - id: zhang-2023
+    title: Facebook and Tencent Data Fit a Cube Law Better than Metcalfe’s Law
+    author: Xing-Zhou Zhang and Zhi-Wei Xu
+    year: 2023
+    publisher: Journal of Computer Science and Technology
+    url: https://www.sciopen.com/article/10.1007/s11390-022-2845-7
+    accessed: 2026-12-22
+    kind: study
+reviewed: 2026-12-22
 ---
 
 ## What to do
@@ -102,3 +110,5 @@ Four members can form 11 groups of at least two people. A fifth member raises th
 ## Evidence
 
 We found no data that support 2^N growth. Zhang, Liu and Xu fitted Sarnoff's, Odlyzko's, Metcalfe's and Reed's functions to Tencent and Facebook user and value data and report that “Metcalfe's law by far fits the actual data the best” {{zhang-2015}}. The main published critique rejects the exponential form on logical grounds while accepting that groups add value {{briscoe-2006}}. Graded Weak and Overstated: the qualitative point stands, the formula does not.
+
+In 2023 Zhang and Xu revisited both companies with newer data. A cubic curve fit network value better than a square, and costs also fit a cubic curve {{zhang-2023}}. The preferred curve changed with the data and the alternatives compared. Even a good fit for value leaves the margin unknown.

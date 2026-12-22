@@ -30,8 +30,8 @@ sources:
     title: "\"Silent Messages\" -- A Wealth of Information About Nonverbal Communication (Body Language)"
     author: Albert Mehrabian
     publisher: kaaj.com (author's website)
-    url: http://www.kaaj.com/psych/smorder.html
-    accessed: 2026-12-19
+    url: https://www.kaaj.com/psych/smorder.html
+    accessed: 2026-12-22
     kind: primary
   - id: lapakko-2007
     title: "Communication is 93% Nonverbal: An Urban Legend Proliferates"
@@ -89,7 +89,7 @@ sources:
     url: https://doi.org/10.1177/0956797615572906
     accessed: 2026-12-19
     kind: study
-reviewed: 2026-12-19
+reviewed: 2026-12-22
 ---
 
 ## What to do
