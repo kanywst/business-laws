@@ -1,0 +1,23 @@
+# Reassessment of the 17 lowest-rated claims, 22 December 2026
+
+The grades measure support for the claim a reader hears. A well-designed study with a null result can increase confidence in a negative verdict while leaving little support for the claim. Each row gives the judgment after review and the reason for retaining it. Links point to the work that most directly informed this pass. Some publishers expose only an abstract.
+
+| Claim | Evidence and verdict | Reason |
+| --- | --- | --- |
+| Abilene paradox | Weak, partly | A [sequential voting game](https://iaer.dufe.edu.cn/content_95897.html) can generate a privately unwanted outcome. Frequency in ordinary meetings remains unknown. |
+| Antifragility | Weak, partly | A [survey of 181 Italian start-ups](https://link.springer.com/article/10.1007/s11846-023-00636-x) measures associations with reported capacity. A causal comparison would vary volatility at the same mean exposure. |
+| Black swan | Weak, partly | [Aven](https://www.sciencedirect.com/science/article/abs/pii/S0925753513000301) defines surprise relative to knowledge. Classifying losses by magnitude alone cannot establish how many were unforeseeable. |
+| Blue ocean strategy | Weak, partly | [Dutch retail evidence](https://repub.eur.nl/pub/19661/BlueOcean_2010.pdf) covers 41 shop types over 19 years. Sector profits and seller counts cannot isolate a firm's return from following the playbook. |
+| Choice overload | Weak, overstated | [Fifty experiments](https://doi.org/10.1086/651235) produced a mean near zero with considerable variation. A general instruction to cut assortment ignores that variation. |
+| Crossing the chasm | Weak, partly | A [19-country analysis](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2089453) places the average dip at 30% penetration. The design cannot rank launch strategies. |
+| Dilbert principle | Unverified, untested | The [working paper](https://www.nber.org/papers/w24343) reports 214 firms and the [published paper](https://academic.oup.com/qje/article/134/4/2085/5550760) reports 131. Keep 131 when citing the latter. Neither observes managers deliberately promoting weak workers to remove them from production. |
+| Disruptive innovation | Weak, overstated | The [77-case review](https://shop.sloanreview.mit.edu/store/how-useful-is-the-theory-of-disruptive-innovation) challenges whether the theory fits even its own examples. It cannot estimate a new entrant's probability of success. |
+| Ego depletion | Weak, overstated | The [preregistered 36-lab project](https://pubmed.ncbi.nlm.nih.gov/34520296/) leaves little support for a large, dependable effect. A small task difference would still leave the fuel mechanism open. |
+| Groupthink | Weak, overstated | The [cohesion meta-analysis](https://journals.sagepub.com/doi/10.1177/1046496494252003) tests a component. It cannot validate the entire proposed sequence of symptoms. |
+| Maslow’s hierarchy | Weak, overstated | [Evidence across 123 countries](https://pubmed.ncbi.nlm.nih.gov/21688922/) links several needs independently to well-being. A fixed order in which motives become active requires additional longitudinal evidence. |
+| Mehrabian rule | Weak, mostly myth | [Mehrabian's own limitation](https://www.kaaj.com/psych/smorder.html) excludes general message comprehension. The equation concerns attitudes expressed with conflicting cues. |
+| Power posing | Weak, overstated | [Neutral comparisons](https://pubmed.ncbi.nlm.nih.gov/32569503/) put the expansive contrast at g = 0.06 and the contractive contrast at 0.45. A difference between the extremes overstates the benefit of expanding. |
+| Reed’s law | Weak, overstated | [Updated estimates](https://www.sciopen.com/article/10.1007/s11390-022-2845-7) favour a cubic over a square fit for the two firms. The change undermines a universal valuation formula. The article now reports both comparisons. |
+| Sell shovels | Weak, partly | [Census evidence](https://www.cambridge.org/core/journals/journal-of-economic-history/article/abs/migrating-to-riches-evidence-from-the-california-gold-rush/E9487B8243F0F5CB9EE4EE6F120C8570) compares miners with a wider occupational group. It leaves supplier returns across other booms unresolved. |
+| Worker ant rule | Weak, overstated | [Removing inactive workers](https://pubmed.ncbi.nlm.nih.gov/28877229/) failed to restore an inactive group over two weeks. A fixed human performance ratio would require a separate test. |
+| Zeigarnik effect | Weak, overstated | The [recall review](https://www.nature.com/articles/s41599-025-05000-w) separates remembering from resuming. The [work recovery review](https://pubmed.ncbi.nlm.nih.gov/41554526/) adds evidence on recurring thoughts without measuring recall accuracy. |
