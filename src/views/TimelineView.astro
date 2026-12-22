@@ -86,9 +86,16 @@ const inDecade = (d: number) => dated.filter((l) => (l.first.year! < 1950 ? Math
       </figcaption>
     </figure>
 
-    <div class="mt-10">
+    <nav class="mt-6 text-[0.92rem]" aria-label={lang === 'en' ? 'Jump to a period' : '年代へ移動'}>
+      <ul id="periods" class="flex flex-wrap gap-x-5 gap-y-1">
+        {decades.map((d) => <li><a href={`#y${d}`} class="tap">{decadeLabel(d)}</a> <span class="num text-ink-3">({inDecade(d).length})</span></li>)}
+        {undated.length > 0 && <li><a href="#undated" class="tap">{t(lang, 'undated')}</a> <span class="num text-ink-3">({undated.length})</span></li>}
+      </ul>
+    </nav>
+
+    <div class="mt-6">
       {decades.map((d) => (
-        <section class="grid grid-cols-1 gap-x-8 border-t border-rule sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
+        <section id={`y${d}`} class="scroll-mt-4 grid grid-cols-1 gap-x-8 border-t border-rule sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
           <h2 class="head pt-3 text-[1.2rem]">{decadeLabel(d)}</h2>
           <ul class="max-w-[46rem]">
             {inDecade(d).map((l) => (
@@ -106,7 +113,7 @@ const inDecade = (d: number) => dated.filter((l) => (l.first.year! < 1950 ? Math
         </section>
       ))}
       {undated.length > 0 && (
-        <section class="grid grid-cols-1 gap-x-8 border-t border-rule sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
+        <section id="undated" class="scroll-mt-4 grid grid-cols-1 gap-x-8 border-t border-rule sm:grid-cols-[8rem_minmax(0,1fr)] [&>*]:min-w-0">
           <h2 class="head pt-3 text-[1.2rem] text-ink-3">{t(lang, 'undated')}</h2>
           <ul class="max-w-[46rem]">
             {undated.map((l) => (

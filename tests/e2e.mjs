@@ -129,6 +129,13 @@ for (const width of [390, 320]) {
   await m.close();
 }
 
+// long pages: every jump link has a target
+for (const [u, sel] of [['/timeline/', '#periods a'], ['/ja/timeline/', '#periods a'], ['/glossary/', 'a[href="#terms"], #terms a'], ['/ja/glossary/', 'a[href="#terms"], #terms a']]) {
+  await page.goto(`${B}${u}`);
+  const [n, missing] = await page.$$eval(sel, (as) => [as.length, as.filter((a) => !document.getElementById(decodeURIComponent(a.hash.slice(1)))).length]);
+  ok(n > 0 && missing === 0, `jump links on ${u}: ${n}, without a target ${missing}`);
+}
+
 // touch: the first tap on a citation shows the source in place, a second tap jumps to the list
 const tctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 const tp = await tctx.newPage();
