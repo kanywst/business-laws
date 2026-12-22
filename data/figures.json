@@ -1035,5 +1035,115 @@
       "suffix": "",
       "max": 100
     }
+  },
+  "diversification": {
+    "kind": "chart",
+    "file": "diversification.svg",
+    "subject": "Example portfolio variance at zero and perfect positive correlation",
+    "subject_ja": "相関0なら分散50、相関1なら100の例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/diversification.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "ρ=0",
+        "ρ=1"
+      ],
+      "values": [
+        50,
+        100
+      ],
+      "suffix": "",
+      "max": 100
+    }
+  },
+  "home-bias": {
+    "kind": "chart",
+    "file": "home-bias.svg",
+    "subject": "Domestic equity shares in the 1991 study, US 94% and UK 82%",
+    "subject_ja": "1991年の研究の国内株比率。米国94%、英国82%",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/home-bias.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "US",
+        "UK"
+      ],
+      "values": [
+        94,
+        82
+      ],
+      "suffix": "%",
+      "max": 100
+    }
+  },
+  "naive-diversification": {
+    "kind": "chart",
+    "file": "naive-diversification.svg",
+    "subject": "Illustrative equity allocation under two equal splits, 50% and 75%",
+    "subject_ja": "均等配分で株式比率が50%と75%になる計算例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/naive-diversification.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "1/2",
+        "3/4"
+      ],
+      "values": [
+        50,
+        75
+      ],
+      "suffix": "%",
+      "max": 100
+    }
+  },
+  "adverse-selection": {
+    "kind": "chart",
+    "file": "adverse-selection.svg",
+    "subject": "Expected losses of 2 and 8 when the loss amount is 100",
+    "subject_ja": "損失額100で期待損失が2と8になる例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/adverse-selection.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "2%",
+        "8%"
+      ],
+      "values": [
+        2,
+        8
+      ],
+      "suffix": "",
+      "max": 10
+    }
+  },
+  "risk-compensation": {
+    "kind": "chart",
+    "file": "risk-compensation.svg",
+    "subject": "Example harm index after a 50% risk reduction and 20% more trips",
+    "subject_ja": "危険半減、回数2割増のとき被害指数が100から60になる例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/risk-compensation.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "A",
+        "B"
+      ],
+      "values": [
+        100,
+        60
+      ],
+      "suffix": "",
+      "max": 100
+    }
   }
 }
