@@ -74,8 +74,8 @@ sources:
     author: Patrick Weber, Karin Binder, Stefan Krauss
     year: 2018
     publisher: Frontiers in Psychology
-    url: https://doi.org/10.3389/fpsyg.2018.01833
-    accessed: 2026-12-19
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6194348/
+    accessed: 2026-12-22
     kind: study
   - id: kahneman-frederick
     title: "A model of heuristic judgment"
@@ -93,7 +93,7 @@ sources:
     url: https://arxiv.org/abs/2505.17479
     accessed: 2026-12-19
     kind: study
-reviewed: 2026-12-21
+reviewed: 2026-12-22
 ---
 
 ## What to do

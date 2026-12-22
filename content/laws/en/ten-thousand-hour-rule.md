@@ -81,16 +81,16 @@ sources:
     author: K. Anders Ericsson, Kyle W. Harwell
     year: 2019
     publisher: Frontiers in Psychology
-    url: https://doi.org/10.3389/fpsyg.2019.02396
-    accessed: 2026-12-19
+    url: https://pubmed.ncbi.nlm.nih.gov/31708836/
+    accessed: 2026-12-22
     kind: review
   - id: hambrick-2020
     title: "Is the Deliberate Practice View Defensible? A Review of Evidence and Discussion of Issues"
     author: David Z. Hambrick, Brooke N. Macnamara, Frederick L. Oswald
     year: 2020
     publisher: Frontiers in Psychology
-    url: https://doi.org/10.3389/fpsyg.2020.01134
-    accessed: 2026-12-19
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7461852/
+    accessed: 2026-12-22
     kind: critique
   - id: mcgaghie-2011
     title: "Does Simulation-Based Medical Education With Deliberate Practice Yield Better Results Than Traditional Clinical Education? A Meta-Analytic Comparative Review of the Evidence"
@@ -108,7 +108,7 @@ sources:
     url: https://pubmed.ncbi.nlm.nih.gov/15710959/
     accessed: 2026-12-19
     kind: review
-reviewed: 2026-12-19
+reviewed: 2026-12-22
 ---
 
 ## What to do
