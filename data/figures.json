@@ -925,5 +925,115 @@
       "suffix": "",
       "max": 100
     }
+  },
+  "gibrats-law": {
+    "kind": "chart",
+    "file": "gibrats-law.svg",
+    "subject": "At 10% growth, firms with 20 and 200 workers add 2 and 20 jobs",
+    "subject_ja": "10%成長の例。20人の会社は2人増、200人なら20人増",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/gibrats-law.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "20",
+        "200"
+      ],
+      "values": [
+        2,
+        20
+      ],
+      "suffix": "",
+      "max": 20
+    }
+  },
+  "small-business-job-creation": {
+    "kind": "chart",
+    "file": "small-business-job-creation.svg",
+    "subject": "Illustrative net gains of 30 jobs at small and 10 at large firms",
+    "subject_ja": "小企業で30人、大企業で10人の純増となる計算例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/small-business-job-creation.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "Small",
+        "Large"
+      ],
+      "values": [
+        30,
+        10
+      ],
+      "suffix": "",
+      "max": 40
+    }
+  },
+  "serial-entrepreneur-advantage": {
+    "kind": "chart",
+    "file": "serial-entrepreneur-advantage.svg",
+    "subject": "Danish repeat founders’ relative advantage in sales (67%) and productivity (39%)",
+    "subject_ja": "デンマークの経験者の優位幅。売上67%、生産性39%",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/serial-entrepreneur-advantage.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "Sales",
+        "Prod."
+      ],
+      "values": [
+        67,
+        39
+      ],
+      "suffix": "%",
+      "max": 75
+    }
+  },
+  "patent-advantage": {
+    "kind": "chart",
+    "file": "patent-advantage.svg",
+    "subject": "Relative growth advantages five years later, employment 55% and sales 80%",
+    "subject_ja": "5年後の成長率の相対差。雇用55%、売上80%",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/patent-advantage.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "Jobs",
+        "Sales"
+      ],
+      "values": [
+        55,
+        80
+      ],
+      "suffix": "%",
+      "max": 100
+    }
+  },
+  "creative-destruction": {
+    "kind": "chart",
+    "file": "creative-destruction.svg",
+    "subject": "Of 100 hypothetical sales, 60 replace the firm's older model and 30 replace a rival",
+    "subject_ja": "架空の100台のうち自社旧型から60台、他社から30台",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/creative-destruction.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "Own",
+        "Rival"
+      ],
+      "values": [
+        60,
+        30
+      ],
+      "suffix": "",
+      "max": 100
+    }
   }
 }
