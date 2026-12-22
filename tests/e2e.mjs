@@ -44,6 +44,8 @@ ok(page.url().includes('sort=evidence:desc') || page.url().includes('sort=eviden
 await page.goto(`${B}/compare/?l=anchoring,framing-effect,peak-end-rule`);
 ok((await page.locator('#board [data-rendered]').count()) === 3, 'compare: 3 columns');
 
+ok(await page.evaluate(() => document.getElementById('board').getBoundingClientRect().top < document.getElementById('pairings-h').getBoundingClientRect().top), 'compare: board above the suggested pairings');
+
 await page.goto(`${B}/laws/choice-overload/?x=1#sources`);
 await page.click('[data-lang-switch]');
 ok(page.url().includes('/ja/laws/choice-overload/?x=1#sources'), 'language switch keeps query and hash');
