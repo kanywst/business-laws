@@ -1,3 +1,5 @@
+<img src="public/logo.svg" alt="" width="120">
+
 # Business Laws
 
 <picture>
@@ -56,6 +58,7 @@ npm run catalogue  # refresh the evidence index and bilingual citation compariso
 npm run map        # redraw the image above
 npm run figures    # fetch pictures listed in data/figures.json
 npm run og         # render share cards
+npm run icons      # favicon and home-screen icons from public/logo.svg
 npm run build      # the site into dist/
 npm run e2e        # browser checks against a running preview (npx astro preview --port 4322)
 npm run dev

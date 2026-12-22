@@ -8,8 +8,8 @@ import { figureKey } from './figure-key.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const hash = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
-// the card's look: a change to the generator makes every card stale
-const ogScript = () => readFileSync(`${root}scripts/og.mjs`, 'utf8');
+// the card's look: a change to the generator or the logo makes every card stale
+const ogScript = () => readFileSync(`${root}scripts/og.mjs`, 'utf8') + readFileSync(`${root}public/logo.svg`, 'utf8');
 
 /** What public/og/<lang>/<slug>.png shows. */
 export const cardKey = (lang, en, tx, fig) =>

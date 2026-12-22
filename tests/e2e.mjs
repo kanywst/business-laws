@@ -129,6 +129,15 @@ for (const width of [390, 320]) {
   await m.close();
 }
 
+// the logo and every icon the browser is pointed at exist
+await page.goto(`${B}/`);
+ok(await page.evaluate(() => [...document.querySelectorAll('img[src$="logo.svg"]')].every((i) => i.complete && i.naturalWidth > 0)), 'logo loads');
+const manifestUrl = await page.$eval('link[rel=manifest]', (l) => l.href);
+const icons = [...(await page.$$eval('link[rel*=icon]', (ls) => ls.map((l) => l.href))), ...(await (await page.request.get(manifestUrl)).json()).icons.map((i) => new URL(i.src, manifestUrl).href)];
+const lost = [];
+for (const u of icons) if (!(await page.request.get(u)).ok()) lost.push(u);
+ok(icons.length === 6 && lost.length === 0, `icons: ${icons.length}, missing ${lost.length} ${lost.join(' ')}`);
+
 // long pages: every jump link has a target
 for (const [u, sel] of [['/timeline/', '#periods a'], ['/ja/timeline/', '#periods a'], ['/glossary/', 'a[href="#terms"], #terms a'], ['/ja/glossary/', 'a[href="#terms"], #terms a']]) {
   await page.goto(`${B}${u}`);

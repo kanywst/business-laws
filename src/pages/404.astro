@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, asset } from '../lib/paths';
+---
+<Base lang="en" title="Page not found" path="/">
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="mx-auto flex max-w-[1180px] flex-col items-center px-4 pt-16 text-center sm:px-6">
+    <img src={asset('/logo.svg')} alt="" width="180" height="180" />
+    <h1 class="head mt-6 text-[1.75rem]">There is no page here</h1>
+    <p class="mt-2 text-ink-2">The address may be mistyped, or the page has moved.</p>
+    <p class="mt-1 text-ink-2" lang="ja">このページは見つかりません。</p>
+    <p class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
+      <a href={href('en', '/laws/')} class="tap">All laws</a>
+      <a href={href('ja', '/laws/')} class="tap" lang="ja" hreflang="ja">法則の一覧</a>
+    </p>
+  </div>
+</Base>

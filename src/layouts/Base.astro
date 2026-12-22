@@ -41,7 +41,10 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
     <link rel="alternate" hreflang="en" href={new URL(href('en', path), Astro.site).toString()} />
     <link rel="alternate" hreflang="ja" href={new URL(href('ja', path), Astro.site).toString()} />
     <link rel="alternate" hreflang="x-default" href={new URL(href('en', path), Astro.site).toString()} />
-    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={asset('/favicon-48.png')} sizes="48x48" type="image/png" />
+    <link rel="icon" href={asset('/favicon.svg')} sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('/apple-touch-icon.png')} />
+    <link rel="manifest" href={asset('/site.webmanifest')} />
     <link rel="sitemap" href={asset('/sitemap-index.xml')} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
@@ -73,7 +76,8 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
 
     <header class="border-b border-rule">
       <div class="mx-auto flex w-full max-w-[1180px] flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 sm:gap-x-6 sm:px-6">
-        <a href={href(lang, '/')} class="masthead tap inline-flex items-center text-[1.15rem] text-ink no-underline" lang="en" aria-current={current === '/' ? 'page' : undefined}>
+        <a href={href(lang, '/')} class="masthead tap inline-flex items-center gap-2 text-[1.15rem] text-ink no-underline" lang="en" aria-current={current === '/' ? 'page' : undefined}>
+          <img src={asset('/logo.svg')} alt="" width="34" height="34" class="size-[34px]" />
           Business Laws
         </a>
         <nav class="order-3 flex w-full flex-wrap gap-x-4 text-[0.95rem] sm:gap-x-5 sm:order-none sm:w-auto" aria-label={en ? 'Sections' : 'セクション'}>

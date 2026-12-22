@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Verdict from '../components/Verdict.astro';
 import { domainLabel, evidenceLabel, verdictHint, verdictLabel, type Lang } from '../i18n';
 import { getLaws, domainOrder, byName } from '../lib/laws';
-import { href } from '../lib/paths';
+import { href, asset } from '../lib/paths';
 import { VERDICTS, EVIDENCE } from '../schema';
 import situations from '../../data/situations.json';
 
@@ -19,7 +19,8 @@ const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(en ? 'e
 ---
 <Base lang={lang} path="/">
   <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
-    <section class="pt-8">
+    <section class="flex items-center justify-between gap-10 pt-8">
+      <div class="min-w-0 flex-1">
       <h1 class="head text-[1.75rem]">{en ? 'Business laws and the evidence behind them' : 'ビジネスの法則と、その証拠'}</h1>
       <p class="pretty measure mt-2 text-ink-2">
         {en
@@ -32,6 +33,8 @@ const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(en ? 'e
         <span class="truncate">{en ? 'Search laws, people and books' : '法則・人物・本で検索'}</span>
         <kbd class="ml-auto hidden rounded-[3px] border border-rule px-1.5 text-[0.8rem] md:inline-block">/</kbd>
       </button>
+      </div>
+      <img src={asset('/logo.svg')} alt="" width="220" height="220" class="mr-6 hidden size-[220px] shrink-0 md:block lg:mr-16" />
     </section>
 
     <section class="mt-10" aria-labelledby="sit-h">

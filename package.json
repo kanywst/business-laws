@@ -13,6 +13,7 @@
     "map": "node --import tsx scripts/build-map.ts",
     "map:check": "node --import tsx scripts/build-map.ts --check",
     "og": "node --import tsx scripts/og.mjs",
+    "icons": "node scripts/icons.mjs",
     "hammurabi": "node scripts/sync-hammurabi.mjs",
     "hammurabi:check": "node scripts/sync-hammurabi.mjs --check",
     "figures": "node scripts/fetch-figures.mjs",

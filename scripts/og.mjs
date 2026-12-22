@@ -28,7 +28,7 @@ const css = `
 body{width:1200px;height:630px;background:#fff;color:#16181d;font-family:S,G,sans-serif;padding:0 64px;position:relative;overflow:hidden}
 .ja{font-family:G,S,sans-serif}
 .top{display:flex;justify-content:space-between;align-items:center;height:92px;border-bottom:1px solid #d6d9df}
-.mast{font-weight:700;font-size:32px;letter-spacing:-.01em}
+.mast{display:flex;align-items:center;gap:14px;font-weight:700;font-size:32px;letter-spacing:-.01em}
 .tag{font-size:22px;color:#636a76}
 .main{display:flex;gap:44px;margin-top:44px}
 .fig{width:236px;height:236px;flex:none;background:#f3f4f6;border-radius:8px;overflow:hidden;display:grid;place-items:center}
@@ -48,6 +48,7 @@ body{width:1200px;height:630px;background:#fff;color:#16181d;font-family:S,G,san
 .counts .vt{font-size:32px;padding:8px 16px}
 .counts .n{font-weight:400;margin-left:10px}
 `;
+const logo = pathToFileURL(join(root, 'public/logo.svg')).href;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const len = (s) => [...s].length;
 const titleSize = (t, lang) => (lang === 'en' ? (len(t) <= 22 ? 64 : len(t) <= 34 ? 54 : 46) : len(t) <= 8 ? 60 : len(t) <= 14 ? 50 : 42);
@@ -55,7 +56,7 @@ const phraseSize = (p, lang) => (lang === 'en' ? (len(p) <= 50 ? 32 : len(p) <= 
 const figures = JSON.parse(readFileSync(join(root, 'data/figures.json'), 'utf8'));
 const head = (lang) => `<!doctype html><html lang="${lang}"><meta charset="utf-8">
 <style>${css}</style><body class="${lang === 'ja' ? 'ja' : ''}">
-<div class="top"><span class="mast">Business Laws</span><span class="tag">${lang === 'en' ? 'Business laws and the evidence behind them' : 'ビジネスの法則と、その証拠'}</span></div>`;
+<div class="top"><span class="mast"><img src="${logo}" width="60" height="60">Business Laws</span><span class="tag">${lang === 'en' ? 'Business laws and the evidence behind them' : 'ビジネスの法則と、その証拠'}</span></div>`;
 
 const tmp = mkdtempSync(join(tmpdir(), 'og-'));
 const browser = await chromium.launch();
@@ -101,11 +102,12 @@ for (const lang of ['en', 'ja']) {
     const order = ['holds', 'partly', 'overstated', 'myth', 'untested'];
     const counts = order.map((v) => [v, all.filter((l) => l.en.verdict === v).length]).filter(([, c]) => c > 0);
     const html = `${head(lang)}
-      <div style="margin-top:64px;font-weight:700;font-size:${lang === 'en' ? 56 : 48}px;line-height:${lang === 'en' ? 1.15 : 1.4};letter-spacing:${lang === 'en' ? '-.015em' : '0'};max-width:1040px;text-wrap:balance">${
+      <div style="margin-top:64px;font-weight:700;font-size:${lang === 'en' ? 46 : 38}px;line-height:${lang === 'en' ? 1.15 : 1.4};letter-spacing:${lang === 'en' ? '-.015em' : '0'};max-width:780px;text-wrap:balance">${
         lang === 'en'
           ? 'Sell the shovels, cross the chasm, anchor first: how much of each business law the evidence supports.'
-          : 'ツルハシを売れ、キャズムを越えろ、先に数字を出せ。<br>ビジネスの法則を、証拠がどこまで支えているか。'
+          : 'ツルハシを売れ、キャズムを越えろ、<br>先に数字を出せ。<br>ビジネスの法則を、<br>証拠がどこまで支えているか。'
       }</div>
+      <img src="${logo}" width="270" height="270" style="position:absolute;right:64px;top:130px">
       <div class="counts">${counts.map(([v, c]) => `<span class="vt" style="background:${VB[v]}">${esc(verdictLabel[v][lang])}<span class="n">${c}</span></span>`).join('')}</div>
       </body></html>`;
     await render(html, join(out, 'site.png'));

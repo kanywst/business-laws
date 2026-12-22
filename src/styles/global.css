@@ -27,7 +27,7 @@
   --ink-2: #444a55;
   --ink-3: #636a76;
   --rule: #d6d9df;
-  --link: #1a56b0;
+  --link: #2450e6;
   --accent: #b3261e;
   --meter-off: #c4c8cf;
 
@@ -438,8 +438,8 @@ html:lang(ja) .measure {
   border-color: var(--ink-3);
 }
 .toggle[aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--link);
+  border-color: var(--link);
   color: var(--paper);
 }
 .toggle[aria-pressed='true'] sup {
