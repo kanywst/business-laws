@@ -27,6 +27,7 @@ related:
   - { slug: social-proof, rel: mechanism }
   - { slug: conformity, rel: similar }
   - { slug: obedience-to-authority, rel: similar }
+  - { slug: authority-gradient, rel: similar }
 hammurabi:
   - { slug: mum-effect, note: "The mum effect is reluctance to pass on bad news; the Abilene paradox is reluctance to voice disagreement with a choice everyone wrongly believes the others want." }
   - { slug: psychological-safety, note: "Psychological safety is the team climate that lets people say \"I don't want to go\"; the Abilene paradox describes what happens when nobody does." }

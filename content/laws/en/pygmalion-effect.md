@@ -27,6 +27,7 @@ related:
   - { slug: hawthorne-effect, rel: similar }
   - { slug: confirmation-bias, rel: mechanism }
   - { slug: growth-mindset, rel: similar }
+  - { slug: labeling-effect, rel: similar }
 hammurabi: []
 sources:
   - id: rosenthal-jacobson-1968

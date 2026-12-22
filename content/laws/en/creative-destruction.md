@@ -20,6 +20,8 @@ attribution:
 related:
   - slug: disruptive-innovation
     rel: similar
+  - slug: commoditization
+    rel: similar
 sources:
   - id: origin
     title: Capitalism, Socialism and Democracy, chapter VII

@@ -22,6 +22,7 @@ attribution:
   status: primary
 related:
   - { slug: social-proof, rel: similar }
+  - { slug: liking, rel: similar }
 sources:
   - id: zajonc-1968
     title: "Attitudinal effects of mere exposure"

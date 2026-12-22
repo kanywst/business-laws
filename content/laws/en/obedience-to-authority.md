@@ -26,6 +26,7 @@ related:
   - { slug: conformity, rel: similar }
   - { slug: groupthink, rel: similar }
   - { slug: abilene-paradox, rel: similar }
+  - { slug: authority-gradient, rel: similar }
 hammurabi:
   - { slug: psychological-safety, note: "Psychological safety is the team climate in which people feel safe to speak up; obedience research asks when people carry out an instruction they object to, and finds that peers who refuse matter more than personality." }
   - { slug: automation-bias, note: "Automation bias is deferring to a machine's output over your own judgment; obedience to authority is deferring to a person's instruction, and both get worse when nobody else is there to question it." }

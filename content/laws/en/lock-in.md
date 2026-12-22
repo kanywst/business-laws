@@ -28,6 +28,7 @@ related:
   - { slug: winner-take-all, rel: similar }
   - { slug: default-effect, rel: similar }
   - { slug: first-mover-advantage, rel: similar }
+  - { slug: commoditization, rel: contradicts }
 hammurabi:
   - { slug: hyrums-law, note: "Hyrum's law is lock-in inside software: users come to depend on every observable behaviour of an API, so it cannot change. This entry is about customers and markets being unable to switch suppliers or standards." }
 sources:

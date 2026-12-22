@@ -28,6 +28,7 @@ related:
   - { slug: obedience-to-authority, rel: similar }
   - { slug: groupthink, rel: similar }
   - { slug: abilene-paradox, rel: similar }
+  - { slug: authority-gradient, rel: similar }
 hammurabi:
   - { slug: bystander-effect, note: "The bystander effect is about others' inaction stopping people from helping; conformity is about a group's stated answer changing what people say they see or believe." }
 sources:

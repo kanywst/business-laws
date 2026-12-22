@@ -26,6 +26,8 @@ related:
   - { slug: hindsight-bias, rel: similar }
   - { slug: fundamental-attribution-error, rel: similar }
   - { slug: confirmation-bias, rel: similar }
+  - { slug: liking, rel: similar }
+  - { slug: conservation-of-obscurity, rel: similar }
 hammurabi:
   - { slug: survivorship-bias, note: "Survivorship bias is about studying only the firms that survived; the halo effect is about how the surviving firms' practices get described once their results are known. Success studies can suffer from both." }
 sources:

@@ -27,6 +27,8 @@ related:
   - { slug: social-proof, rel: similar }
   - { slug: scarcity-principle, rel: similar }
   - { slug: conformity, rel: similar }
+  - { slug: liking, rel: similar }
+  - { slug: labeling-effect, rel: similar }
 hammurabi:
   - { slug: sunk-cost-fallacy, note: "The sunk cost fallacy is continuing because of what you have already spent; commitment and consistency is acting in line with what you have already said or done, and others can use it to get a bigger yes." }
 sources:

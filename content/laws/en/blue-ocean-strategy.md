@@ -22,6 +22,7 @@ attribution:
 related:
   - { slug: disruptive-innovation, rel: similar }
   - { slug: winner-take-all, rel: contradicts }
+  - { slug: commoditization, rel: pair }
 hammurabi:
   - { slug: survivorship-bias, note: "Survivorship bias is the general error of studying only the winners; Blue Ocean Strategy is a business framework whose case base has been criticised for exactly that." }
 sources:

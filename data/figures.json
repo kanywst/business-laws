@@ -1145,5 +1145,65 @@
       "suffix": "",
       "max": 100
     }
+  },
+  "liking": {
+    "kind": "portrait",
+    "subject": "Robert Cialdini",
+    "subject_ja": "ロバート・チャルディーニ",
+    "file": "File:Robert Cialdini.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Robert_Cialdini.jpg",
+    "author": "Viktorbuehler",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "focus": "top",
+    "why": "Cialdini named liking as one of the six principles of influence in his 1984 book Influence."
+  },
+  "conservation-of-obscurity": {
+    "kind": "portrait",
+    "subject": "Richard Dawkins",
+    "subject_ja": "リチャード・ドーキンス",
+    "file": "File:Richard Dawkins Cooper Union Shankbone.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Richard_Dawkins_Cooper_Union_Shankbone.jpg",
+    "author": "David Shankbone",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "focus": "top",
+    "why": "Dawkins named the law in A Devil's Chaplain (2003) and renamed it in The Guardian (2016)."
+  },
+  "commoditization": {
+    "kind": "scene",
+    "subject": "Traders in the wheat pit of the Chicago Board of Trade, c. 1920",
+    "subject_ja": "シカゴ商品取引所の小麦ピットに集まる仲買人（1920年ごろ）",
+    "file": "File:In the wheat pit of the Board of Trade of the city of Chicago LCCN2013646364.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:In_the_wheat_pit_of_the_Board_of_Trade_of_the_city_of_Chicago_LCCN2013646364.jpg",
+    "author": "Unknown photographer (Library of Congress, Prints and Photographs Division)",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": "center",
+    "why": "A wheat pit is the textbook commodity market, where interchangeable grain trades on price alone."
+  },
+  "authority-gradient": {
+    "kind": "scene",
+    "subject": "Wreckage of Korean Air flight 801 at Nimitz Hill, Guam, 1997",
+    "subject_ja": "グアム・ニミッツヒルの大韓航空801便の残骸（1997年）",
+    "file": "File:Korean Air Flight 801 wreckage.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Korean_Air_Flight_801_wreckage.jpg",
+    "author": "Petty Officer 3rd Class Michael A. Meyers, U.S. Navy",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "focus": "center",
+    "why": "Korean Air 801 is the case through which the popular version is told; no free portrait of Elwyn Edwards, who coined the term, was found."
+  },
+  "labeling-effect": {
+    "kind": "portrait",
+    "subject": "Robert E. Kraut, circa 2003",
+    "subject_ja": "ロバート・E・クラウト（2003年ごろ）",
+    "file": "File:Robert E Kraut 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Robert_E_Kraut_2.jpg",
+    "author": "Robert Kraut",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "focus": "top",
+    "why": "Kraut ran the 1973 field experiment on social labeling and charity, the earliest test of labeling as an influence technique we found."
   }
 }

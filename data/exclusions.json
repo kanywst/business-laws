@@ -300,30 +300,10 @@
    "into": "money-and-happiness"
   },
   {
-   "en": "Commoditization",
-   "ja": "コモディティ化",
-   "reason": "deferred"
-  },
-  {
    "en": "Representativeness heuristic",
    "ja": "代表性ヒューリスティック",
    "reason": "merged",
    "into": "base-rate-neglect"
-  },
-  {
-   "en": "Labeling effect",
-   "ja": "ラベリング効果",
-   "reason": "deferred"
-  },
-  {
-   "en": "Liking",
-   "ja": "好意の原理",
-   "reason": "deferred"
-  },
-  {
-   "en": "Authority gradient",
-   "ja": "権威勾配",
-   "reason": "deferred"
   },
   {
    "en": "Campbell's law",

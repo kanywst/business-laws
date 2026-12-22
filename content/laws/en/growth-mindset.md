@@ -26,6 +26,7 @@ attribution:
 related:
   - { slug: pygmalion-effect, rel: similar }
   - { slug: ten-thousand-hour-rule, rel: similar }
+  - { slug: labeling-effect, rel: similar }
 hammurabi: []
 sources:
   - id: dweck-leggett-1988
