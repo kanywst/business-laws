@@ -61,7 +61,8 @@ const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(en ? 'e
           : '行は広まっている形への判定、列は証拠の強さ。数字を押すと該当する法則が並ぶ。'}
       </p>
 
-      <table class="matrix mt-4">
+      <div class="mt-4 overflow-x-auto">
+      <table class="matrix">
         <thead>
           <tr>
             <th scope="col">{en ? 'Verdict' : '判定'}</th>
@@ -82,6 +83,7 @@ const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(en ? 'e
           ))}
         </tbody>
       </table>
+      </div>
     </section>
 
     <section class="mt-14" aria-labelledby="dom-h">

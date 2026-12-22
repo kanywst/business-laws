@@ -221,6 +221,11 @@ html:lang(ja) .head {
   .matrix th:first-child {
     width: auto;
   }
+  .matrix .vtag {
+    white-space: normal;
+    font-size: 0.7rem;
+    padding-inline: 0.25em;
+  }
 }
 .matrix td a {
   display: grid;
