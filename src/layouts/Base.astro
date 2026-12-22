@@ -121,6 +121,7 @@ const isActive = (p: string) => (p === '/' ? current === '/' : current.startsWit
           <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder={t(lang, 'searchPlaceholder')} class="h-14 w-full bg-transparent text-lg outline-none placeholder:text-ink-3" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-results" aria-label={t(lang, 'search')} />
           <button type="button" id="search-close" class="tap min-h-11 shrink-0 px-2 text-[0.9rem] text-ink-2 hover:text-ink">{t(lang, 'close')}<kbd class="ml-1.5 hidden border border-rule px-1 text-[0.7rem] text-ink-3 md:inline-block">esc</kbd></button>
         </div>
+        <p id="search-near" class="hidden px-5 pt-3 text-[0.9rem] text-ink-3">{en ? 'No exact match. Did you mean:' : '完全に一致するものはなし。近い候補：'}</p>
         <ul id="search-results" class="flex-1 overflow-y-auto p-2" role="listbox" aria-label={en ? 'Laws' : '法則'}></ul>
         <p id="search-status" class="sr-only" role="status" aria-live="polite" data-one={en ? '1 result' : '1 件'} data-many={en ? '{n} results' : '{n} 件'}></p>
         <p id="search-empty" class="hidden px-5 pb-6 pt-2 text-ink-3">{t(lang, 'noResults')}</p>

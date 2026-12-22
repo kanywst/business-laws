@@ -180,73 +180,53 @@ html:lang(ja) .head {
   border-radius: 3px;
 }
 
-/* the home page table: verdict rows, evidence columns */
+/* the home page table: verdict rows, evidence columns, a count in each cell */
 .matrix {
-  border: 1px solid var(--rule);
+  width: 100%;
+  max-width: 46rem;
+  table-layout: fixed;
+  border-collapse: collapse;
   font-size: 0.95rem;
 }
-.matrix-row {
-  display: grid;
-  grid-template-columns: 11rem repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--rule);
+.matrix th,
+.matrix td {
+  border: 1px solid var(--rule);
+  text-align: center;
 }
-.matrix-row:first-child {
-  border-top: 0;
+.matrix th {
+  padding: 0.35rem 0.4rem;
 }
-.matrix-row > * {
-  padding: 0.5rem 0.65rem;
-  min-width: 0;
+.matrix th:first-child {
+  width: 30%;
+  text-align: left;
 }
-.matrix-row > * + * {
-  border-left: 1px solid var(--rule);
-}
-.matrix-head {
+.matrix thead th {
   background: var(--paper-2);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--ink-2);
 }
-.matrix-rowh {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-.matrix-cell {
+.matrix .is-filled {
   background: color-mix(in oklab, var(--vb) 45%, var(--paper));
 }
-.matrix-cell.is-empty {
-  background: var(--paper);
+/* phones: let the words set the column widths, so "Moderate" stays in its cell */
+@media (max-width: 639px) {
+  .matrix {
+    table-layout: auto;
+  }
+  .matrix th {
+    padding-inline: 0.15rem;
+    font-size: 0.7rem;
+  }
+  .matrix th:first-child {
+    width: auto;
+  }
 }
-.matrix-cell li + li {
-  margin-top: 0.15rem;
-}
-.matrix-cell-label {
-  display: none;
-}
-@media (max-width: 767px) {
-  .matrix-head {
-    display: none;
-  }
-  .matrix-row {
-    grid-template-columns: 1fr;
-  }
-  .matrix-row > * + * {
-    border-left: 0;
-    border-top: 1px solid var(--rule);
-  }
-  .matrix-rowh {
-    background: var(--paper-2);
-  }
-  .matrix-cell.is-empty {
-    display: none;
-  }
-  .matrix-cell-label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--ink-2);
-  }
+.matrix td a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  font-weight: 600;
 }
 
 /* ---------- figures (portrait, scene or company logo) ---------- */

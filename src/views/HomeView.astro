@@ -1,15 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import Verdict from '../components/Verdict.astro';
-import { t, domainLabel, evidenceLabel, verdictHint, type Lang } from '../i18n';
+import { domainLabel, evidenceLabel, verdictHint, verdictLabel, type Lang } from '../i18n';
 import { getLaws, domainOrder, byName } from '../lib/laws';
 import { href } from '../lib/paths';
 import { VERDICTS, EVIDENCE } from '../schema';
+import situations from '../../data/situations.json';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const laws = (await getLaws(lang)).sort(byName);
+const bySlug = new Map(laws.map((l) => [l.slug, l]));
 const cell = (v: string, e: string) => laws.filter((l) => l.verdict === v && l.evidence === e);
 const rowCount = (v: string) => laws.filter((l) => l.verdict === v).length;
 const latest = laws.map((l) => l.reviewed).sort().at(-1)!;
@@ -21,8 +23,8 @@ const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(en ? 'e
       <h1 class="head text-[1.75rem]">{en ? 'Business laws and the evidence behind them' : 'ビジネスの法則と、その証拠'}</h1>
       <p class="pretty measure mt-2 text-ink-2">
         {en
-          ? `${laws.length} laws that get repeated about markets, organisations and decisions, each checked against the studies behind it. Last reviewed ${fmt(latest)}.`
-          : `市場・組織・意思決定についてよく語られる${laws.length}の法則を、元の研究と照らし合わせた。最終確認は${fmt(latest)}。`}
+          ? `${laws.length} laws that get repeated about markets, organisations and decisions, each checked against the studies behind it. ${rowCount('holds')} hold up the way people quote them; ${rowCount('overstated')} are overstated. Last reviewed ${fmt(latest)}.`
+          : `市場・組織・意思決定についてよく語られる${laws.length}の法則を、元の研究と照らし合わせた。広まっている形のまま通用するのは${rowCount('holds')}、言い過ぎが${rowCount('overstated')}。最終確認は${fmt(latest)}。`}
         {' '}<a href={href(lang, '/about/#grading')}>{en ? 'How we grade.' : '判定の基準。'}</a>
       </p>
       <button type="button" data-open-search class="mt-5 flex h-12 w-full max-w-[36rem] items-center gap-3 rounded-[4px] border border-ink-3 bg-paper px-3.5 text-left text-ink-3 hover:border-ink">
@@ -32,39 +34,54 @@ const fmt = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString(en ? 'e
       </button>
     </section>
 
+    <section class="mt-10" aria-labelledby="sit-h">
+      <h2 id="sit-h" class="head text-[1.25rem]">{en ? 'Start from a decision' : '決めたいことから探す'}</h2>
+      <div class="mt-2 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3 [&>*]:min-w-0">
+        {situations.map((s) => (
+          <section class="border-t border-rule py-3" aria-labelledby={`sit-${s.id}`}>
+            <h3 id={`sit-${s.id}`} class="font-bold">{s[lang]}</h3>
+            <ul class="mt-1 text-[0.95rem]">
+              {s.laws.map((slug) => bySlug.get(slug)!).map((l) => (
+                <li class="flex items-baseline justify-between gap-3 py-0.5">
+                  <a href={href(lang, `/laws/${l.slug}/`)} class="min-w-0">{l.text.title}</a>
+                  <Verdict verdict={l.verdict} lang={lang} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+
     <section class="mt-12" aria-labelledby="matrix-h">
       <h2 id="matrix-h" class="head text-[1.25rem]">{en ? 'Verdict by strength of evidence' : '判定と証拠の強さ'}</h2>
       <p class="measure mt-1 text-[0.95rem] text-ink-2">
         {en
-          ? 'Each row is a verdict on the popular version of a law; each column is how good the evidence for that verdict is.'
-          : '行は広まっている形への判定、列はその判定を支える証拠の強さ。'}
+          ? 'Each row is a verdict on the popular version of a law; each column is how good the evidence is. Pick a number to see those laws.'
+          : '行は広まっている形への判定、列は証拠の強さ。数字を押すと該当する法則が並ぶ。'}
       </p>
 
-      <div class="matrix mt-4" role="table" aria-labelledby="matrix-h">
-        <div class="matrix-row matrix-head" role="row">
-          <div role="columnheader" class="matrix-corner">{en ? 'Verdict' : '判定'}</div>
-          {EVIDENCE.map((e) => <div role="columnheader" class="matrix-colh">{en ? `${evidenceLabel[e][lang]} evidence` : `証拠：${evidenceLabel[e][lang]}`}</div>)}
-        </div>
-        {VERDICTS.map((v) => (
-          <div class="matrix-row" role="row" data-v={v}>
-            <div role="rowheader" class="matrix-rowh">
-              <a href={href(lang, `/laws/?verdict=${v}`)} class="no-underline" title={verdictHint[v][lang]}><Verdict verdict={v} lang={lang} /></a>
-              <span class="num text-[0.85rem] text-ink-3">{rowCount(v)}</span>
-            </div>
-            {EVIDENCE.map((e) => {
-              const ls = cell(v, e);
-              return (
-                <div role="cell" class:list={['matrix-cell', ls.length === 0 && 'is-empty']}>
-                  <span class="matrix-cell-label" aria-hidden="true">{evidenceLabel[e][lang]}</span>
-                  {ls.length > 0 ? (
-                    <ul>{ls.map((l) => <li><a href={href(lang, `/laws/${l.slug}/`)}>{l.text.title}</a></li>)}</ul>
-                  ) : <span class="sr-only">{en ? 'none' : 'なし'}</span>}
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </div>
+      <table class="matrix mt-4">
+        <thead>
+          <tr>
+            <th scope="col">{en ? 'Verdict' : '判定'}</th>
+            {EVIDENCE.map((e) => <th scope="col">{evidenceLabel[e][lang]}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {VERDICTS.map((v) => (
+            <tr data-v={v}>
+              <th scope="row"><a href={href(lang, `/laws/?verdict=${v}`)} class="tap no-underline" title={verdictHint[v][lang]}><Verdict verdict={v} lang={lang} /></a></th>
+              {EVIDENCE.map((e) => {
+                const n = cell(v, e).length;
+                return n > 0
+                  ? <td class="is-filled"><a class="num" href={href(lang, `/laws/?verdict=${v}&evidence=${e}`)} aria-label={en ? `${n} ${n === 1 ? 'law' : 'laws'}: ${verdictLabel[v].en}, evidence ${evidenceLabel[e].en}` : `${n} 件：${verdictLabel[v].ja}、証拠の強さ ${evidenceLabel[e].ja}`}>{n}</a></td>
+                  : <td><span class="sr-only">0</span></td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
 
     <section class="mt-14" aria-labelledby="dom-h">

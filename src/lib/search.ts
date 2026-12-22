@@ -1,6 +1,7 @@
 import type { Lang } from '../i18n';
 import { domainShort, verdictLabel } from '../i18n';
 import { getLaws, plain } from './laws';
+import situations from '../../data/situations.json';
 
 export async function searchIndex(lang: Lang) {
   const laws = await getLaws(lang);
@@ -15,6 +16,8 @@ export async function searchIndex(lang: Lang) {
       aliases: [...l.text.aliases, o.text.title, ...o.text.aliases],
       phrase: l.text.phrase,
       summary: l.text.summary,
+      // the decisions this law is listed under, so "hiring" finds the halo effect
+      situations: situations.filter((s) => s.laws.includes(l.slug)).map((s) => `${s.en} ${s.ja} ${s.terms}`).join(' '),
       domain: l.domain,
       domainLabel: domainShort[l.domain][lang],
       verdict: l.verdict,

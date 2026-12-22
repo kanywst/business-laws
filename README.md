@@ -40,6 +40,7 @@ content/laws/ja/<slug>.md    Japanese text
 content/glossary/            terms that get mixed up
 data/figures.json            the picture for each law and its credit
 data/hammurabi.json          Hammurabi's slugs, to keep the two from overlapping
+data/situations.json         decisions on the home page, and the laws to read for each
 data/exclusions.json         candidates we turned down, and why
 src/                         the Astro site, which only renders content/
 ```

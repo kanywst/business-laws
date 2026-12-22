@@ -23,6 +23,12 @@ await page.keyboard.press('/');
 await page.fill('#search-input', 'ツルハシ');
 await page.locator('#search-results li').first().waitFor({ timeout: 10000 }).catch(() => {});
 ok((await page.locator('#search-results li').count()) >= 1, 'search: katakana query');
+for (const [q, want, m] of [['anchorng', /^Anchoring/, 'one letter missing'], ['jam choice', /^Choice Overload/, 'words in any order'], ['hiring', /^(The )?(Halo Effect|Fundamental Attribution|Dilbert|Job)/, 'a decision'], ['zzzzqq', null, 'nonsense finds nothing']]) {
+  await page.fill('#search-input', q);
+  await page.waitForTimeout(150);
+  const first = await page.locator('#search-results li .head').first().innerText({ timeout: 1000 }).catch(() => null);
+  ok(want ? want.test(first ?? '') : first === null, `search: ${m} (${q} -> ${first})`);
+}
 await page.fill('#search-input', 'kahneman');
 await page.waitForFunction(() => document.querySelector('#search-results li')?.textContent?.match(/Kahneman|Anchoring|Prospect|Peak|Planning|Framing/i), null, { timeout: 10000 }).catch(() => {});
 ok((await page.locator('#search-results li').count()) >= 1, 'search: person');
@@ -45,6 +51,12 @@ await page.goto(`${B}/compare/?l=anchoring,framing-effect,peak-end-rule`);
 ok((await page.locator('#board [data-rendered]').count()) === 3, 'compare: 3 columns');
 
 ok(await page.evaluate(() => document.getElementById('board').getBoundingClientRect().top < document.getElementById('pairings-h').getBoundingClientRect().top), 'compare: board above the suggested pairings');
+
+await page.goto(`${B}/`);
+const cells = await page.$$eval('.matrix td a', (as) => as.map((a) => [a.href, Number(a.textContent)]));
+ok(cells.reduce((n, [, c]) => n + c, 0) === total, `home: table counts add up to ${total}`);
+await page.goto(cells[0][0]);
+ok((await page.locator('#rows tr:not([hidden])').count()) === cells[0][1], 'home: a count opens that many laws');
 
 await page.goto(`${B}/laws/choice-overload/?x=1#sources`);
 await page.click('[data-lang-switch]');

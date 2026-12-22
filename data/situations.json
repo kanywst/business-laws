@@ -1,0 +1,8 @@
+[
+  { "id": "pricing", "en": "Setting or negotiating a price", "ja": "値付け・価格交渉をする", "terms": "pricing price negotiation discount 値段 値付け 価格 交渉", "laws": ["anchoring", "left-digit-effect", "price-salience", "commoditization"] },
+  { "id": "hiring", "en": "Hiring or promoting someone", "ja": "採用・昇進を決める", "terms": "hiring recruiting interview promotion 採用 面接 昇進", "laws": ["halo-effect", "job-market-signaling", "fundamental-attribution-error", "dilbert-principle"] },
+  { "id": "forecasting", "en": "Estimating a plan or forecast", "ja": "見積もり・予測を立てる", "terms": "forecast estimate deadline schedule 見積もり 予測 納期", "laws": ["planning-fallacy", "optimism-bias", "base-rate-neglect", "regression-to-the-mean"] },
+  { "id": "meetings", "en": "Deciding something as a group", "ja": "会議で決める", "terms": "meeting group decision consensus 会議 合意", "laws": ["groupthink", "conformity", "abilene-paradox", "authority-gradient"] },
+  { "id": "entering", "en": "Entering a market", "ja": "市場に参入する", "terms": "market entry launch startup 参入 新規事業 起業", "laws": ["first-mover-advantage", "crossing-the-chasm", "network-effects", "blue-ocean-strategy"] },
+  { "id": "reviewing", "en": "Reviewing what went wrong", "ja": "失敗を振り返る", "terms": "postmortem retrospective failure review 振り返り 失敗 反省", "laws": ["hindsight-bias", "self-serving-bias", "fundamental-attribution-error", "regression-to-the-mean"] }
+]

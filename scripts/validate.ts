@@ -14,6 +14,7 @@ import {
 } from '../src/schema';
 import figuresJson from '../data/figures.json' with { type: 'json' };
 import exclusions from '../data/exclusions.json' with { type: 'json' };
+import situations from '../data/situations.json' with { type: 'json' };
 import { exclusionReason } from '../src/i18n';
 import { cardKey } from './card-inputs.mjs';
 import { figureKey } from './figure-key.mjs';
@@ -210,6 +211,13 @@ for (const slug of gEn) {
     for (const c of cited) if (!ids.has(c)) fail(path, `cites unknown source {{${c}}}`);
     for (const id of ids) if (!cited.has(id)) fail(path, `source "${id}" is never cited`);
   }
+}
+
+// ---- situations (home page and search) ----
+for (const s of situations) {
+  const where = `data/situations.json: ${s.id}`;
+  if (new Set(s.laws).size !== s.laws.length) fail(where, 'a law is listed twice');
+  for (const slug of s.laws) if (!existsSync(join(root, `content/laws/en/${slug}.md`))) fail(where, `unknown law "${slug}"`);
 }
 
 // ---- exclusions (About page) ----
