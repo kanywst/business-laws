@@ -107,6 +107,14 @@ for (const width of [390, 320]) {
   await m.close();
 }
 
+// phones: the advice comes before the facts box
+{
+  const m = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await m.goto(`${B}/laws/choice-overload/`);
+  ok(await m.evaluate(() => document.querySelector('article h2').getBoundingClientRect().top < document.querySelector('article aside').getBoundingClientRect().top), 'phone: what to do is above the facts box');
+  await m.close();
+}
+
 // touch: the first tap on a citation shows the source in place, a second tap jumps to the list
 const tctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 const tp = await tctx.newPage();
