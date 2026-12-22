@@ -1,7 +1,7 @@
 {
  "source": "https://github.com/kanywst/hammurabi/blob/main/data/laws.yaml",
- "snapshot": "2026-12-20",
- "commit": "502714b",
+ "snapshot": "2026-12-22",
+ "commit": "b56e638",
  "laws": [
   {
    "slug": "type-1-vs-type-2-decisions",
