@@ -837,5 +837,93 @@
       "suffix": "",
       "max": 100
     }
+  },
+  "lemons-market": {
+    "kind": "chart",
+    "file": "lemons-market.svg",
+    "subject": "Example buyer values before and after good cars exit",
+    "subject_ja": "良品退出の前後で平均評価が70万円から40万円に下がる例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/lemons-market.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "A",
+        "B"
+      ],
+      "values": [
+        70,
+        40
+      ],
+      "suffix": "",
+      "max": 100
+    }
+  },
+  "job-market-signaling": {
+    "kind": "chart",
+    "file": "job-market-signaling.svg",
+    "subject": "Hypothetical effort costs of 20 and 80 for a reward of 50",
+    "subject_ja": "手当50に対し取得負担20と80の仮定例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/job-market-signaling.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "A",
+        "B"
+      ],
+      "values": [
+        20,
+        80
+      ],
+      "suffix": "",
+      "max": 100
+    }
+  },
+  "credit-rationing": {
+    "kind": "chart",
+    "file": "credit-rationing.svg",
+    "subject": "Example expected receipts of 99 and 96 on promised payments of 110 and 120",
+    "subject_ja": "約束額110と120に対して期待回収額99と96になる計算例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/credit-rationing.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "110",
+        "120"
+      ],
+      "values": [
+        99,
+        96
+      ],
+      "suffix": "",
+      "max": 120
+    }
+  },
+  "price-salience": {
+    "kind": "chart",
+    "file": "price-salience.svg",
+    "subject": "Illustrative demand index with comparison at 100 and tax-inclusive tags near 92",
+    "subject_ja": "比較対象100に対し税込表示で約92となる需要指数の例",
+    "page": "https://github.com/kanywst/business-laws/blob/main/content/laws/en/price-salience.md",
+    "author": "Business Laws",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "chart": {
+      "labels": [
+        "A",
+        "B"
+      ],
+      "values": [
+        100,
+        92
+      ],
+      "suffix": "",
+      "max": 100
+    }
   }
 }
