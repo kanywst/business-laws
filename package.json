@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "validate": "node --import tsx scripts/validate.ts",
+    "catalogue": "node scripts/catalogue.mjs",
     "map": "node --import tsx scripts/build-map.ts",
     "map:check": "node --import tsx scripts/build-map.ts --check",
     "og": "node --import tsx scripts/og.mjs",

@@ -14,7 +14,7 @@ Start from `templates/law.en.md` and `templates/law.ja.md`. Check `docs/criteria
 3. Find the strongest evidence for and against it: original studies, meta-analyses, failed replications, critiques.
 4. Write the six body sections in both languages. Both files must have the same six `##` headings in the same order (`What to do, Origin, Mechanism, In practice, Where it breaks, Evidence` / `どうすればいいか, 由来, 仕組み, 適用例, 反例・限界, 証拠`).
 5. Choose the picture (see [Pictures](#pictures)), add it to `data/figures.json` and run `npm run figures`.
-6. Run `npm run og -- <slug>` (share cards), `npm run validate`, `npm run map` (the README image) and `npm run build`. Commit the regenerated `docs/map-*.svg`, `public/og/` and `public/figures/` files with the entry, manifests included. CI fails if any of them is missing or was made from older inputs: `public/og/manifest.json` and `public/figures/manifest.json` record what each card and picture was made from, and `npm run validate` compares them with the current entry.
+6. Run `npm run catalogue` to refresh the source index, then `npm run og` (share cards), `npm run validate`, `npm run map` (the README image) and `npm run build`. Commit the regenerated `docs/map-*.svg`, `public/og/` and `public/figures/` files with the entry, manifests included. CI fails if any of them is missing or was made from older inputs: `public/og/manifest.json` and `public/figures/manifest.json` record what each card and picture was made from, and `npm run validate` compares them with the current entry.
 
 ## Fields
 

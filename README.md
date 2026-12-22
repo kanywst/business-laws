@@ -24,7 +24,7 @@ Anchoring has strong evidence and holds up. The jam study is a real experiment, 
 
 Each law is also classified by domain (markets, organizations, decisions, marketing, innovation, risk), kind (empirical finding, rule of thumb, saying, theory), era and field of origin. The full definitions are in [docs/adding-a-law.md](docs/adding-a-law.md).
 
-The [December 2026 review](docs/content-audit.md) indexes 56 entries and their evidence in both languages. The glossary covers 10 pairs of terms.
+The [catalogue index](docs/content-audit.md#source-inventory) links each verdict to its evidence in both languages. See also the [source checks](docs/research-notes/source-review.md) and [grade review](docs/research-notes/grade-review.md).
 
 ## Start with a decision
 
@@ -51,6 +51,7 @@ Read [docs/criteria.md](docs/criteria.md) for what belongs here and [docs/adding
 ```sh
 npm ci
 npm run validate   # schema, en/ja parity, citations, Hammurabi overlap
+npm run catalogue  # refresh the evidence index and bilingual citation comparison
 npm run map        # redraw the image above
 npm run figures    # fetch pictures listed in data/figures.json
 npm run og         # render share cards
