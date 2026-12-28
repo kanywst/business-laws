@@ -13,6 +13,10 @@ updates:
         update-types:
           - version-update:semver-major
     groups:
+      # Patch updates merge by themselves, so they get their own pull request.
+      patch:
+        patterns: ["*"]
+        update-types: [patch]
       all:
         patterns: ['*']
     labels:
