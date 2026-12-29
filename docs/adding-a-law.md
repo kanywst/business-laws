@@ -7,6 +7,19 @@ Every law is two Markdown files with the same name:
 
 Start from `templates/law.en.md` and `templates/law.ja.md`. Check `docs/criteria.md` first: if the law is in Hammurabi or is engineering-specific, it does not go here.
 
+## Layout
+
+```text
+content/laws/en/<slug>.md    structured fields, sources and the English text
+content/laws/ja/<slug>.md    Japanese text
+content/glossary/            terms that get mixed up
+data/figures.json            the picture for each law and its credit
+data/hammurabi.json          Hammurabi's slugs, to keep the two from overlapping
+data/situations.json         decisions on the home page, and the laws to read for each
+data/exclusions.json         candidates we turned down, and why
+src/                         the Astro site, which only renders content/
+```
+
 ## Steps
 
 1. Pick a slug: lowercase English, hyphenated, never changed after publishing (it is the permalink).
@@ -15,6 +28,21 @@ Start from `templates/law.en.md` and `templates/law.ja.md`. Check `docs/criteria
 4. Write the six body sections in both languages. Both files must have the same six `##` headings in the same order (`What to do, Origin, Mechanism, In practice, Where it breaks, Evidence` / `どうすればいいか, 由来, 仕組み, 適用例, 反例・限界, 証拠`).
 5. Choose the picture (see [Pictures](#pictures)), add it to `data/figures.json` and run `npm run figures`.
 6. Run `npm run catalogue` to refresh the source index, then `npm run og` (share cards), `npm run validate`, `npm run map` (the README image) and `npm run build`. Commit the regenerated `docs/map-*.svg`, `public/og/` and `public/figures/` files with the entry, manifests included. CI fails if any of them is missing or was made from older inputs: `public/og/manifest.json` and `public/figures/manifest.json` record what each card and picture was made from, and `npm run validate` compares them with the current entry.
+
+## Commands
+
+```sh
+npm ci
+npm run validate   # schema, en/ja parity, citations, Hammurabi overlap
+npm run catalogue  # refresh the evidence index and bilingual citation comparison
+npm run map        # redraw the map in the README
+npm run figures    # fetch pictures listed in data/figures.json
+npm run og         # render share cards
+npm run icons      # favicon and home-screen icons from public/logo.svg
+npm run build      # the site into dist/
+npm run e2e        # browser checks against a running preview (npx astro preview --port 4322)
+npm run dev
+```
 
 ## Fields
 
