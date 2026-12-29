@@ -19,12 +19,14 @@ jobs:
           # Publishers, DOI resolvers and SEC answer bots with 403/429; those are checked by hand.
           # ftc.gov answers every non-browser client with 404 and finance.yahoo.com breaks
           # lychee's HTTP/2; both pages were confirmed live in a browser on 2026-12-18.
+          # physics.nyu.edu serves a certificate chain lychee rejects; live on 2026-12-30.
           args: >-
             --no-progress
             --max-concurrency 8
             --timeout 30
             --exclude '^https://www\.ftc\.gov/'
             --exclude '^https://finance\.yahoo\.com/'
+            --exclude '^https://physics\.nyu\.edu/sokal/'
             --accept '200..=299,403,429'
             --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36'
             'content/**/*.md'

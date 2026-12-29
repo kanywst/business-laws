@@ -1,7 +1,7 @@
 {
  "source": "https://github.com/kanywst/hammurabi/blob/main/data/laws.yaml",
- "snapshot": "2026-12-22",
- "commit": "b56e638",
+ "snapshot": "2026-12-29",
+ "commit": "ac518a7",
  "laws": [
   {
    "slug": "type-1-vs-type-2-decisions",
@@ -667,6 +667,21 @@
    "slug": "metastable-failures",
    "en": "Metastable Failures",
    "ja": "メタステーブル障害"
+  },
+  {
+   "slug": "rough-consensus",
+   "en": "Rough Consensus and Running Code",
+   "ja": "ラフコンセンサスと動くコード"
+  },
+  {
+   "slug": "protocol-ossification",
+   "en": "Protocol Ossification",
+   "ja": "プロトコルの硬直化"
+  },
+  {
+   "slug": "fork-as-exit",
+   "en": "Fork as Exit",
+   "ja": "離脱としてのフォーク"
   }
  ]
 }
