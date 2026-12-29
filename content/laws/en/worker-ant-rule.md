@@ -86,7 +86,7 @@ sources:
     author: 柿沼英樹
     year: 2020
     publisher: KOZO KEIKAKU ENGINEERING, MAS
-    url: https://mas.kke.co.jp/wp-content/uploads/2020/01/%E8%AB%96%E6%96%87_%E6%9F%BF%E6%B2%BC%E8%8B%B1%E6%A8%B9.pdf
+    url: https://web.archive.org/web/20240827223702/https://mas.kke.co.jp/wp-content/uploads/2020/01/%E8%AB%96%E6%96%87_%E6%9F%BF%E6%B2%BC%E8%8B%B1%E6%A8%B9.pdf
     accessed: 2026-12-18
     kind: critique
   - id: scullen-2005

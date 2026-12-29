@@ -51,7 +51,7 @@ sources:
     author: Martin Reimann, Oliver Schilke, Jacquelyn S. Thomas
     year: 2010
     publisher: International Journal of Research in Marketing
-    url: https://www.oliverschilke.com/fileadmin/pdf/Reimann_Schilke_Thomas._Toward_an_understanding_of_industry_commoditization_-_Its_nature_and_role_in_evolving_marketing_competition.pdf
+    url: https://www.oliverschilke.com/fileadmin/pdf/Reimann_Schilke_Thomas%2E_Toward_an_understanding_of_industry_commoditization_-_Its_nature_and_role_in_evolving_marketing_competition.pdf
     accessed: 2026-12-23
     kind: study
   - id: mueller-1986
