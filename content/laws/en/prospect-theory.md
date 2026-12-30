@@ -74,7 +74,7 @@ sources:
     author: Lukasz Walasek, Timothy L. Mullett, Neil Stewart
     year: 2024
     publisher: Journal of Economic Psychology
-    url: https://wrap.warwick.ac.uk/id/eprint/185745/13/1-s2.0-S0167487024000485-main.pdf
+    url: https://doi.org/10.1016/j.joep.2024.102740
     accessed: 2026-12-18
     kind: review
   - id: gal-rucker-2018
