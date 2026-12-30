@@ -84,7 +84,7 @@ sources:
     author: Michael Hallsworth, John A. List, Robert D. Metcalfe, Ivo Vlaev
     year: 2017
     publisher: Journal of Public Economics
-    url: https://wrap.warwick.ac.uk/id/eprint/88777/
+    url: https://doi.org/10.1016/j.jpubeco.2017.02.003
     accessed: 2026-12-18
     kind: study
   - id: cai-2009

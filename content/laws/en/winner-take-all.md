@@ -38,7 +38,7 @@ sources:
     author: Sherwin Rosen
     year: 1981
     publisher: American Economic Review
-    url: https://pdodds.w3.uvm.edu/files/papers/others/1981/rosen1981a.pdf
+    url: https://home.uchicago.edu/~vlima/courses/econ201/Superstars.pdf
     accessed: 2026-12-18
     kind: primary
   - id: frank-cook-1995
