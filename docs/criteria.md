@@ -6,11 +6,11 @@ Laws, principles and sayings about business, organizations, markets, decisions a
 
 ## Out of scope
 
-- **Anything already in [Hammurabi](https://kanywst.github.io/hammurabi/).** Hammurabi collects engineering laws (software, systems, security, development process), but it also holds several that business people quote: Pareto, Goodhart, Parkinson, Peter, Conway, Brooks, Dunning-Kruger, sunk cost, Lindy, Metcalfe and others. Those stay there. When a law here is close to one in Hammurabi, the entry links to it under `hammurabi:` and says how they differ. `npm run validate` refuses a slug that exists in `data/hammurabi.json`.
-- **Engineering-specific laws** even if Hammurabi does not have them (Wadler, Zawinski, Atwood, Greenspun, SOLID principles).
-- **Design and perception rules** with no business claim (Gestalt principles).
-- **Medical effects** (placebo, nocebo), unless the entry is about a business use and has business evidence.
-- **Plain quotations** with no claim about how things work.
+- Anything already in [Hammurabi](https://kanywst.github.io/hammurabi/). Hammurabi collects engineering laws (software, systems, security, development process), but it also holds several that business people quote: Pareto, Goodhart, Parkinson, Peter, Conway, Brooks, Dunning-Kruger, sunk cost, Lindy, Metcalfe and others. Those stay there. When a law here is close to one in Hammurabi, the entry links to it under `hammurabi:` and says how they differ. `npm run validate` refuses a slug that exists in `data/hammurabi.json`.
+- Engineering-specific laws, even if Hammurabi does not have them (Wadler, Zawinski, Atwood, Greenspun, SOLID principles).
+- Design and perception rules with no business claim (Gestalt principles).
+- Medical effects (placebo, nocebo), unless the entry is about a business use and has business evidence.
+- Plain quotations with no claim about how things work.
 
 The full list of candidates we turned down, with the reason for each, is in [exclusions.md](exclusions.md).
 
